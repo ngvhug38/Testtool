@@ -25,7 +25,7 @@ const KCaption: React.FC<{ id: string; f: number }> = ({ id, f }) => {
         const cur = on && (k === words.length - 1 || tt < p.w[k + 1]);
         const pop = cur ? interpolate(tt - p.w[k], [0, 0.08, 0.2], [1, 1.12, 1], clamp) : 1;
         return (
-          <span key={k} style={{ display: 'inline-block', marginRight: 14, color: on ? C.red : 'rgba(43,27,23,0.35)',
+          <span key={k} style={{ display: 'inline-block', marginRight: 14, color: on ? C.red : 'rgba(43,27,23,0.6)',
             transform: `scale(${pop})`, background: cur ? 'rgba(245,183,0,0.35)' : 'transparent', borderRadius: 10, padding: '0 4px' }}>{w}</span>
         );
       })}
@@ -73,17 +73,28 @@ export const StepScene: React.FC<{ s: Shot }> = ({ s }) => {
   // rest: phone centred in area. focused: highlight moves toward area centre, clamped so phone stays inside
   const restX = (W - phoneW) / 2, restY = (AREA_H - PHONE_H) / 2;
   let tx = restX + ((W / 2 - 50 - (restX + hx * zoom)) * p);
-  let ty = restY + ((AREA_H / 2 - (restY + hy * zoom)) * p);
+  let ty = restY + ((AREA_H * 0.43 - (restY + hy * zoom)) * p);
   const pw = phoneW * zoom, ph = PHONE_H * zoom;
   tx = pw > W ? Math.min(Math.max(tx, W - pw), 0) : Math.min(Math.max(tx, 0), W - pw);
-  ty = ph > AREA_H ? Math.min(Math.max(ty, AREA_H - ph), 0) : Math.min(Math.max(ty, 0), AREA_H - ph);
+  // keep the focused control above the platform caption zone: phone may lift off the bottom edge
+  ty = Math.min(Math.max(ty, AREA_H - ph - 420), ph > AREA_H ? 0 : AREA_H - ph);
   // keep the zoom origin consistent: we position top-left and scale from top-left
   const rise = (1 - enter) * 140;
   // 2.5D: gentle yaw/pitch drift that flattens when focusing (readability first)
   const yaw = interpolate(f, [0, ff], [-11, -5], clamp) * (1 - p);
   const pitch = interpolate(f, [0, ff], [7, 3], clamp) * (1 - p);
 
-  // highlight ring
+  // highlight ring (may move between boxes over time: s.rings = [[sec, box], ...])
+  const tt = (f - LEAD) / FPS;
+  let rb = hl;
+  if (s.rings) {
+    s.rings.forEach(([at, b], i) => {
+      if (i === 0) { rb = b; return; }
+      const m = interpolate(tt, [at, at + 0.3], [0, 1], { ...clamp, easing: ease });
+      rb = rb.map((v, j) => v + (b[j] - v) * m);
+    });
+  }
+  const xbIn = s.xb ? interpolate(tt, [s.xb[0], s.xb[0] + 0.2], [0, 1], clamp) : 0;
   const ringIn = interpolate(f, [ff + (crash ? 6 : 12), ff + (crash ? 12 : 22)], [0, 1], clamp);
   const pulse = 0.5 + 0.5 * Math.sin((f - ff) / 4);
   const pad = 10 + 6 * pulse;
@@ -124,11 +135,18 @@ export const StepScene: React.FC<{ s: Shot }> = ({ s }) => {
           {ringIn > 0 ? (
             <div style={{
               position: 'absolute',
-              left: hl[0] * phoneW - pad / zoom, top: hl[1] * PHONE_H - pad / zoom,
-              width: (hl[2] - hl[0]) * phoneW + (2 * pad) / zoom, height: (hl[3] - hl[1]) * PHONE_H + (2 * pad) / zoom,
+              left: rb[0] * phoneW - pad / zoom, top: rb[1] * PHONE_H - pad / zoom,
+              width: (rb[2] - rb[0]) * phoneW + (2 * pad) / zoom, height: (rb[3] - rb[1]) * PHONE_H + (2 * pad) / zoom,
               border: `${6 / zoom}px solid ${C.gold}`, borderRadius: 14 / zoom, opacity: ringIn,
               boxShadow: `0 0 ${18 / zoom}px ${6 / zoom}px rgba(245,183,0,${0.35 + 0.3 * pulse})`,
             }} />
+          ) : null}
+          {s.xb && xbIn > 0 ? (
+            <div style={{ position: 'absolute', left: s.xb[1][0] * phoneW, top: s.xb[1][1] * PHONE_H, width: (s.xb[1][2] - s.xb[1][0]) * phoneW,
+              height: (s.xb[1][3] - s.xb[1][1]) * PHONE_H, border: `${6 / zoom}px solid ${C.red}`, borderRadius: 14 / zoom, background: 'rgba(200,16,46,0.14)',
+              opacity: xbIn, transform: `scale(${1.15 - 0.15 * xbIn})`, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingRight: 30 / zoom }}>
+              <div style={{ background: C.red, color: C.white, fontFamily: FONT, fontWeight: 900, fontSize: 30 / zoom, padding: `${4 / zoom}px ${16 / zoom}px`, borderRadius: 30 / zoom }}>✗ KHÔNG CHỌN</div>
+            </div>
           ) : null}
         </div>
       </div>

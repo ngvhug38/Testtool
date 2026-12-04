@@ -8,7 +8,7 @@ const sec = (t: number) => LEAD + Math.round(t * FPS);
 
 // ───────────────── HOOK · cel-flash-stomp (adapted: vertical, brand red/deep-red flash pair)
 export const HOOK_WORDS = [
-  { at: 0, lines: ['DOANH THU', 'TRÊN 1 TỶ?'], rot: 2.5, size: 140 },
+  { at: 0, lines: ['DOANH THU', 'TRÊN 1 TỶ?'], rot: 2.5, size: 126 },
   { at: 0.98, lines: ['NỘP 01/CNKD', 'BẰNG ĐIỆN THOẠI'], rot: -2.5, size: 104 },
   { at: 3.49, lines: ['CHỈ', '8 BƯỚC!'], rot: 2.5, size: 150 },
   { at: 4.14, lines: ['⚠ BƯỚC 2', 'DỄ NHẦM!'], rot: 0, last: true, size: 136 },
@@ -50,7 +50,7 @@ export const HookScene: React.FC<{ s: Shot }> = ({ s }) => {
           <Img src={staticFile('phones/a3.png')} style={{ width: 560, transform: `rotateY(${-10 * (1 - phoneIn) - 4}deg) rotateX(5deg)`, filter: 'drop-shadow(0 40px 50px rgba(0,0,0,0.45))' }} />
         </div>
       ) : null}
-      <div style={{ position: 'absolute', left: 60, right: 60, bottom: 300, height: 120, borderRadius: 60, background: C.ink, opacity: bar, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ position: 'absolute', left: 60, right: 60, bottom: 540, height: 120, borderRadius: 60, background: C.ink, opacity: bar, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 40, color: C.gold }}>XEM ĐẾN BƯỚC 2 ĐỂ KHÔNG CHỌN NHẦM ▼</div>
       </div>
     </AbsoluteFill>
@@ -107,9 +107,9 @@ export const WarnScene: React.FC<{ s: Shot }> = ({ s }) => {
           : interpolate(t, [5, 10], [0.97, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
         const op = interpolate(t, [0, 3], [0, 1], clamp);
         const glow = interpolate(t, [5, 21], [1, 0], clamp);
-        const top = 520 + i * 300;
+        const top = 470 + i * 250;
         return (
-          <div key={i} style={{ position: 'absolute', left: 60, top, width: 960, height: 270, transform: `scale(${sc})`, opacity: op,
+          <div key={i} style={{ position: 'absolute', left: 60, top, width: 960, height: 230, transform: `scale(${sc})`, opacity: op,
             background: C.white, borderRadius: 30, boxShadow: `0 18px 40px rgba(110,6,12,${0.12 + 0.25 * glow}), 0 0 0 ${4 * glow}px ${C.gold}`,
             display: 'flex', alignItems: 'center', gap: 28, padding: '0 40px 0 30px', boxSizing: 'border-box', borderLeft: `16px solid ${C.red}` }}>
             <div style={{ flex: '0 0 76px', height: 76, borderRadius: 38, background: C.red, color: C.white, fontFamily: FONT, fontWeight: 900, fontSize: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</div>
@@ -117,10 +117,10 @@ export const WarnScene: React.FC<{ s: Shot }> = ({ s }) => {
           </div>
         );
       })}
-      <div style={{ position: 'absolute', left: 60, top: 1450, width: 960, height: 290, borderRadius: 30, background: C.red,
+      <div style={{ position: 'absolute', left: 60, top: 1250, width: 960, height: 230, borderRadius: 30, background: C.red,
         opacity: tip, transform: `translateY(${(1 - tip) * 80}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '0 50px', boxSizing: 'border-box' }}>
         <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 42, color: C.gold }}>KINH DOANH NHIỀU NGÀNH NGHỀ?</div>
-        <Rich text="Bấm thêm **riêng từng nhóm ngành nghề** để kê khai **tách bạch doanh thu** theo đúng tỷ lệ thuế." size={34} color={C.white} bold={C.gold} align="center" />
+        <Rich text="Bấm thêm **riêng từng nhóm ngành nghề** để kê khai **tách bạch doanh thu** theo đúng tỷ lệ thuế." size={32} color={C.white} bold={C.gold} align="center" />
       </div>
     </AbsoluteFill>
   );
@@ -168,7 +168,7 @@ export const OutroScene: React.FC<{ s: Shot; tags?: [string, string] }> = ({ s, 
   const letters = CHANNEL.split('');
   const n = letters.length;
   const tag = u(0.72, 0.84, Easing.out(Easing.cubic));
-  const cta = interpolate(f, [130, 148], [0, 1], { ...clamp, easing: ease });
+  const cta = interpolate(f, [66, 84], [0, 1], { ...clamp, easing: ease });
   const fadeOut = interpolate(f, [s.dur - 10, s.dur], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ opacity: fadeOut }}>
@@ -198,7 +198,7 @@ export const OutroScene: React.FC<{ s: Shot; tags?: [string, string] }> = ({ s, 
         <div style={{ marginTop: 40, fontFamily: FONT, fontWeight: 500, fontSize: 30, color: '#FFD0C8', textAlign: 'center', lineHeight: 1.6 }}>
           {tags[0]}<br />{tags[1]}
         </div>
-        <div style={{ marginTop: 30, fontFamily: FONT, fontWeight: 500, fontSize: 24, color: '#FFC2B8', textAlign: 'center' }}>Ảnh minh họa theo tài liệu hướng dẫn của Thuế cơ sở 3 TP Huế</div>
+        <div style={{ marginTop: 30, fontFamily: FONT, fontWeight: 600, fontSize: 30, color: '#FFC2B8', textAlign: 'center' }}>Ảnh minh họa theo tài liệu hướng dẫn của Thuế cơ sở 3 TP Huế</div>
       </div>
     </AbsoluteFill>
   );

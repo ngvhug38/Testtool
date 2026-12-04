@@ -3,15 +3,15 @@ import { FPS } from './theme';
 
 export type Scene = {
   id: string; vo: number; k?: number; title?: string; desc?: string;
-  hl?: number[]; tag?: string | null; st?: number; ar?: number; fo?: number;
+  hl?: number[]; tag?: string | null; st?: number; ar?: number; fo?: number; rings?: [number, number[]][]; xb?: [number, number[]];
 };
 export const LEAD = 5; // frames before VO starts in each scene
-const TAIL: Record<string, number> = { hook: 40, warn: 20, a17: 34, outro: 60 };
+const TAIL: Record<string, number> = { hook: 12, warn: 10, a17: 34, outro: 60 };
 
 export type Shot = Scene & { from: number; dur: number };
 let acc = 0;
 export const SHOTS: Shot[] = (scenes as Scene[]).map((s) => {
-  const dur = Math.max(Math.ceil(s.vo * FPS) + LEAD + (TAIL[s.id] ?? 8), s.k ? 66 : 0);
+  const dur = Math.max(Math.ceil(s.vo * FPS) + LEAD + (TAIL[s.id] ?? 8), s.k ? 90 : 0);
   const shot = { ...s, from: acc, dur };
   acc += dur;
   return shot;
