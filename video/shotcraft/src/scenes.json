@@ -100,7 +100,7 @@
   "vo": 4.362,
   "k": 7,
   "title": "Xem chi tiết doanh thu",
-  "desc": "Nhấn **Xem chi tiết** tại từng nhóm ngành nghề để xem bảng doanh thu chi tiết – giống chức năng Tra cứu doanh thu Hộ kinh doanh.",
+  "desc": "Nhấn **Xem chi tiết** tại từng nhóm ngành nghề → hiện **bảng doanh thu chi tiết** (tổng doanh thu, thuế GTGT, TNCN) – giống chức năng Tra cứu doanh thu Hộ kinh doanh.",
   "hl": [
    0.08,
    0.19,
@@ -130,10 +130,10 @@
   "title": "Đề nghị xử lý nộp thừa",
   "desc": "Mục III: chỉ tiêu **[18] Đề nghị hoàn trả** và **[19] Đề nghị bù trừ nghĩa vụ thuế phải nộp các kỳ khác** do hệ thống **tự động tính**, không cho sửa.",
   "hl": [
-   0.08,
-   0.26,
-   0.92,
-   0.83
+   0.06,
+   0.69,
+   0.93,
+   0.86
   ],
   "tag": "TỰ ĐỘNG TÍNH"
  },
@@ -144,10 +144,10 @@
   "title": "Thông tin nhận tiền hoàn",
   "desc": "Khi [18.3] ≥ 0, mặc định chọn **Chuyển khoản** (Tiền mặt bị khóa). Nhập đủ **Tên chủ tài khoản, Số tài khoản, Tỉnh/Thành phố, Ngân hàng/KBNN**.",
   "hl": [
-   0.08,
-   0.27,
-   0.92,
-   0.81
+   0.07,
+   0.28,
+   0.93,
+   0.58
   ],
   "tag": "⚠ NHẬP KỸ"
  },

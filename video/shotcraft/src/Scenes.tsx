@@ -8,10 +8,10 @@ const sec = (t: number) => LEAD + Math.round(t * FPS);
 
 // ───────────────── HOOK · cel-flash-stomp (adapted: vertical, brand red/deep-red flash pair)
 export const HOOK_WORDS = [
-  { at: 0, lines: ['BÁN HÀNG', 'TRÊN SÀN?'], rot: 2.5 },
-  { at: 1.73, lines: ['DOANH THU', '≤ 100 TRIỆU'], rot: -2.5 },
-  { at: 3.44, lines: ['VẪN BỊ', 'TRỪ THUẾ?'], rot: 2.5 },
-  { at: 5.32, lines: ['ĐƯỢC', 'HOÀN THUẾ!'], rot: 0, last: true },
+  { at: 0, lines: ['BÁN HÀNG', 'TRÊN SÀN?'], rot: 2.5, size: 140 },
+  { at: 1.73, lines: ['DOANH THU', '≤ 100 TRIỆU'], rot: -2.5, size: 112 },
+  { at: 3.44, lines: ['VẪN BỊ', 'TRỪ THUẾ?'], rot: 2.5, size: 140 },
+  { at: 5.32, lines: ['ĐƯỢC', 'HOÀN THUẾ!'], rot: 0, last: true, size: 126 },
 ];
 export const hookWordFrame = (i: number) => (i === 0 ? 0 : sec(HOOK_WORDS[i].at));
 const LAND = 6;
@@ -40,7 +40,7 @@ export const HookScene: React.FC<{ s: Shot }> = ({ s }) => {
       <div style={{ position: 'absolute', left: 0, top: yWord - 260, width: W, height: 520, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ transform: `scale(${scale * sWord}) rotate(${w.rot * (1 - demote)}deg)`, textAlign: 'center' }}>
           {w.lines.map((l, i) => (
-            <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 1.04, letterSpacing: -2,
+            <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: w.size, lineHeight: 1.04, letterSpacing: -2,
               color: i === 1 || w.last ? C.gold : C.white, textShadow: '0 10px 0 rgba(0,0,0,0.18)' }}>{l}</div>
           ))}
         </div>
@@ -50,7 +50,7 @@ export const HookScene: React.FC<{ s: Shot }> = ({ s }) => {
           <Img src={staticFile('phones/s15.png')} style={{ width: 560, transform: `rotateY(${-10 * (1 - phoneIn) - 4}deg) rotateX(5deg)`, filter: 'drop-shadow(0 40px 50px rgba(0,0,0,0.45))' }} />
         </div>
       ) : null}
-      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 150, background: C.ink, opacity: bar, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ position: 'absolute', left: 60, right: 60, bottom: 300, height: 120, borderRadius: 60, background: C.ink, opacity: bar, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 40, color: C.gold }}>XEM HẾT 15 BƯỚC ĐỂ KHÔNG BỊ TỪ CHỐI ▼</div>
       </div>
     </AbsoluteFill>
@@ -69,7 +69,7 @@ export const IntroScene: React.FC<{ s: Shot }> = ({ s }) => {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 26, alignItems: 'center', width: 940 }}>
         {L(0, <div style={{ background: C.gold, color: C.ink, fontFamily: FONT, fontWeight: 800, fontSize: 34, padding: '10px 30px', borderRadius: 40 }}>{CHANNEL.toUpperCase()} HƯỚNG DẪN</div>)}
         {L(1, <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 96, color: C.white, lineHeight: 1.05 }}>KÊ KHAI<br />TỜ KHAI</div>)}
-        {L(2, <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 118, color: C.gold, letterSpacing: -1 }}>03/CNKD-TMĐT</div>)}
+        {L(2, <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 100, color: C.gold, letterSpacing: -1, whiteSpace: 'nowrap' }}>03/CNKD‑TMĐT</div>)}
         {L(3, <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 40, color: '#FFE0D9' }}>trên ứng dụng <b style={{ color: C.white }}>eTax Mobile</b></div>)}
         {L(4, <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 34, color: '#FFD0C8' }}>theo Nghị định 117/2025/NĐ-CP</div>)}
         {L(5, <div style={{ marginTop: 30, border: `3px solid ${C.gold}`, color: C.gold, fontFamily: FONT, fontWeight: 800, fontSize: 38, padding: '14px 40px', borderRadius: 50 }}>15 BƯỚC ĐƠN GIẢN ▶</div>)}
@@ -80,9 +80,9 @@ export const IntroScene: React.FC<{ s: Shot }> = ({ s }) => {
 
 // ───────────────── WARNING · slam-entrance cards (score-slam grammar: 8f slam + 16f afterglow + hold)
 const WARN = [
-  { at: 2.28, t: 'Đang có hồ sơ hoàn thuế **đang xử lý** → chờ kết quả, **không cho nộp tiếp**.' },
+  { at: 2.28, t: 'Đã có hồ sơ hoàn thuế **đang xử lý** → chờ kết quả, **không cho nộp tiếp**.' },
   { at: 4.69, t: 'Đã **được hoàn thuế** của năm đó → không được nộp tiếp đề nghị hoàn cùng năm.' },
-  { at: 6.27, t: 'Doanh thu **> 100 triệu**, hoặc ≤ 100 triệu nhưng **không có doanh thu** từ tờ khai 01, 02/CNKD-TMĐT → không thuộc trường hợp được hoàn.' },
+  { at: 6.27, t: 'Tổng doanh thu **> 100 triệu**, hoặc ≤ 100 triệu nhưng **không có doanh thu** từ tờ khai 01, 02/CNKD-TMĐT → không thuộc trường hợp được hoàn.' },
 ];
 export const warnSlamFrames = () => WARN.map((w) => sec(w.at));
 export const WARN_TIP_AT = 11.29;
@@ -127,21 +127,22 @@ export const WarnScene: React.FC<{ s: Shot }> = ({ s }) => {
 
 // ───────────────── CONFETTI (counter-confetti burst physics, used on step 15 success)
 const PAL = ['#ff6b8b', '#ffb347', '#ffe86b', '#7bff9e', '#5fd8ff', '#6c8cff', '#c86cff', '#F5B700'];
-const BITS = Array.from({ length: 64 }, (_, i) => {
-  const isRect = rand(i * 3) > 0.4; const w = 14 + rand(i + 2) * 16; const side = i % 2 ? 1 : -1;
-  return { w, h: isRect ? 22 + rand(i + 5) * 18 : w, color: PAL[i % 8], x0: side * 560, y0: (rand(i + 30) - 0.5) * 160,
-    vx: -side * (420 + rand(i * 5 + 1) * 820), vy: -(900 + rand(i * 7 + 3) * 700), g: 2600 + rand(i + 60) * 1400,
+const BITS = Array.from({ length: 96 }, (_, i) => {
+  const isRect = rand(i * 3) > 0.4; const w = 14 + rand(i + 2) * 16;
+  const a = (i / 96) * Math.PI * 2 + rand(i + 7) * 0.4; const sp = 700 + rand(i * 5 + 1) * 1100;
+  return { w, h: isRect ? 22 + rand(i + 5) * 18 : w, color: PAL[i % 8], x0: Math.cos(a) * 40, y0: Math.sin(a) * 40,
+    vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 650, g: 1500 + rand(i + 60) * 700,
     spin: (rand(i + 90) - 0.5) * 1500, d: rand(i + 120) * 0.08 };
 });
 export const Confetti: React.FC<{ f: number; at: number; cx: number; cy: number }> = ({ f, at, cx, cy }) => {
   const t0 = (f - at) / FPS;
-  if (t0 < 0 || t0 > 2.6) return null;
+  if (t0 < 0 || t0 > 3.2) return null;
   return (
     <>
       {BITS.map((b, i) => {
         const t = t0 - b.d; if (t < 0) return null;
         const x = cx + b.x0 + b.vx * t; const y = cy + b.y0 + b.vy * t + 0.5 * b.g * t * t;
-        const op = t > 1.6 ? Math.max(0, 1 - (t - 1.6) / 0.8) : 1;
+        const op = t > 2.2 ? Math.max(0, 1 - (t - 2.2) / 0.8) : 1;
         return <div key={i} style={{ position: 'absolute', left: x, top: y, width: b.w, height: b.h, background: b.color, borderRadius: b.h === b.w ? b.w : 3, opacity: op, transform: `rotate(${b.spin * t}deg)` }} />;
       })}
       {/* impact ring */}

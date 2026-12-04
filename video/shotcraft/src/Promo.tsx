@@ -13,7 +13,7 @@ type Sfx = { from: number; src: string; volume: number; dur?: number; note: stri
 const sfxTable = (): Sfx[] => {
   const t: Sfx[] = [];
   const hook = shot('hook');
-  HOOK_WORDS.forEach((w, i) => t.push({ from: hook.from + hookWordFrame(i) + 5, src: w.last ? 'impact-cine-big' : 'bass-hit-short', volume: w.last ? 0.55 : 0.5, dur: 40, note: `stomp ${i + 1}` }));
+  HOOK_WORDS.forEach((w, i) => t.push({ from: hook.from + hookWordFrame(i) + 2, src: w.last ? 'impact-cine-big' : 'bass-hit-short', volume: w.last ? 0.75 : 0.26, dur: 40, note: `stomp ${i + 1}` }));
   t.push({ from: hook.from + LEAD + Math.round(7.45 * FPS), src: 'whoosh-fast', volume: 0.4, note: 'proof phone rises' });
   for (const s of SHOTS) {
     if (s.id === 'hook') continue;
@@ -30,13 +30,13 @@ const sfxTable = (): Sfx[] => {
     }
   }
   const warn = shot('warn');
-  warnSlamFrames().forEach((fr, i) => t.push({ from: warn.from + fr + 4, src: 'bass-hit-short', volume: 0.42, dur: 30, note: `slam card ${i + 1}` }));
+  warnSlamFrames().forEach((fr, i) => t.push({ from: warn.from + fr + 2, src: 'bass-hit-short', volume: 0.3, dur: 30, note: `slam card ${i + 1}` }));
   t.push({ from: warn.from + LEAD + Math.round(WARN_TIP_AT * FPS), src: 'paper-slide', volume: 0.4, dur: 20, note: 'tip card' });
   const s15 = shot('s15');
   t.push({ from: s15.from + LEAD + Math.round(1.3 * FPS), src: 'sparkle-poof-hit', volume: 0.55, dur: 45, note: 'confetti burst' });
   const outro = shot('outro');
   t.push({ from: outro.from - 40, src: 'riser-cine', volume: 0.32, dur: 44, note: 'riser into lockup' });
-  t.push({ from: outro.from + OUTRO_LOCK, src: 'impact-cine-big', volume: 0.6, dur: 60, note: 'lockup lands (peak)' });
+  t.push({ from: outro.from + OUTRO_LOCK, src: 'impact-cine-big', volume: 0.9, dur: 60, note: 'lockup lands (peak)' });
   t.push({ from: outro.from + OUTRO_LOCK + 20, src: 'shimmer-sparkle-sweep', volume: 0.4, dur: 60, note: 'sparkle tail' });
   return t;
 };
@@ -83,5 +83,5 @@ export const Promo: React.FC<{ bgm: boolean }> = ({ bgm }) => {
 
 const ConfettiLayer: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill style={{ pointerEvents: 'none' }}><Confetti f={f} at={at} cx={W / 2} cy={1050} /></AbsoluteFill>;
+  return <AbsoluteFill style={{ pointerEvents: 'none' }}><Confetti f={f} at={at} cx={W / 2} cy={980} /></AbsoluteFill>;
 };

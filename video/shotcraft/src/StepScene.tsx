@@ -43,7 +43,7 @@ export const StepScene: React.FC<{ s: Shot }> = ({ s }) => {
   const hx = ((hl[0] + hl[2]) / 2) * phoneW, hy = ((hl[1] + hl[3]) / 2) * PHONE_H;
   // rest: phone centred in area. focused: highlight moves toward area centre, clamped so phone stays inside
   const restX = (W - phoneW) / 2, restY = (AREA_H - PHONE_H) / 2;
-  let tx = restX + ((W / 2 - (restX + hx * zoom)) * p);
+  let tx = restX + ((W / 2 - 50 - (restX + hx * zoom)) * p);
   let ty = restY + ((AREA_H / 2 - (restY + hy * zoom)) * p);
   const pw = phoneW * zoom, ph = PHONE_H * zoom;
   tx = pw > W ? Math.min(Math.max(tx, W - pw), 0) : Math.min(Math.max(tx, 0), W - pw);
@@ -66,9 +66,9 @@ export const StepScene: React.FC<{ s: Shot }> = ({ s }) => {
   return (
     <AbsoluteFill style={{ opacity: a }}>
       {/* background parallax layer */}
-      <div style={{ position: 'absolute', left: 0, top: AREA_TOP - 80, width: W, height: AREA_H + 160, overflow: 'hidden', opacity: 0.22 }}>
+      <div style={{ position: 'absolute', left: 0, top: AREA_TOP - 80, width: W, height: AREA_H + 160, overflow: 'hidden', opacity: 0.12 }}>
         <Img src={staticFile(`phones/s${String(k).padStart(2, '0')}.png`)}
-          style={{ position: 'absolute', height: 1900, left: (W - 950) / 2 + bgShift - 80, top: -200 + (ty - restY) * 0.35, filter: 'blur(14px) saturate(0.9)' }} />
+          style={{ position: 'absolute', height: 1900, left: (W - 950) / 2 + bgShift - 80, top: -200 + (ty - restY) * 0.35, filter: 'blur(28px) saturate(0.6)' }} />
       </div>
 
       {/* text block */}
