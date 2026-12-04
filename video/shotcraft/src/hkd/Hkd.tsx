@@ -136,10 +136,10 @@ const IntroH: React.FC<{ s: HShot }> = ({ s }) => {
       <div style={{ position: 'absolute', left: L, top: 250, width: CW }}>
         <Chip bg={C.gold} c={C.ink} style={{ opacity: fadeUp(f, 4) }}>TÍNH ĐẾN QUÝ 4/2026</Chip>
         <T s={72} w={900} c={C.white} style={{ marginTop: 30, opacity: fadeUp(f, 10) }}>Nhiều HKD nhóm 1<br />đã <span style={{ color: C.gold }}>vượt mốc 1 tỷ</span></T>
-        <T s={36} w={600} c="#FFD0C8" style={{ marginTop: 14, opacity: fadeUp(f, 16) }}>Nhóm 1 = dự kiến doanh thu năm <b style={{ color: C.white }}>từ 1 tỷ trở xuống</b></T>
+        <T s={36} w={600} c="#FFD0C8" style={{ marginTop: 14, opacity: fadeUp(f, 16) }}>Nhóm 1 = tự xác định doanh thu năm <b style={{ color: C.white }}>từ 1 tỷ trở xuống</b></T>
       </div>
       <div style={{ position: 'absolute', left: L, top: 800, width: CW }}>
-        {row('Dự kiến doanh thu 2026', b1, '#FFFFFF', b1 > 0.33 ? '≤ 1 tỷ' : '', r(0.34))}
+        {row('Tự xác định DT 2026', b1, '#FFFFFF', b1 > 0.33 ? '≤ 1 tỷ' : '', r(0.34))}
         {row('Doanh thu thực tế', b2, over ? C.gold : '#FFFFFF', over ? '> 1 tỷ' : '', r(0.6))}
         <div style={{ position: 'absolute', left: BW * TH, top: -40, width: 6, height: 400, background: 'rgba(255,255,255,0.85)', opacity: fadeUp(f, r(0.24)) }} />
         <T s={30} w={800} c={C.white} style={{ position: 'absolute', left: BW * TH - 110, top: -84, width: 220, textAlign: 'center', whiteSpace: 'nowrap', opacity: fadeUp(f, r(0.24)) }}>MỐC 1 TỶ</T>
@@ -167,7 +167,7 @@ const TaskTop: React.FC<{ f: number; k: string; title: React.ReactNode; sub?: Re
 const V1: React.FC<{ s: HShot }> = ({ s }) => {
   const { f, a } = useEnvelope(s.dur);
   const r = (x: number) => sec(s.vo * x);
-  const o1 = pop(f, r(0.13)), o2 = pop(f, r(0.23)), law = pop(f, r(0.33), 14), cond = pop(f, r(0.65)), ring = fadeUp(f, r(0.82), 30);
+  const o1 = pop(f, r(0.13)), o2 = pop(f, r(0.23)), law = pop(f, r(0.29), 14), cond = pop(f, r(0.55)), ring = fadeUp(f, r(0.69), 30);
   const opt = (v: number, title: string, icon: React.ReactNode) => (
     <Card style={{ flex: 1, padding: '24px 22px', textAlign: 'center', transform: `scale(${v})` }}>
       <div style={{ height: 96, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{icon}</div>
@@ -188,10 +188,10 @@ const V1: React.FC<{ s: HShot }> = ({ s }) => {
       <div style={{ position: 'absolute', left: L, top: 730, width: CW, ...rise(law) }}>
         <Card style={{ padding: '24px 30px', borderLeft: `12px solid ${C.red}` }}>
           <T s={30} w={700} c={C.grey}>Căn cứ</T>
-          <T s={40} w={900} c={C.red}>Khoản 5 Điều 8 NĐ 68/2026/NĐ-CP</T>
-          <T s={34} w={700}>sửa đổi bởi NĐ 141/2026/NĐ-CP</T>
+          <T s={40} w={900} c={C.red}>Điểm c khoản 5 Điều 8 NĐ 68/2026</T>
+          <T s={34} w={700}>sửa đổi bởi khoản 2 Điều 1 NĐ 141/2026</T>
           <div style={{ height: 2, background: '#EADBD6', margin: '14px 0' }} />
-          <T s={32} w={600} c={C.grey}>Quy định hóa đơn: <b style={{ color: C.ink }}>NĐ 254/2026/NĐ-CP</b> (hiệu lực 01/07/2026)</T>
+          <T s={32} w={600} c={C.grey}>và điểm d khoản 1 Điều 6 <b style={{ color: C.ink }}>NĐ 254/2026/NĐ-CP</b> (hiệu lực 01/07/2026)</T>
         </Card>
       </div>
       <div style={{ position: 'absolute', left: L, top: 1090, width: CW, ...rise(cond) }}>
@@ -212,8 +212,8 @@ const V1: React.FC<{ s: HShot }> = ({ s }) => {
             <T s={42} w={900}>NGÀY</T>
           </AbsoluteFill>
         </div>
-        <div style={{ opacity: fadeUp(f, r(0.86)) }}>
-          <Rich text="kể từ **ngày cuối cùng của QUÝ** có doanh thu vượt ngưỡng" size={42} weight={700} lh={1.3} />
+        <div style={{ opacity: fadeUp(f, r(0.73)) }}>
+          <Rich text="kể từ **ngày cuối kỳ tính thuế** (khai theo quý: cuối QUÝ) có doanh thu vượt ngưỡng" size={42} weight={700} lh={1.3} />
         </div>
       </div>
     </AbsoluteFill>
@@ -224,13 +224,13 @@ const V1: React.FC<{ s: HShot }> = ({ s }) => {
 const Deadline: React.FC<{ s: HShot }> = ({ s }) => {
   const { f, a } = useEnvelope(s.dur);
   const r = (x: number) => sec(s.vo * x);
-  const at = r(0.42);
+  const at = r(0.40);
   const p = interpolate(f, [at, at + 6], [0, 1], { ...clamp, easing: Easing.bezier(0.55, 0, 0.7, 1) });
   const since = f - (at + 6);
   const sh = since >= 0 ? 14 * Math.exp(-since / 1.8) : 0;
   const sx = sh * Math.sin(since * 3.3), sy = sh * 0.7 * Math.sin(since * 4.1 + 0.9);
   const n1 = fadeUp(f, r(0.2)), arrow = interpolate(f, [r(0.25), at], [0, 1], { ...clamp, easing: ease }), n2 = fadeUp(f, at);
-  const form = pop(f, r(0.66));
+  const form = pop(f, r(0.70));
   return (
     <AbsoluteFill style={{ opacity: a }}>
       <TaskTop f={f} k="⚠ HẠN CHÓT" title={<>Vượt 1 tỷ trong <span style={{ color: C.red }}>Q4/2026</span>?</>} />
@@ -240,7 +240,7 @@ const Deadline: React.FC<{ s: HShot }> = ({ s }) => {
           <div style={{ position: 'absolute', left: 0, top: 0, height: 10, width: `${arrow * 100}%`, background: C.red, borderRadius: 5 }} />
           <T s={34} w={900} c={C.red} style={{ position: 'absolute', top: -54, width: '100%', textAlign: 'center', opacity: arrow, whiteSpace: 'nowrap' }}>+30 ngày ▶</T>
         </div>
-        <Card style={{ padding: '16px 22px', opacity: n2, background: C.red }}><T s={30} w={700} c="#FFD9D2">Hạn cuối</T><T s={40} w={900} c={C.white}>30/01/2027</T></Card>
+        <Card style={{ padding: '16px 22px', opacity: n2, background: C.red }}><T s={30} w={700} c="#FFD9D2">Hạn cuối</T><T s={40} w={900} c={C.white}>30/01/2027</T><T s={26} w={700} c="#FFD9D2">Thứ Bảy · nộp sớm</T></Card>
       </div>
       <div style={{ position: 'absolute', left: (W - 560) / 2 + sx, top: 640 + sy, width: 560, transform: `scale(${0.55 + 0.45 * p}) rotate(${(1 - p) * -8}deg)`, opacity: p > 0 ? 1 : 0 }}>
         <Card style={{ overflow: 'hidden', textAlign: 'center' }}>
@@ -254,6 +254,7 @@ const Deadline: React.FC<{ s: HShot }> = ({ s }) => {
           <T s={30} w={700} c={C.grey}>Nộp tờ khai đăng ký</T>
           <T s={54} w={900} c={C.red}>Mẫu 01/ĐKTĐ-HĐĐT</T>
           <T s={36} w={700}>Đăng ký sử dụng hóa đơn điện tử</T>
+          <T s={26} w={600} c={C.grey}>Phụ lục III, Thông tư 91/2026/TT-BTC</T>
         </Card>
       </div>
     </AbsoluteFill>
@@ -304,15 +305,15 @@ const V2: React.FC<{ s: HShot }> = ({ s }) => {
 const V3: React.FC<{ s: HShot }> = ({ s }) => {
   const { f, a } = useEnvelope(s.dur);
   const r = (x: number) => sec(s.vo * x);
-  const form = pop(f, r(0.06), 14), due = pop(f, r(0.31));
-  const g = pop(f, r(0.46)), gBar = interpolate(f, [r(0.5), r(0.66)], [0, 1], { ...clamp, easing: ease });
-  const t = pop(f, r(0.695)), tBar = interpolate(f, [r(0.72), r(0.85)], [0, 1], { ...clamp, easing: ease }), opt = pop(f, r(0.875));
+  const form = pop(f, r(0.06), 14), due = pop(f, r(0.235));
+  const g = pop(f, r(0.48)), gBar = interpolate(f, [r(0.5), r(0.64)], [0, 1], { ...clamp, easing: ease });
+  const t = pop(f, r(0.665)), tBar = interpolate(f, [r(0.7), r(0.79)], [0, 1], { ...clamp, easing: ease }), opt = pop(f, r(0.80));
   return (
     <AbsoluteFill style={{ opacity: a }}>
       <TaskTop f={f} k="VIỆC 3/4" title={<>Khai thuế <span style={{ color: C.red }}>Quý 4/2026</span></>} />
       <div style={{ position: 'absolute', left: L, top: 400, width: CW, display: 'flex', gap: 22 }}>
-        <div style={{ flex: 1.2, ...rise(form) }}><Card style={{ padding: '22px 26px', height: 170, boxSizing: 'border-box' }}><T s={30} w={700} c={C.grey}>Tờ khai mẫu</T><T s={58} w={900} c={C.red}>01/CNKD</T></Card></div>
-        <div style={{ flex: 1, ...rise(due) }}><Card style={{ padding: '22px 26px', height: 170, boxSizing: 'border-box', background: C.ink }}><T s={30} w={700} c="#D8C7C2">Hạn nộp</T><T s={40} w={900} c={C.gold}>Cuối tháng 1/2027</T></Card></div>
+        <div style={{ flex: 1.2, ...rise(form) }}><Card style={{ padding: '22px 26px', height: 170, boxSizing: 'border-box' }}><T s={30} w={700} c={C.grey}>Tờ khai mẫu</T><T s={58} w={900} c={C.red}>01/CNKD</T><T s={22} w={600} c={C.grey}>TT 18/2026, sửa bởi TT 50/2026</T></Card></div>
+        <div style={{ flex: 1, ...rise(due) }}><Card style={{ padding: '22px 26px', height: 170, boxSizing: 'border-box', background: C.ink }}><T s={30} w={700} c="#D8C7C2">Hạn nộp</T><T s={40} w={900} c={C.gold}>01/02/2027</T><T s={24} w={600} c="#D8C7C2">31/01 rơi Chủ nhật → lùi</T></Card></div>
       </div>
       <div style={{ position: 'absolute', left: L, top: 640, width: CW, ...rise(g) }}>
         <Card style={{ padding: '24px 30px' }}>
@@ -337,7 +338,7 @@ const V3: React.FC<{ s: HShot }> = ({ s }) => {
       <div style={{ position: 'absolute', left: L, top: 1330, width: CW, ...rise(opt) }}>
         <Card style={{ padding: '20px 30px', border: `4px dashed ${C.gold}` }}>
           <T s={36} w={800}>Hoặc chọn: <span style={{ color: C.red }}>15% trên thu nhập</span></T>
-          <T s={30} w={600} c={C.grey}>(áp dụng cho hộ có doanh thu 1 – 3 tỷ)</T>
+          <T s={30} w={600} c={C.grey}>(hộ 1 – 3 tỷ) · quyết toán trước <b style={{ color: C.ink }}>31/03/2027</b> · giữ ổn định 2 năm</T>
         </Card>
       </div>
     </AbsoluteFill>
@@ -353,7 +354,7 @@ const Person: React.FC<{ c: string; size?: number }> = ({ c, size = 130 }) => (
 const V4: React.FC<{ s: HShot }> = ({ s }) => {
   const { f, a } = useEnvelope(s.dur);
   const r = (x: number) => sec(s.vo * x);
-  const sh = pop(f, r(0.04), 11), emp = pop(f, r(0.12), 14), own = pop(f, r(0.53), 14);
+  const sh = pop(f, r(0.04), 11), emp = pop(f, r(0.12), 14), own = pop(f, r(0.41), 14);
   const row = (v: number, who: string, color: string, main: React.ReactNode, note: string) => (
     <div style={rise(v, 80)}>
       <Card style={{ padding: '40px 32px', display: 'flex', gap: 30, alignItems: 'center' }}>
@@ -373,7 +374,7 @@ const V4: React.FC<{ s: HShot }> = ({ s }) => {
       </div>
       <div style={{ position: 'absolute', left: L, top: 700, width: CW, display: 'flex', flexDirection: 'column', gap: 50 }}>
         {row(emp, 'Nhân viên', '#B5651D', <T s={40} w={900}>HĐLĐ từ đủ <span style={{ color: C.red }}>1 tháng</span> → đóng BHXH</T>, 'Không phụ thuộc doanh thu của hộ')}
-        {row(own, 'Chủ hộ', C.redMid, <T s={40} w={900}>DT <span style={{ color: C.red }}>&gt; 1 tỷ</span>, nộp thuế theo kê khai → thuộc diện tham gia</T>, 'Theo hướng dẫn của BHXH Việt Nam (Luật BHXH 2024)')}
+        {row(own, 'Chủ hộ', C.redMid, <T s={40} w={900}>DT <span style={{ color: C.red }}>&gt; 1 tỷ</span>, nộp thuế theo kê khai → thuộc diện tham gia</T>, 'Đang đóng nơi khác: theo đối tượng đến trước (NĐ 158/2025). BHXH VN sẽ hướng dẫn thêm')}
       </div>
     </AbsoluteFill>
   );
@@ -423,12 +424,12 @@ const Calm: React.FC<{ s: HShot }> = ({ s }) => {
         <T s={92} w={900} c={C.white} style={{ textAlign: 'center', marginTop: 8, lineHeight: 1.25 }}>CHƯA ĐẾN<br />HẠN NỘP</T>
       </div>
       <div style={{ position: 'absolute', left: 0, width: W, top: 880, display: 'flex', justifyContent: 'center', transform: `scale(${due})` }}>
-        <Chip bg={C.ink} c={C.gold} s={40}>Hạn nộp: cuối tháng 1/2027</Chip>
+        <Chip bg={C.ink} c={C.gold} s={40}>Hạn: 30/01 – 01/02/2027</Chip>
       </div>
       <div style={{ position: 'absolute', left: L, top: 1020, width: CW, opacity: fadeUp(f, r(0.45)) }}>
         <T s={46} w={900} c={C.gold} style={{ textAlign: 'center', marginBottom: 24 }}>NÊN CHUẨN BỊ NGAY:</T>
         {PREP.map((t1, i) => {
-          const v = pop(f, r([0.57, 0.69, 0.76][i]), 13);
+          const v = pop(f, r([0.59, 0.71, 0.78][i]), 13);
           return (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 22, background: 'rgba(255,255,255,0.96)', borderRadius: 22, padding: '20px 26px', marginBottom: 18, transform: `translateX(${(1 - v) * 500}px)`, opacity: Math.min(1, v * 2) }}>
               <Check size={56} /><T s={40} w={900}>{t1}</T>
@@ -445,7 +446,7 @@ const Disclaimer: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <div style={{ position: 'absolute', left: L, top: 1480, width: CW, textAlign: 'center', opacity: fadeUp(f, 150, 18) }}>
-      <T s={28} w={600} c="#FFD0C8" style={{ lineHeight: 1.45 }}>Thông tin tham khảo theo NĐ 68/2026 (sửa bởi NĐ 141/2026), NĐ 254/2026, TT 152/2025. Vui lòng đối chiếu văn bản gốc hoặc hỏi cơ quan thuế quản lý.</T>
+      <T s={28} w={600} c="#FFD0C8" style={{ lineHeight: 1.45 }}>Thông tin tham khảo theo NĐ 68/2026 (sửa bởi NĐ 141/2026), NĐ 252/2026, NĐ 254/2026, TT 152/2025, TT 18/2026 (sửa bởi TT 50/2026), TT 91/2026, NĐ 158/2025. Vui lòng đối chiếu văn bản gốc hoặc hỏi cơ quan thuế quản lý.</T>
     </div>
   );
 };
@@ -463,16 +464,16 @@ const sfx = (): Sfx[] => {
   for (const s of HSHOTS) if (s.id !== 'hook' && s.id !== 'outro') t.push({ from: s.from, src: 'swoosh-quick', volume: 0.3 });
   const at = (id: Id, x: number, src: string, volume: number, dur = 30) => { const s = hs(id); t.push({ from: s.from + sec(s.vo * x), src, volume, dur }); };
   at('intro', 0.73, 'hit-fast-exciting', 0.3); at('intro', 0.86, 'bass-hit-short', 0.3);
-  at('v1', 0.13, 'switch-tap', 0.4, 15); at('v1', 0.23, 'switch-tap', 0.4, 15); at('v1', 0.33, 'paper-slide', 0.4); at('v1', 0.65, 'switch-click-quick', 0.4, 15); at('v1', 0.82, 'transition-snap', 0.35);
-  at('deadline', 0.25, 'air-woosh-quick', 0.25, 24); { const d = hs('deadline'); const a = sec(d.vo * 0.42); t.push({ from: d.from + a - 2, src: 'impact-zoom-quick', volume: 0.5, dur: 30 }, { from: d.from + a + 6, src: 'hit-fast-exciting', volume: 0.4, dur: 30 }); }
-  at('deadline', 0.66, 'paper-slide', 0.4);
+  at('v1', 0.13, 'switch-tap', 0.4, 15); at('v1', 0.23, 'switch-tap', 0.4, 15); at('v1', 0.29, 'paper-slide', 0.4); at('v1', 0.55, 'switch-click-quick', 0.4, 15); at('v1', 0.69, 'transition-snap', 0.35);
+  at('deadline', 0.25, 'air-woosh-quick', 0.25, 24); { const d = hs('deadline'); const a = sec(d.vo * 0.40); t.push({ from: d.from + a - 2, src: 'impact-zoom-quick', volume: 0.5, dur: 30 }, { from: d.from + a + 6, src: 'hit-fast-exciting', volume: 0.4, dur: 30 }); }
+  at('deadline', 0.70, 'paper-slide', 0.4);
   at('v2', 0.12, 'paper-slide', 0.4); at('v2', 0.47, 'switch-tap', 0.4, 15); at('v2', 0.65, 'switch-tap', 0.4, 15);
-  at('v3', 0.06, 'paper-slide', 0.4); at('v3', 0.31, 'switch-tap', 0.4, 15); at('v3', 0.46, 'switch-click-quick', 0.4, 12); at('v3', 0.695, 'switch-click-quick', 0.4, 12); at('v3', 0.875, 'switch-tap', 0.4, 15);
-  at('v4', 0.04, 'bass-hit-short', 0.25); at('v4', 0.12, 'paper-slide', 0.4); at('v4', 0.53, 'paper-slide', 0.4);
+  at('v3', 0.06, 'paper-slide', 0.4); at('v3', 0.235, 'switch-tap', 0.4, 15); at('v3', 0.48, 'switch-click-quick', 0.4, 12); at('v3', 0.665, 'switch-click-quick', 0.4, 12); at('v3', 0.80, 'switch-tap', 0.4, 15);
+  at('v4', 0.04, 'bass-hit-short', 0.25); at('v4', 0.12, 'paper-slide', 0.4); at('v4', 0.41, 'paper-slide', 0.4);
   [0, 1, 2, 3].forEach((i) => { const q = hs('quy'); t.push({ from: q.from + sec(q.vo * 0.08) + i * 4, src: 'switch-tap', volume: 0.33, dur: 12 }); });
   at('quy', 0.3, 'bass-hit-short', 0.32); at('quy', 0.48, 'switch-click-quick', 0.4, 12); at('quy', 0.78, 'switch-click-quick', 0.4, 12);
   t.push({ from: hs('calm').from + sec(0.15), src: 'sparkle-poof-hit', volume: 0.5, dur: 45 });
-  [0, 1, 2].forEach((i) => { const c = hs('calm'); t.push({ from: c.from + sec(c.vo * [0.57, 0.69, 0.76][i]), src: 'switch-click-quick', volume: 0.35, dur: 12 }); });
+  [0, 1, 2].forEach((i) => { const c = hs('calm'); t.push({ from: c.from + sec(c.vo * [0.59, 0.71, 0.78][i]), src: 'switch-click-quick', volume: 0.35, dur: 12 }); });
   const o = hs('outro').from;
   t.push({ from: o - 40, src: 'riser-cine', volume: 0.3, dur: 44 });
   t.push({ from: o + 36, src: 'impact-cine-big', volume: 0.8, dur: 60 });
