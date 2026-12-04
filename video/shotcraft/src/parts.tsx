@@ -25,11 +25,11 @@ export const Rich: React.FC<{ text: string; color?: string; bold?: string; size:
   </div>
 );
 
-export const Header: React.FC<{ progress: number }> = ({ progress }) => (
+export const Header: React.FC<{ progress: number; title?: string; sub?: string }> = ({ progress, title = 'HƯỚNG DẪN KÊ KHAI 03/CNKD-TMĐT', sub = 'Ứng dụng eTax Mobile • Nghị định 117/2025/NĐ-CP' }) => (
   <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: 162 }}>
     <div style={{ height: 150, background: `linear-gradient(180deg, ${C.redMid}, ${C.red})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 38, color: C.white, letterSpacing: 0.5 }}>HƯỚNG DẪN KÊ KHAI 03/CNKD-TMĐT</div>
-      <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 26, color: '#FFD9D2' }}>Ứng dụng eTax Mobile • Nghị định 117/2025/NĐ-CP</div>
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 38, color: C.white, letterSpacing: 0.5 }}>{title}</div>
+      <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 26, color: '#FFD9D2' }}>{sub}</div>
     </div>
     <div style={{ height: 12, background: C.redDeep }}>
       <div style={{ height: 12, width: W * progress, background: C.gold }} />
