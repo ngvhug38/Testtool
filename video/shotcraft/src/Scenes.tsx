@@ -154,7 +154,7 @@ export const Confetti: React.FC<{ f: number; at: number; cx: number; cy: number 
 
 // ───────────────── OUTRO · logo-shrink-wordmark-lockup (vertical adaptation: icon yields upward)
 export const OUTRO_LOCK = 36; // frame where the ring lands (impact)
-export const OutroScene: React.FC<{ s: Shot }> = ({ s }) => {
+export const OutroScene: React.FC<{ s: Shot; tags?: [string, string] }> = ({ s, tags = ['#SepHungTrumKiotviet #HoKinhDoanh #eTaxMobile', '#03CNKDTMDT #HoanThue #ThuongMaiDienTu'] }) => {
   const { f } = useEnvelope(s.dur);
   const D = 132; // card's lockup length @30fps
   const u = (a: number, b: number, e = Easing.inOut(Easing.cubic)) => interpolate(f, [a * D, b * D], [0, 1], { ...clamp, easing: e });
@@ -195,7 +195,7 @@ export const OutroScene: React.FC<{ s: Shot }> = ({ s }) => {
         <div style={{ background: C.white, color: C.red, fontFamily: FONT, fontWeight: 900, fontSize: 46, padding: '22px 60px', borderRadius: 70 }}>LƯU LẠI & CHIA SẺ</div>
         <div style={{ border: `4px solid ${C.gold}`, color: C.gold, fontFamily: FONT, fontWeight: 900, fontSize: 46, padding: '18px 60px', borderRadius: 70 }}>+ FOLLOW KÊNH</div>
         <div style={{ marginTop: 40, fontFamily: FONT, fontWeight: 500, fontSize: 30, color: '#FFD0C8', textAlign: 'center', lineHeight: 1.6 }}>
-          #SepHungTrumKiotviet #HoKinhDoanh #eTaxMobile<br />#03CNKDTMDT #HoanThue #ThuongMaiDienTu
+          {tags[0]}<br />{tags[1]}
         </div>
       </div>
     </AbsoluteFill>

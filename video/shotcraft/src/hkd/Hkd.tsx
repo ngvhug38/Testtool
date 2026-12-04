@@ -440,7 +440,7 @@ const Calm: React.FC<{ s: HShot }> = ({ s }) => {
     <AbsoluteFill style={{ opacity: a }}>
       <div style={{ position: 'absolute', left: 0, width: W, top: 330 - demote * 110, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${1 - demote * 0.28})` }}>
         <div style={{ transform: `scale(${chk})` }}><Check size={190} bg={C.gold} fg={C.red} /></div>
-        <T s={56} w={800} c="#FFD9D2" style={{ marginTop: 34 }}>THÁNG 12/2026</T>
+        <T s={56} w={800} c="#FFD9D2" style={{ marginTop: 64 }}>THÁNG 12/2026</T>
         <T s={112} w={900} c={C.white} style={{ textAlign: 'center' }}>CHƯA CẦN<br />LÀM GÌ!</T>
       </div>
       <div style={{ position: 'absolute', left: 70, top: 860, width: 940, opacity: fadeUp(f, r(0.6)) }}>
@@ -512,7 +512,7 @@ export const HkdPromo: React.FC<{ bgm: boolean }> = ({ bgm }) => {
         <Sequence key={s.id} from={s.from} durationInFrames={s.dur} name={s.id}>
           {s.id === 'hook' ? <HookH s={s} /> : s.id === 'intro' ? <IntroH s={s} /> : s.id === 'v1' ? <V1 s={s} /> : s.id === 'deadline' ? <Deadline s={s} />
             : s.id === 'v2' ? <V2 s={s} /> : s.id === 'v3' ? <V3 s={s} /> : s.id === 'v4' ? <V4 s={s} /> : s.id === 'y2027' ? <Y2027 s={s} />
-            : s.id === 'calm' ? <Calm s={s} /> : <OutroScene s={{ ...s, k: undefined } as never} />}
+            : s.id === 'calm' ? <Calm s={s} /> : <OutroScene s={{ ...s, k: undefined } as never} tags={['#SepHungTrumKiotviet #HoKinhDoanh #HoaDonDienTu', '#SoS2a #ToKhai01CNKD #BHXH #ThueHKD']} />}
           {s.id === 'calm' ? <ConfettiAt at={sec(0.2)} /> : null}
           <Sequence from={LEAD} name={`vo-${s.id}`}><Audio src={staticFile(`hkd/vo/${s.id}.mp3`)} /></Sequence>
         </Sequence>
