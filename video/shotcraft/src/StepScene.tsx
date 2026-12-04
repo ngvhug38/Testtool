@@ -1,0 +1,108 @@
+import React from 'react';
+import { AbsoluteFill, Easing, Img, interpolate, staticFile } from 'remotion';
+import { C, FONT, FPS, W } from './theme';
+import { clamp, ease, Rich, useEnvelope } from './parts';
+import { LEAD, Shot } from './timeline';
+
+// Steps whose highlight is a "submit" moment get the crash-zoom-punch (impact variant).
+// Card rule: crash zoom ≤ 2 per film → steps 3 (Nộp hồ sơ) and 13 (Nộp tờ khai).
+export const CRASH_STEPS = [3, 13];
+
+const AREA_TOP = 640;
+const AREA_BOT = 1812;
+const AREA_H = AREA_BOT - AREA_TOP;
+const PHONE_H = 1110;
+const IMG_W = 860, IMG_H = 1700; // texture size (approx; per-image aspect handled via height)
+
+/** frame (scene-local) at which the camera moves to the highlighted control */
+export const focusFrame = (s: Shot) => LEAD + Math.round(Math.max(1.4, s.vo * 0.42) * FPS);
+
+export const StepScene: React.FC<{ s: Shot }> = ({ s }) => {
+  const { f, a, enter } = useEnvelope(s.dur);
+  const k = s.k!;
+  const hl = s.hl!;
+  const crash = CRASH_STEPS.includes(k);
+  const ff = focusFrame(s);
+
+  const phoneW = (PHONE_H * IMG_W) / IMG_H;
+  // target zoom: highlight ≈ 82% of area width or 55% of area height, capped (texture sharpness)
+  const hw = (hl[2] - hl[0]) * phoneW, hh = (hl[3] - hl[1]) * PHONE_H;
+  const zT = Math.max(1.05, Math.min((W * 0.82) / hw, (AREA_H * 0.55) / hh, 1.45));
+
+  // camera progress 0→1
+  const p = crash
+    ? interpolate(f, [ff, ff + 6], [0, 1], { ...clamp, easing: Easing.bezier(0.55, 0, 0.7, 1) })
+    : interpolate(f, [ff, ff + 20], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
+  const zoom = 1 + (zT - 1) * p;
+  // impact shake (crash variant only): 14px · e^(-t/1.8), 6f
+  const since = f - (ff + 6);
+  const env = crash && since >= 0 ? 14 * Math.exp(-since / 1.8) : 0;
+  const sx = env * Math.sin(since * 3.3), sy = env * 0.7 * Math.sin(since * 4.1 + 0.9);
+
+  // focus point in phone-local px
+  const hx = ((hl[0] + hl[2]) / 2) * phoneW, hy = ((hl[1] + hl[3]) / 2) * PHONE_H;
+  // rest: phone centred in area. focused: highlight moves toward area centre, clamped so phone stays inside
+  const restX = (W - phoneW) / 2, restY = (AREA_H - PHONE_H) / 2;
+  let tx = restX + ((W / 2 - (restX + hx * zoom)) * p);
+  let ty = restY + ((AREA_H / 2 - (restY + hy * zoom)) * p);
+  const pw = phoneW * zoom, ph = PHONE_H * zoom;
+  tx = pw > W ? Math.min(Math.max(tx, W - pw), 0) : Math.min(Math.max(tx, 0), W - pw);
+  ty = ph > AREA_H ? Math.min(Math.max(ty, AREA_H - ph), 0) : Math.min(Math.max(ty, 0), AREA_H - ph);
+  // keep the zoom origin consistent: we position top-left and scale from top-left
+  const rise = (1 - enter) * 140;
+  // 2.5D: gentle yaw/pitch drift that flattens when focusing (readability first)
+  const yaw = interpolate(f, [0, ff], [-11, -5], clamp) * (1 - p);
+  const pitch = interpolate(f, [0, ff], [7, 3], clamp) * (1 - p);
+
+  // highlight ring
+  const ringIn = interpolate(f, [ff + (crash ? 6 : 12), ff + (crash ? 12 : 22)], [0, 1], clamp);
+  const pulse = 0.5 + 0.5 * Math.sin((f - ff) / 4);
+  const pad = 10 + 6 * pulse;
+
+  // multiplane background layer: blurred, enlarged screenshot moving at 0.35× of the camera
+  const bgShift = (tx - restX) * 0.35;
+
+  const textIn = interpolate(f, [0, 12], [0, 1], { ...clamp, easing: ease });
+  return (
+    <AbsoluteFill style={{ opacity: a }}>
+      {/* background parallax layer */}
+      <div style={{ position: 'absolute', left: 0, top: AREA_TOP - 80, width: W, height: AREA_H + 160, overflow: 'hidden', opacity: 0.22 }}>
+        <Img src={staticFile(`phones/s${String(k).padStart(2, '0')}.png`)}
+          style={{ position: 'absolute', height: 1900, left: (W - 950) / 2 + bgShift - 80, top: -200 + (ty - restY) * 0.35, filter: 'blur(14px) saturate(0.9)' }} />
+      </div>
+
+      {/* text block */}
+      <div style={{ position: 'absolute', left: 60, top: 190, width: 960, opacity: textIn, transform: `translateY(${(1 - textIn) * 26}px)` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div style={{ background: C.red, color: C.white, fontFamily: FONT, fontWeight: 800, fontSize: 38, padding: '8px 28px', borderRadius: 40 }}>BƯỚC {k}</div>
+          <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 30, color: C.grey }}>/ 15</div>
+          {s.tag ? (
+            <div style={{ marginLeft: 'auto', background: C.gold, color: C.ink, fontFamily: FONT, fontWeight: 800, fontSize: 28, padding: '10px 22px', borderRadius: 30 }}>{s.tag}</div>
+          ) : null}
+        </div>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 52, color: C.ink, marginTop: 18, lineHeight: 1.2 }}>{s.title}</div>
+        <div style={{ marginTop: 10 }}><Rich text={s.desc!} size={36} /></div>
+      </div>
+
+      {/* phone stage */}
+      <div style={{ position: 'absolute', left: 0, top: AREA_TOP, width: W, height: AREA_H, overflow: 'hidden', perspective: 2200 }}>
+        <div style={{
+          position: 'absolute', left: tx + sx, top: ty + sy + rise, width: phoneW, height: PHONE_H,
+          transform: `scale(${zoom}) rotateY(${yaw}deg) rotateX(${pitch}deg)`, transformOrigin: '0 0',
+          filter: `drop-shadow(0 ${30 + 10 * (1 - p)}px 40px rgba(60,10,10,0.28))`,
+        }}>
+          <Img src={staticFile(`phones/s${String(k).padStart(2, '0')}.png`)} style={{ width: phoneW, height: PHONE_H }} />
+          {ringIn > 0 ? (
+            <div style={{
+              position: 'absolute',
+              left: hl[0] * phoneW - pad / zoom, top: hl[1] * PHONE_H - pad / zoom,
+              width: (hl[2] - hl[0]) * phoneW + (2 * pad) / zoom, height: (hl[3] - hl[1]) * PHONE_H + (2 * pad) / zoom,
+              border: `${6 / zoom}px solid ${C.gold}`, borderRadius: 14 / zoom, opacity: ringIn,
+              boxShadow: `0 0 ${18 / zoom}px ${6 / zoom}px rgba(245,183,0,${0.35 + 0.3 * pulse})`,
+            }} />
+          ) : null}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};

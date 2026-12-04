@@ -1,0 +1,228 @@
+[
+ {
+  "id": "hook",
+  "vo": 10.998
+ },
+ {
+  "id": "intro",
+  "vo": 6.766
+ },
+ {
+  "id": "s01",
+  "vo": 4.049,
+  "k": 1,
+  "title": "Mở danh sách chức năng",
+  "desc": "Đăng nhập **eTax Mobile** → chọn **Xem tất cả chức năng**.",
+  "hl": [
+   0.06,
+   0.43,
+   0.92,
+   0.49
+  ],
+  "tag": null
+ },
+ {
+  "id": "s02",
+  "vo": 9.874,
+  "k": 2,
+  "title": "Chọn tờ khai 03/CNKD-TMĐT",
+  "desc": "Chọn tab **Hộ kinh doanh** → **Hoàn thuế** → **Tờ khai đề nghị hoàn thuế cho hoạt động kinh doanh TMĐT áp dụng cho năm 2025 (03/CNKD-TMĐT)**.",
+  "hl": [
+   0.08,
+   0.395,
+   0.92,
+   0.565
+  ],
+  "tag": null
+ },
+ {
+  "id": "s03",
+  "vo": 4.676,
+  "k": 3,
+  "title": "Nộp hồ sơ",
+  "desc": "Hệ thống hiển thị thủ tục hành chính tương ứng với tờ khai 03/CNKD-TMĐT. Nhấn **Nộp hồ sơ**.",
+  "hl": [
+   0.11,
+   0.66,
+   0.89,
+   0.73
+  ],
+  "tag": null
+ },
+ {
+  "id": "s04",
+  "vo": 7.628,
+  "k": 4,
+  "title": "Kiểm tra kỳ kê khai",
+  "desc": "Hệ thống hiển thị thông tin người nộp thuế và kỳ kê khai (**năm hiện tại − 1**). Nhấn **Tiếp tục** để ứng dụng kiểm tra điều kiện hoàn thuế.",
+  "hl": [
+   0.49,
+   0.875,
+   0.92,
+   0.945
+  ],
+  "tag": "⚠ DỄ BỊ TỪ CHỐI"
+ },
+ {
+  "id": "warn",
+  "vo": 13.401
+ },
+ {
+  "id": "s05",
+  "vo": 8.673,
+  "k": 5,
+  "title": "Xác nhận doanh thu",
+  "desc": "Hệ thống tự động lấy số liệu cơ quan thuế đã tổng hợp. Đồng ý → giữ **Không** và nhấn **Tiếp tục**. Muốn khai theo số thực tế → chọn **Có**.",
+  "hl": [
+   0.07,
+   0.437,
+   0.55,
+   0.485
+  ],
+  "tag": "QUAN TRỌNG"
+ },
+ {
+  "id": "s06",
+  "vo": 5.068,
+  "k": 6,
+  "title": "Khai doanh thu thực tế",
+  "desc": "Khi chọn **Có**, hệ thống hiển thị thêm các trường để nhập **doanh thu kê khai**, **lý do** và **đính kèm hồ sơ**.",
+  "hl": [
+   0.08,
+   0.565,
+   0.91,
+   0.765
+  ],
+  "tag": null
+ },
+ {
+  "id": "s07",
+  "vo": 4.362,
+  "k": 7,
+  "title": "Xem chi tiết doanh thu",
+  "desc": "Nhấn **Xem chi tiết** tại từng nhóm ngành nghề để xem bảng doanh thu chi tiết – giống chức năng Tra cứu doanh thu Hộ kinh doanh.",
+  "hl": [
+   0.08,
+   0.19,
+   0.91,
+   0.385
+  ],
+  "tag": null
+ },
+ {
+  "id": "s08",
+  "vo": 5.407,
+  "k": 8,
+  "title": "Số thuế đã nộp NSNN",
+  "desc": "Kê khai **số thuế đã nộp vào NSNN** cho hoạt động kinh doanh trên nền tảng TMĐT. Số liệu được **tự động lấy** từ dữ liệu cơ quan thuế.",
+  "hl": [
+   0.09,
+   0.59,
+   0.88,
+   0.835
+  ],
+  "tag": null
+ },
+ {
+  "id": "s09",
+  "vo": 7.706,
+  "k": 9,
+  "title": "Đề nghị xử lý nộp thừa",
+  "desc": "Mục III: chỉ tiêu **[18] Đề nghị hoàn trả** và **[19] Đề nghị bù trừ nghĩa vụ thuế phải nộp các kỳ khác** do hệ thống **tự động tính**, không cho sửa.",
+  "hl": [
+   0.08,
+   0.26,
+   0.92,
+   0.83
+  ],
+  "tag": "TỰ ĐỘNG TÍNH"
+ },
+ {
+  "id": "s10",
+  "vo": 7.236,
+  "k": 10,
+  "title": "Thông tin nhận tiền hoàn",
+  "desc": "Khi [18.3] ≥ 0, mặc định chọn **Chuyển khoản** (Tiền mặt bị khóa). Nhập đủ **Tên chủ tài khoản, Số tài khoản, Tỉnh/Thành phố, Ngân hàng/KBNN**.",
+  "hl": [
+   0.08,
+   0.27,
+   0.92,
+   0.81
+  ],
+  "tag": "⚠ NHẬP KỸ"
+ },
+ {
+  "id": "s11",
+  "vo": 4.911,
+  "k": 11,
+  "title": "Đề nghị bù trừ",
+  "desc": "Màn hình này chỉ hiển thị khi chỉ tiêu **[19.3] Tổng cộng đề nghị bù trừ** nghĩa vụ thuế phải nộp các kỳ khác **lớn hơn 0**.",
+  "hl": [
+   0.08,
+   0.31,
+   0.93,
+   0.59
+  ],
+  "tag": null
+ },
+ {
+  "id": "s12",
+  "vo": 3.631,
+  "k": 12,
+  "title": "Kiểm tra lại tờ khai",
+  "desc": "Nhấn **Tiếp tục** → màn hình **Thông tin chi tiết tờ khai**. Kiểm tra lại toàn bộ thông tin đã chính xác chưa.",
+  "hl": [
+   0.07,
+   0.785,
+   0.92,
+   0.945
+  ],
+  "tag": null
+ },
+ {
+  "id": "s13",
+  "vo": 3.709,
+  "k": 13,
+  "title": "Đính kèm tài liệu",
+  "desc": "Nhấn **Tiếp tục** → màn hình **Đính kèm tài liệu**: chọn tên tài liệu và tải hồ sơ lên (PDF, JPG, PNG, DOC, XLS…).",
+  "hl": [
+   0.06,
+   0.16,
+   0.94,
+   0.44
+  ],
+  "tag": null
+ },
+ {
+  "id": "s14",
+  "vo": 4.206,
+  "k": 14,
+  "title": "Xác thực OTP",
+  "desc": "Nhấn **Nộp tờ khai** → nhập **mã OTP** được gửi về **SMS và email**.",
+  "hl": [
+   0.11,
+   0.35,
+   0.91,
+   0.45
+  ],
+  "tag": "SẮP XONG!"
+ },
+ {
+  "id": "s15",
+  "vo": 6.269,
+  "k": 15,
+  "title": "Nộp thành công!",
+  "desc": "Hệ thống thông báo **Nộp tờ khai thành công**, kèm mã giao dịch, mã hồ sơ, số tiền đề nghị hoàn, ngày nộp và cơ quan thuế tiếp nhận.",
+  "hl": [
+   0.08,
+   0.47,
+   0.92,
+   0.86
+  ],
+  "tag": "✔ HOÀN TẤT"
+ },
+ {
+  "id": "outro",
+  "vo": 7.471
+ }
+]
