@@ -62,6 +62,14 @@ def phone_img(k):
     for yy in range(h):
         for xx in range(w):
             if px[xx, yy] == key: mp[xx, yy] = 0
+    g = im.convert('L').load(); mp = mask.load()
+    for yy in range(h):
+        dark = [xx for xx in range(w) if g[xx, yy] < 90]
+        if len(dark) < 2:
+            continue
+        x0, x1 = dark[0], dark[-1]
+        for xx in range(0, max(0, x0 - 1)): mp[xx, yy] = 0
+        for xx in range(min(w, x1 + 2), w): mp[xx, yy] = 0
     mask = mask.filter(ImageFilter.GaussianBlur(0.8))
     if os.path.exists(f'crops_sr/s{k}.png'):
         big = Image.open(f'crops_sr/s{k}.png').convert('RGB')
@@ -92,7 +100,7 @@ STEPS = {
 6: ('Khai doanh thu thực tế', 'Khi chọn **Có**, hệ thống hiển thị thêm các trường để nhập **doanh thu kê khai**, **lý do** và **đính kèm hồ sơ**.'),
 7: ('Xem chi tiết doanh thu', 'Nhấn **Xem chi tiết** tại từng nhóm ngành nghề để xem bảng doanh thu chi tiết – giống chức năng Tra cứu doanh thu Hộ kinh doanh.'),
 8: ('Số thuế đã nộp NSNN', 'Kê khai **số thuế đã nộp vào NSNN** cho hoạt động kinh doanh trên nền tảng TMĐT. Số liệu được **tự động lấy** từ dữ liệu cơ quan thuế.'),
-9: ('Đề nghị xử lý nộp thừa', 'Mục III: chỉ tiêu **[18] Đề nghị hoàn trả** và **[19] Đề nghị bù trừ nghĩa vụ thuế các kỳ khác** do hệ thống **tự động tính**, không cho sửa.'),
+9: ('Đề nghị xử lý nộp thừa', 'Mục III: chỉ tiêu **[18] Đề nghị hoàn trả** và **[19] Đề nghị bù trừ nghĩa vụ thuế phải nộp các kỳ khác** do hệ thống **tự động tính**, không cho sửa.'),
 10: ('Thông tin nhận tiền hoàn', 'Khi [18.3] ≥ 0, mặc định chọn **Chuyển khoản** (Tiền mặt bị khóa). Nhập đủ **Tên chủ tài khoản, Số tài khoản, Tỉnh/Thành phố, Ngân hàng/KBNN**.'),
 11: ('Đề nghị bù trừ', 'Màn hình này chỉ hiển thị khi chỉ tiêu **[19.3] Tổng cộng đề nghị bù trừ** nghĩa vụ thuế phải nộp các kỳ khác **lớn hơn 0**.'),
 12: ('Kiểm tra lại tờ khai', 'Nhấn **Tiếp tục** → màn hình **Thông tin chi tiết tờ khai**. Kiểm tra lại toàn bộ thông tin đã chính xác chưa.'),
@@ -132,18 +140,19 @@ def step_frames(k):
     top = int(y + 24); bottom = 1815
     area = (40, top, W - 40, bottom); aw, ah = area[2] - area[0], area[3] - area[1]
     pw0, ph0 = phone.size
-    s0 = min((ah - 20) / ph0, 560 / pw0)
+    s0 = min((ah - 20) / ph0, 620 / pw0)
     hb = HL[k]; hcx, hcy = (hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2
     hw = (hb[2] - hb[0]) * pw0; hh = (hb[3] - hb[1]) * ph0
     # zoom factor so highlight occupies ~ 80% width or 55% height of area
-    z = min(aw * 0.86 / (hw * s0), ah * 0.6 / (hh * s0), 1.4); z = max(z, 1.0)
+    z = min(aw * 0.86 / (hw * s0), ah * 0.6 / (hh * s0), 1.3); z = max(z, 1.0)
     amask = Image.new('L', (aw, ah), 0); ImageDraw.Draw(amask).rounded_rectangle((0, 0, aw - 1, ah - 1), 36, fill=255)
     n = int(dur * FPS)
-    zin, zout = 1.4, dur - 1.1
+    zin, zout = 2.4, dur - 1.0
     for i in range(n):
         t = i / FPS
         fr = base.copy()
         a = content_alpha(t, dur)
+        if k == 1 and t < 0.5: fr = Image.blend(RED_BG(), fr, ease(t / 0.5))
         # phone
         e_in = ease((t - 0.1) / 0.7)
         ez = easeio((t - zin) / 0.9) * (1 - easeio((t - zout) / 0.7))
@@ -154,6 +163,9 @@ def step_frames(k):
         hx = cx0 + (hcx - 0.5) * pw; hy = cy0 + (hcy - 0.5) * ph
         tx = hx + (cx0 - hx) * ez; ty = hy + (cy0 - hy) * ez
         px = tx - hcx * pw; py = ty - hcy * ph
+        if ez > 0:
+            px = min(max(px, aw - pw), 0) if pw > aw else min(max(px, 0), aw - pw)
+            py = min(max(py, ah - ph), 0) if ph > ah else min(max(py, 0), ah - ph)
         layer = Image.new('RGBA', (aw, ah), (0, 0, 0, 0))
         # soft shadow
         pim = phone.resize((pw, ph), Image.LANCZOS, reducing_gap=2.0)
@@ -187,8 +199,9 @@ def warn_frames():
     cards = []
     y = 470
     for j, s in enumerate(WARN):
-        hgt = rich(None, s, 190, 0, 800, 36, lh=1.4) + 70
-        cards.append((y, hgt, s)); y += hgt + 36
+        hgt = rich(None, s, 190, 0, 820, 41, lh=1.4) + 76
+        cards.append((y, hgt, s)); y += hgt + 40
+    tipy = y + 20
     n = int(dur * FPS)
     for i in range(n):
         t = i / FPS; fr = base.copy()
@@ -206,14 +219,30 @@ def warn_frames():
             cd.rounded_rectangle((60, cy, 76, cy + ch), 8, fill=RED)
             cd.ellipse((100, cy + 32, 164, cy + 96), fill=RED)
             cd.text((132, cy + 64), str(j + 1), font=F(36, True), fill=WHITE, anchor='mm')
-            rich(cd, s, 190, cy + 34, 800, 36, lh=1.4)
+            rich(cd, s, 190, cy + 36, 820, 41, lh=1.4)
             C.putalpha(C.getchannel('A').point(lambda v: int(v * ca)))
             L.alpha_composite(C, (int((1 - ca) * 80), 0))
+        ta2 = ease((t - 6.0) / 0.5)
+        if ta2 > 0:
+            T = Image.new('RGBA', (W, H), (0, 0, 0, 0)); tdd = ImageDraw.Draw(T)
+            tdd.rounded_rectangle((60, tipy, W - 60, tipy + 230), 28, fill=RED)
+            tdd.text((W / 2, tipy + 50), 'MẸO: KIỂM TRA TRƯỚC KHI NỘP', font=F(40, True), fill=GOLD, anchor='mm')
+            rich(tdd, 'Vào **Hộ kinh doanh → Tra cứu doanh thu Hộ kinh doanh** để xem doanh thu và số thuế sàn đã khấu trừ.', 90, tipy + 90, 900, 36, color=WHITE, bcolor=GOLD, align='center')
+            T.putalpha(T.getchannel('A').point(lambda v: int(v * ta2)))
+            L.alpha_composite(T, (0, int((1 - ta2) * 60)))
         a = min(a0, ease((dur - t) / 0.3))
         fr.paste(L, (0, 0), L.getchannel('A').point(lambda v: int(v * a)))
         yield fr
 
 # ---------------- intro / outro ----------------
+_rb = []
+def RED_BG():
+    if not _rb: _rb.append(bg_red())
+    return _rb[0]
+
+def cream_base():
+    b = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(b); header(b, d, 1.0); footer(d); return b
+
 def bg_red():
     im = Image.new('RGB', (W, H), RED); d = ImageDraw.Draw(im)
     for r in range(0, 1400, 6):
@@ -235,8 +264,8 @@ def hook_frames():
     dur = 5.2; base = bg_red(); n = int(dur * FPS)
     ph = phone_img(15); pw0, ph0 = ph.size; ps = 820 / ph0
     phs = ph.resize((int(pw0 * ps), int(ph0 * ps)), Image.LANCZOS)
-    lines = [(300, 'BÁN HÀNG TRÊN SÀN TMĐT?', 60, GOLD, 0.0),
-             (420, 'Doanh thu **dưới 100 triệu**', 54, WHITE, 0.45),
+    lines = [(300, 'BÁN HÀNG TRÊN SÀN TMĐT?', 60, GOLD, -1.0),
+             (420, 'Doanh thu **không quá 100 triệu**', 54, WHITE, 0.3),
              (500, 'mà sàn vẫn **khấu trừ thuế**?', 54, WHITE, 0.8)]
     for i in range(n):
         t = i / FPS; fr = base.copy()
@@ -255,7 +284,7 @@ def hook_frames():
             b = 1 + 0.12 * math.sin(min(1, (t - 1.4) / 0.5) * math.pi) + 0.03 * math.sin(t * 8)
             d.rounded_rectangle((W / 2 - 500 * b, 680 - 80 * b, W / 2 + 500 * b, 680 + 80 * b), 40, fill=GOLD + (int(255 * a),))
             d.text((W / 2, 680), 'BẠN CÓ THỂ ĐƯỢC HOÀN THUẾ!', font=F(int(48 * b), True), fill=RED + (int(255 * a),), anchor='mm')
-        a = ease((t - 2.0) / 0.6)
+        a = ease((t + 1.0) / 0.6)
         if a > 0:
             P = phs.copy(); P.putalpha(P.getchannel('A').point(lambda v: int(v * a)))
             L.alpha_composite(P, (int((W - P.width) / 2), int(860 + (1 - a) * 300)))
@@ -272,27 +301,27 @@ def intro_frames():
     for i in range(n):
         t = i / FPS; fr = base.copy()
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
-        e = ease(t / 0.6); puls = 1 + 0.06 * math.sin(t * 7)
+        e = ease((t + 0.4) / 0.6); puls = 1 + 0.06 * math.sin(t * 7)
         warning_icon(d, W / 2, 330, 120 * e * puls)
-        items = [(560, 'SẮP KẾT THÚC NĂM', 72, GOLD, 0.3), (680, 'HỘ KINH DOANH', 62, WHITE, 0.6),
-                 (760, 'TRÊN SÀN THƯƠNG MẠI ĐIỆN TỬ', 44, WHITE, 0.8)]
+        items = [(560, 'SẮP KẾT THÚC NĂM', 72, GOLD, -0.5), (680, 'HỘ KINH DOANH', 62, WHITE, 0.15),
+                 (760, 'TRÊN SÀN THƯƠNG MẠI ĐIỆN TỬ', 44, WHITE, 0.3)]
         for y, s, sz, col, t0 in items:
             a = ease((t - t0) / 0.5)
             if a > 0: d.text((W / 2, y + (1 - a) * 40), s, font=F(sz, True), fill=col + (int(255 * a),), anchor='mm')
-        a = ease((t - 1.3) / 0.5)
+        a = ease((t - 0.6) / 0.4)
         if a > 0:
             sc = 0.8 + 0.2 * a
             d.rounded_rectangle((W / 2 - 470 * sc, 970 - 130 * sc, W / 2 + 470 * sc, 970 + 130 * sc), 30, fill=(255, 255, 255, int(255 * a)))
             d.text((W / 2, 920), 'ĐỪNG BỎ QUA HƯỚNG DẪN', font=F(int(52 * sc), True), fill=RED + (int(255 * a),), anchor='mm')
             d.text((W / 2, 1015), 'ĐỀ NGHỊ HOÀN THUẾ!', font=F(int(66 * sc), True), fill=RED + (int(255 * a),), anchor='mm')
-        a = ease((t - 2.2) / 0.6)
+        a = ease((t - 1.2) / 0.5)
         if a > 0:
             yy = 1180
             for ln in ['Kê khai tờ khai **03/CNKD-TMĐT**', 'trên ứng dụng **eTax Mobile**', 'theo **Nghị định 117/2025/NĐ-CP**']:
                 T = Image.new('RGBA', (W, 80), (0, 0, 0, 0)); rich(ImageDraw.Draw(T), ln, 60, 10, 960, 42, color=WHITE, bcolor=GOLD, align='center')
                 T.putalpha(T.getchannel('A').point(lambda v: int(v * a))); L.alpha_composite(T, (0, int(yy + (1 - a) * 30)))
                 yy += 70
-        a = ease((t - 3.2) / 0.6)
+        a = ease((t - 2.0) / 0.5)
         if a > 0:
             d.rounded_rectangle((W / 2 - 300, 1510, W / 2 + 300, 1600), 45, fill=GOLD + (int(255 * a),))
             d.text((W / 2, 1555), '15 BƯỚC ĐƠN GIẢN  ▶', font=F(40, True), fill=INK + (int(255 * a),), anchor='mm')
@@ -302,9 +331,9 @@ def intro_frames():
         yield fr
 
 def outro_frames():
-    dur = 8.0; base = bg_red(); n = int(dur * FPS)
+    dur = 8.0; base = bg_red(); n = int(dur * FPS); cb = cream_base()
     for i in range(n):
-        t = i / FPS; fr = base.copy()
+        t = i / FPS; fr = base.copy() if t >= 0.5 else Image.blend(cb, base, ease(t / 0.5))
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
         def txt(y, s, sz, col, t0, bold=True):
             a = ease((t - t0) / 0.5)
