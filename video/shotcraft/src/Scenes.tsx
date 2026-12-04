@@ -181,7 +181,7 @@ export const OutroScene: React.FC<{ s: Shot; tags?: [string, string] }> = ({ s, 
         </div>
       </div>
       {/* wordmark letters */}
-      <div style={{ position: 'absolute', left: 0, width: W, top: 640, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 80, letterSpacing: -1, color: C.white, whiteSpace: 'pre' }}>
+      <div style={{ position: 'absolute', left: 0, width: W, top: 640, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 72, letterSpacing: -1, color: C.white, whiteSpace: 'pre' }}>
         {letters.map((ch, i) => {
           const st = 0.46 + (i * (0.7 - 0.46 - 0.1)) / n;
           const v = u(st, st + 0.1, Easing.out(Easing.cubic));
