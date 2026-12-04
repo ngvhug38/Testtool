@@ -62,7 +62,13 @@ def phone_img(k):
     for yy in range(h):
         for xx in range(w):
             if px[xx, yy] == key: mp[xx, yy] = 0
-    im.putalpha(mask.filter(ImageFilter.GaussianBlur(0.8)))
+    mask = mask.filter(ImageFilter.GaussianBlur(0.8))
+    if os.path.exists(f'crops_sr/s{k}.png'):
+        big = Image.open(f'crops_sr/s{k}.png').convert('RGB')
+        th = 1700; tw = round(big.width * th / big.height)
+        big = big.resize((tw, th), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.4, 70, 2))
+        im = big.convert('RGBA'); mask = mask.resize((tw, th), Image.LANCZOS)
+    im.putalpha(mask)
     return im
 
 def header(img, d, prog=None):
@@ -74,7 +80,7 @@ def header(img, d, prog=None):
 
 def footer(d):
     d.rectangle((0, 1840, W, H), fill=RED)
-    d.text((W / 2, 1880), 'Kênh Thông tin thuế  •  Cập nhật chính sách, hướng dẫn thủ tục thuế', font=F(26), fill=WHITE, anchor='mm')
+    d.text((W / 2, 1880), 'Sếp Hưng Trùm Kiotviet  •  Hướng dẫn thuế cho hộ kinh doanh', font=F(28, True), fill=WHITE, anchor='mm')
 
 # --------------------------------------------------------------------------------
 STEPS = {
@@ -94,6 +100,7 @@ STEPS = {
 14: ('Xác thực OTP', 'Nhấn **Nộp tờ khai** → nhập **mã OTP** được gửi về **SMS và email**.'),
 15: ('Nộp thành công!', 'Hệ thống thông báo **Nộp tờ khai thành công**, kèm mã giao dịch, mã hồ sơ, số tiền đề nghị hoàn, ngày nộp và cơ quan thuế tiếp nhận.'),
 }
+KEY = {4: '⚠ DỄ BỊ TỪ CHỐI', 5: 'QUAN TRỌNG', 9: 'TỰ ĐỘNG TÍNH', 10: '⚠ NHẬP KỸ', 14: 'SẮP XONG!', 15: '✔ HOÀN TẤT'}
 WARN = [
  'Đã có hồ sơ hoàn thuế **đang xử lý** → chờ kết quả, **không cho nộp tiếp**.',
  'Đã **được hoàn thuế** của năm đó → không được nộp tiếp đề nghị hoàn cùng năm.',
@@ -116,6 +123,10 @@ def step_frames(k):
     td.rounded_rectangle((60, 200, 60 + bw, 264), 32, fill=RED)
     td.text((60 + bw / 2, 232), f'BƯỚC {k}', font=F(40, True), fill=WHITE, anchor='mm')
     td.text((80 + bw, 232), f'/ 15', font=F(32), fill=GREY, anchor='lm')
+    if k in KEY:
+        kt = KEY[k]; kw = td.textlength(kt, font=F(30, True)) + 44
+        td.rounded_rectangle((W - 60 - kw, 204, W - 60, 260), 28, fill=GOLD)
+        td.text((W - 60 - kw / 2, 232), kt, font=F(30, True), fill=INK, anchor='mm')
     y = rich(td, '**' + title + '**', 60, 285, 960, 54, bcolor=INK, lh=1.25) + 12
     y = rich(td, desc, 60, y, 960, 39, color=INK, bcolor=RED, lh=1.42)
     top = int(y + 24); bottom = 1815
@@ -125,7 +136,7 @@ def step_frames(k):
     hb = HL[k]; hcx, hcy = (hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2
     hw = (hb[2] - hb[0]) * pw0; hh = (hb[3] - hb[1]) * ph0
     # zoom factor so highlight occupies ~ 80% width or 55% height of area
-    z = min(aw * 0.86 / (hw * s0), ah * 0.6 / (hh * s0), 1.55); z = max(z, 1.0)
+    z = min(aw * 0.86 / (hw * s0), ah * 0.6 / (hh * s0), 1.4); z = max(z, 1.0)
     amask = Image.new('L', (aw, ah), 0); ImageDraw.Draw(amask).rounded_rectangle((0, 0, aw - 1, ah - 1), 36, fill=255)
     n = int(dur * FPS)
     zin, zout = 1.4, dur - 1.1
@@ -145,7 +156,7 @@ def step_frames(k):
         px = tx - hcx * pw; py = ty - hcy * ph
         layer = Image.new('RGBA', (aw, ah), (0, 0, 0, 0))
         # soft shadow
-        pim = phone.resize((pw, ph), Image.BICUBIC)
+        pim = phone.resize((pw, ph), Image.LANCZOS, reducing_gap=2.0)
         layer.alpha_composite(pim, (int(px), int(py))) if -pw < px < aw and -ph < py < ah else None
         # highlight box
         hl_a = easeio((t - (zin + 0.6)) / 0.4) * (1 - easeio((t - zout) / 0.4))
@@ -220,8 +231,44 @@ def warning_icon(d, cx, cy, s, col=GOLD):
     d.regular_polygon((cx, cy, s), 3, rotation=0, fill=col)
     d.text((cx, cy + s * 0.12), '!', font=F(int(s * 0.9), True), fill=RED, anchor='mm')
 
+def hook_frames():
+    dur = 5.2; base = bg_red(); n = int(dur * FPS)
+    ph = phone_img(15); pw0, ph0 = ph.size; ps = 820 / ph0
+    phs = ph.resize((int(pw0 * ps), int(ph0 * ps)), Image.LANCZOS)
+    lines = [(300, 'BÁN HÀNG TRÊN SÀN TMĐT?', 60, GOLD, 0.0),
+             (420, 'Doanh thu **dưới 100 triệu**', 54, WHITE, 0.45),
+             (500, 'mà sàn vẫn **khấu trừ thuế**?', 54, WHITE, 0.8)]
+    for i in range(n):
+        t = i / FPS; fr = base.copy()
+        L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+        for y, s_, sz, col, t0 in lines:
+            a = ease((t - t0) / 0.3)
+            if a <= 0: continue
+            T = Image.new('RGBA', (W, 110), (0, 0, 0, 0))
+            rich(ImageDraw.Draw(T), s_ if '**' in s_ else '**' + s_ + '**', 30, 10, 1020, sz, color=WHITE, bcolor=GOLD if col == WHITE else col, align='center')
+            sc = 1 + 0.25 * (1 - a)
+            T = T.resize((int(W * sc), int(110 * sc)), Image.LANCZOS)
+            T.putalpha(T.getchannel('A').point(lambda v: int(v * a)))
+            L.alpha_composite(T, (int((W - W * sc) / 2), int(y - 55 * (sc - 1))))
+        a = ease((t - 1.4) / 0.35)
+        if a > 0:
+            b = 1 + 0.12 * math.sin(min(1, (t - 1.4) / 0.5) * math.pi) + 0.03 * math.sin(t * 8)
+            d.rounded_rectangle((W / 2 - 500 * b, 680 - 80 * b, W / 2 + 500 * b, 680 + 80 * b), 40, fill=GOLD + (int(255 * a),))
+            d.text((W / 2, 680), 'BẠN CÓ THỂ ĐƯỢC HOÀN THUẾ!', font=F(int(48 * b), True), fill=RED + (int(255 * a),), anchor='mm')
+        a = ease((t - 2.0) / 0.6)
+        if a > 0:
+            P = phs.copy(); P.putalpha(P.getchannel('A').point(lambda v: int(v * a)))
+            L.alpha_composite(P, (int((W - P.width) / 2), int(860 + (1 - a) * 300)))
+        a = ease((t - 2.8) / 0.4)
+        if a > 0:
+            d.rounded_rectangle((90, 1700, W - 90, 1800), 50, fill=WHITE + (int(255 * a),))
+            d.text((W / 2, 1750), 'Xem hết 15 bước để không bị từ chối hồ sơ ▼', font=F(34, True), fill=RED + (int(255 * a),), anchor='mm')
+        aa = ease((dur - t) / 0.25)
+        fr.paste(L, (0, 0), L.getchannel('A').point(lambda v: int(v * aa)))
+        yield fr
+
 def intro_frames():
-    dur = 7.0; base = bg_red(); n = int(dur * FPS)
+    dur = 5.5; base = bg_red(); n = int(dur * FPS)
     for i in range(n):
         t = i / FPS; fr = base.copy()
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
@@ -249,7 +296,7 @@ def intro_frames():
         if a > 0:
             d.rounded_rectangle((W / 2 - 300, 1510, W / 2 + 300, 1600), 45, fill=GOLD + (int(255 * a),))
             d.text((W / 2, 1555), '15 BƯỚC ĐƠN GIẢN  ▶', font=F(40, True), fill=INK + (int(255 * a),), anchor='mm')
-        d.text((W / 2, 1830), 'Kênh Thông tin thuế', font=F(34, True), fill=(255, 220, 210, int(255 * e)), anchor='mm')
+        d.text((W / 2, 1830), 'Sếp Hưng Trùm Kiotviet', font=F(38, True), fill=(255, 220, 210, int(255 * e)), anchor='mm')
         aa = ease((dur - t) / 0.35)
         fr.paste(L, (0, 0), L.getchannel('A').point(lambda v: int(v * aa)))
         yield fr
@@ -275,10 +322,11 @@ def outro_frames():
             p = 1 + 0.04 * math.sin(t * 6)
             d.rounded_rectangle((W / 2 - 450 * p, 1050 - 60 * p, W / 2 + 450 * p, 1050 + 60 * p), 60, fill=WHITE + (int(255 * a),))
             d.text((W / 2, 1050), '👉 CHIA SẺ cho hộ kinh doanh khác'.replace('👉 ', ''), font=F(38, True), fill=RED + (int(255 * a),), anchor='mm')
-        txt(1260, 'Kênh Thông tin thuế', 56, GOLD, 2.4)
-        txt(1330, 'Cập nhật chính sách, hướng dẫn thủ tục thuế', 32, WHITE, 2.6, False)
-        txt(1375, 'dễ hiểu, dễ thực hiện!', 32, WHITE, 2.7, False)
-        txt(1560, '#KenhThongTinThue  #HoKinhDoanh  #eTaxMobile', 30, (255, 210, 200), 3.2, False)
+        txt(1240, 'Follow', 34, WHITE, 2.3, False)
+        txt(1300, 'Sếp Hưng Trùm Kiotviet', 60, GOLD, 2.4)
+        txt(1380, 'Cập nhật chính sách, hướng dẫn thủ tục thuế', 32, WHITE, 2.6, False)
+        txt(1425, 'dễ hiểu, dễ thực hiện!', 32, WHITE, 2.7, False)
+        txt(1560, '#SepHungTrumKiotviet  #HoKinhDoanh  #eTaxMobile', 30, (255, 210, 200), 3.2, False)
         txt(1610, '#03CNKDTMDT  #HoanThue  #ThuongMaiDienTu', 30, (255, 210, 200), 3.3, False)
         aa = ease(t / 0.3) * ease((dur - t) / 0.6)
         fr.paste(L, (0, 0), L.getchannel('A').point(lambda v: int(v * aa)))
@@ -288,13 +336,13 @@ def render(job):
     name, gen = job
     out = f'clips/{name}.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
-    G = {'intro': intro_frames, 'warn': warn_frames, 'outro': outro_frames}
+                          '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    G = {'hook': hook_frames, 'intro': intro_frames, 'warn': warn_frames, 'outro': outro_frames}
     it = G[name]() if name in G else step_frames(int(name[1:]))
     for fr in it: p.stdin.write(fr.tobytes())
     p.stdin.close(); p.wait(); return out
 
-ORDER = ['intro', 's01', 's02', 's03', 's04', 'warn'] + [f's{k:02d}' for k in range(5, 16)] + ['outro']
+ORDER = ['hook', 'intro', 's01', 's02', 's03', 's04', 'warn'] + [f's{k:02d}' for k in range(5, 16)] + ['outro']
 if __name__ == '__main__':
     os.makedirs('clips', exist_ok=True)
     sel = sys.argv[1:] or ORDER
