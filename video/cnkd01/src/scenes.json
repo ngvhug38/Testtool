@@ -1,0 +1,294 @@
+[
+ {
+  "id": "hook",
+  "vo": 6.609
+ },
+ {
+  "id": "a1",
+  "vo": 4.989,
+  "k": 1,
+  "st": 1,
+  "title": "Chọn phân hệ Hộ kinh doanh",
+  "desc": "Đăng nhập **eTax Mobile** (VNeID hoặc tài khoản thuế điện tử) → khung **Xem tất cả chức năng** → chọn **Hộ kinh doanh**.",
+  "hl": [
+   0.33,
+   0.455,
+   0.68,
+   0.55
+  ],
+  "tag": null,
+  "ar": 0.5153,
+  "fo": 3.64
+ },
+ {
+  "id": "a2",
+  "vo": 1.332,
+  "k": 2,
+  "st": 1,
+  "title": "Mở mục Khai thuế",
+  "desc": "Trong danh sách chức năng của Hộ kinh doanh, bấm **Khai thuế** (10 chức năng).",
+  "hl": [
+   0.043,
+   0.36,
+   0.924,
+   0.443
+  ],
+  "tag": null,
+  "ar": 0.5176
+ },
+ {
+  "id": "a3",
+  "vo": 6.687,
+  "k": 3,
+  "st": 2,
+  "title": "Chọn đúng mẫu tờ khai",
+  "desc": "Chọn **Tờ khai đối với hộ, cá nhân kinh doanh có doanh thu năm trên 1 tỷ (TT50/2026)** áp dụng cho kỳ từ 2026.",
+  "hl": [
+   0.036,
+   0.326,
+   0.956,
+   0.427
+  ],
+  "tag": "⚠ KHÔNG CHỌN MẪU TT40/2021",
+  "ar": 0.5494,
+  "fo": 1.19
+ },
+ {
+  "id": "a4",
+  "vo": 3.239,
+  "k": 4,
+  "st": 2,
+  "title": "Xác nhận thủ tục",
+  "desc": "Tích chọn **1.011022 – Khai thuế/Thông báo doanh thu** đối với hộ, cá nhân kinh doanh → bấm **Đồng ý**.",
+  "hl": [
+   0.04,
+   0.42,
+   0.97,
+   0.61
+  ],
+  "tag": null,
+  "ar": 0.5482
+ },
+ {
+  "id": "a5",
+  "vo": 3.579,
+  "k": 5,
+  "st": 3,
+  "title": "Loại tờ khai & kỳ kê khai",
+  "desc": "Loại tờ khai: **Chính thức**. Kỳ kê khai: **Kỳ Quý** (hoặc Kỳ Tháng/Lần phát sinh tùy phương pháp đã đăng ký).",
+  "hl": [
+   0.03,
+   0.8,
+   0.6,
+   0.855
+  ],
+  "tag": null,
+  "ar": 0.6265,
+  "fo": 1.95
+ },
+ {
+  "id": "a6",
+  "vo": 9.456,
+  "k": 6,
+  "st": 3,
+  "title": "Năm, quý & phụ lục giảm GTGT",
+  "desc": "Kỳ năm **2026**, chọn quý. Phụ lục giảm thuế GTGT: **Có** nếu ngành nghề được giảm, **Không** nếu không → **Tiếp tục**.",
+  "hl": [
+   0.0,
+   0.64,
+   0.75,
+   0.725
+  ],
+  "tag": null,
+  "ar": 0.6265,
+  "fo": 2.2
+ },
+ {
+  "id": "a7",
+  "vo": 6.896,
+  "k": 7,
+  "st": 4,
+  "title": "Chọn đối tượng kê khai",
+  "desc": "Mục 1: nộp thuế TNCN **trên doanh thu**. Mục 2: **trên thu nhập tính thuế**. Mục 4, 5 chỉ chọn khi có thuế khác hoặc xin cấp hóa đơn lẻ.",
+  "hl": [
+   0.03,
+   0.19,
+   0.98,
+   0.245
+  ],
+  "tag": null,
+  "ar": 0.5518,
+  "fo": 1.95
+ },
+ {
+  "id": "a8",
+  "vo": 3.239,
+  "k": 8,
+  "st": 4,
+  "title": "Chọn địa điểm kê khai",
+  "desc": "Tích **Mục I** (địa điểm kinh doanh cố định) hoặc **Mục II** (kinh doanh trên nền tảng số) → **Tiếp tục**.",
+  "hl": [
+   0.03,
+   0.18,
+   0.98,
+   0.315
+  ],
+  "tag": null,
+  "ar": 0.5529
+ },
+ {
+  "id": "a9",
+  "vo": 1.933,
+  "k": 9,
+  "st": 5,
+  "title": "Thêm ngành nghề",
+  "desc": "Tại địa điểm đã chọn, bấm **+ Thêm ngành nghề kinh doanh**.",
+  "hl": [
+   0.028,
+   0.307,
+   0.747,
+   0.414
+  ],
+  "tag": null,
+  "ar": 0.5594
+ },
+ {
+  "id": "a10",
+  "vo": 2.011,
+  "k": 10,
+  "st": 5,
+  "title": "Chọn nhóm ngành nghề",
+  "desc": "Gõ từ khóa vào **Tìm kiếm giá trị** hoặc chọn trực tiếp nhóm ngành nghề theo **tỷ lệ thuế**.",
+  "hl": [
+   0.032,
+   0.57,
+   0.979,
+   0.664
+  ],
+  "tag": null,
+  "ar": 0.5582
+ },
+ {
+  "id": "warn",
+  "vo": 12.251
+ },
+ {
+  "id": "a11",
+  "vo": 7.105,
+  "k": 11,
+  "st": 6,
+  "title": "Nhập doanh thu",
+  "desc": "Nhập **Tổng doanh thu GTGT**, doanh thu **không chịu thuế**, doanh thu **thuế suất 0%** (không có thì để 0), **Tổng doanh thu chịu thuế TNCN** → **Thêm**.",
+  "hl": [
+   0.032,
+   0.326,
+   0.979,
+   0.736
+  ],
+  "tag": null,
+  "ar": 0.57
+ },
+ {
+  "id": "a12",
+  "vo": 2.873,
+  "k": 12,
+  "st": 6,
+  "title": "Kiểm tra số thuế tự tính",
+  "desc": "Hệ thống tự tính **Số thuế GTGT phải nộp [14]** và các chỉ tiêu TNCN. Đối chiếu kỹ → **Tiếp tục**.",
+  "hl": [
+   0.06,
+   0.58,
+   0.75,
+   0.72
+  ],
+  "tag": null,
+  "ar": 0.57
+ },
+ {
+  "id": "a13",
+  "vo": 9.404,
+  "k": 13,
+  "st": 7,
+  "title": "Phụ lục điều chỉnh thuế TNCN",
+  "desc": "Theo **NQ 43/2026/QH16**: chọn **Áp dụng** nếu năm 2026 đã được giảm thuế TNCN nhưng tổng doanh thu năm **trên 10 tỷ**; nếu không → **Không áp dụng**.",
+  "hl": [
+   0.04,
+   0.25,
+   0.96,
+   0.485
+  ],
+  "tag": null,
+  "ar": 0.5388,
+  "fo": 3.64
+ },
+ {
+  "id": "a14",
+  "vo": 3.631,
+  "k": 14,
+  "st": 7,
+  "title": "Kiểm tra phụ lục",
+  "desc": "Có điều chỉnh: **+ Thêm nhóm ngành nghề** ở mục A/B. Kiểm tra chỉ tiêu **[16], [17]** → **Tiếp tục**.",
+  "hl": [
+   0.05,
+   0.44,
+   0.95,
+   0.68
+  ],
+  "tag": null,
+  "ar": 0.54
+ },
+ {
+  "id": "a15",
+  "vo": 3.109,
+  "k": 15,
+  "st": 8,
+  "title": "Xem trước & nộp",
+  "desc": "Rà soát Mục A → D (có thể **Tải về** / **Chia sẻ** bản nháp) → bấm **Nộp tờ khai**.",
+  "hl": [
+   0.04,
+   0.91,
+   0.96,
+   0.97
+  ],
+  "tag": null,
+  "ar": 0.4765,
+  "fo": 2.12
+ },
+ {
+  "id": "a16",
+  "vo": 3.788,
+  "k": 16,
+  "st": 8,
+  "title": "Xác thực OTP",
+  "desc": "Nhập đủ **8 số OTP** gửi về email/số điện thoại (hiệu lực **299 giây**) → **Xác nhận**.",
+  "hl": [
+   0.05,
+   0.35,
+   0.95,
+   0.525
+  ],
+  "tag": null,
+  "ar": 0.4747
+ },
+ {
+  "id": "a17",
+  "vo": 2.691,
+  "k": 17,
+  "st": 8,
+  "title": "Nộp thành công!",
+  "desc": "Màn hình báo **Nộp tờ khai thành công**. Lưu lại **Mã hồ sơ** để tra cứu.",
+  "hl": [
+   0.04,
+   0.455,
+   0.96,
+   0.53
+  ],
+  "tag": null,
+  "ar": 0.4765,
+  "fo": 1.27
+ },
+ {
+  "id": "outro",
+  "vo": 5.068
+ }
+]
