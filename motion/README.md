@@ -32,3 +32,10 @@ Mỗi cú vuốt là một **fling**: kéo ngắn (~0,1–0,3s) rồi thả tay,
 
 `demo.html` tái hiện các điểm trên bằng dữ liệu mẫu và nút "Phát lại 25 cú vuốt" (quán tính kiểu iOS, đã chỉnh để quãng trượt khớp video).
 `bar.py` là script đo thanh cuộn và nhãn ngày qua từng khung hình.
+
+## Biến ảnh chụp màn hình thành video cuộn
+`python motion/screens_to_video.py anh1.jpg anh2.jpg anh3.jpg --chip "T3, 17/11" -o out.mp4`
+- Ảnh xếp từ cũ tới mới. Script tự phóng ảnh về cùng chiều rộng, tự tìm phần chồng nhau để ghép, và xoá thanh cuộn tĩnh có sẵn trong ảnh.
+- Chuyển động: các cú vuốt có quán tính kiểu iOS. Nhịp lấy từ video mẫu: đọc chậm, vuốt nhanh tới cuối rồi nảy lại, dừng, vuốt ngược nhanh, rồi vuốt mạnh về cuối.
+- Hiển thị: thanh cuộn đi qua đúng vị trí thanh cuộn trong từng ảnh gốc và bị nén khi chạm đáy. Nhãn ngày nổi cạnh thanh cuộn, ẩn khi ở cuối. Nút ⌄⌄ hiện khi cách cuối hơn 1 màn hình. Cả hai mờ đi sau 1 giây đứng yên.
+- Xuất video 60fps, cùng độ phân giải với ảnh.
