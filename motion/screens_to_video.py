@@ -135,20 +135,49 @@ def fade(moving, fade_in, fade_out, hold):
     return np.array(a)
 
 
-def make_button():
-    """White 38pt circle, soft shadow, grey double chevron (drawn at 4x then downsampled: no halo)."""
-    S = 4; r = 19 * PT; pad = 14; size = int(2 * (r + pad))
+# scroll-to-bottom button, measured on the real button (screenshot 1 + sample recording):
+# circle d=34pt at (364.9, 743.8)pt, two chevrons 9pt wide x 4.6pt tall (incl. stroke), 4.6pt apart, ~1pt stroke,
+# grey #737373, very soft shadow 1pt down.
+BTN_C = (364.9, 743.8); BTN_R = 16.95
+
+
+def make_button(scale=1.0):
+    S = 4; r = BTN_R * PT * scale; pad = 8 * PT; size = int(2 * (BTN_R * PT + pad)) | 1
+    c = size * S / 2
     big = Image.new("RGBA", (size * S, size * S), (0, 0, 0, 0))
-    sh = Image.new("RGBA", big.size, (0, 0, 0, 0)); c = size * S / 2
-    ImageDraw.Draw(sh).ellipse([c - r * S, c - r * S + 2 * S, c + r * S, c + r * S + 2 * S], fill=(0, 0, 0, 46))
-    big = Image.alpha_composite(big, sh.filter(ImageFilter.GaussianBlur(5 * S)))
+    sh = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    off = 1.0 * PT * S * scale
+    ImageDraw.Draw(sh).ellipse([c - r * S, c - r * S + off, c + r * S, c + r * S + off], fill=(30, 45, 70, 34))
+    big = Image.alpha_composite(big, sh.filter(ImageFilter.GaussianBlur(2.2 * PT * S * scale + 1)))
     d = ImageDraw.Draw(big)
     d.ellipse([c - r * S, c - r * S, c + r * S, c + r * S], fill=(255, 255, 255, 255))
-    w, hh, gap, lw = 6.5 * PT * S, 4.2 * PT * S, 5.0 * PT * S, round(1.6 * PT * S)
-    for dy in (-gap / 2, gap / 2):
-        y = c + dy - hh / 2
-        d.line([(c - w, y), (c, y + hh), (c + w, y)], fill=(115, 115, 115, 255), width=lw, joint="curve")
+    k = PT * S * scale
+    hw, hh, lw = 3.95 * k, 3.6 * k, max(1, round(0.95 * k))   # centre-line size (stroke adds ~1pt)
+    col = (115, 115, 115, 255)
+    for top in (-4.3 * k, 0.33 * k):
+        pts = [(c - hw, c + top), (c, c + top + hh), (c + hw, c + top)]
+        d.line(pts, fill=col, width=lw, joint="curve")
+        for x, y in (pts[0], pts[2]):                      # round caps
+            d.ellipse([x - lw / 2, y - lw / 2, x + lw / 2, y + lw / 2], fill=col)
     return big.resize((size, size), Image.LANCZOS)
+
+
+def button_track(show):
+    """Per frame (scale, alpha). Learned from the sample: appears with a quick pop (30% -> 100% size,
+    ease-out, ~0.15s, opaque almost at once); disappears with a short fade (~0.1s) at full size."""
+    out, t_on, t_off, vis = [], None, None, bool(show[0])
+    for f, b in enumerate(show):
+        t = f / FPS
+        if b and not vis: t_on, vis = t, True
+        if not b and vis: t_off, vis = t, False
+        if vis:
+            if t_on is None: out.append((1.0, 1.0)); continue
+            u = min(1, (t - t_on) / 0.15); e = 1 - (1 - u) ** 3
+            out.append((0.3 + 0.7 * e, min(1, 0.4 + (t - t_on) / 0.05 * 0.6)))
+        else:
+            a = 0.0 if t_off is None else max(0, 1 - (t - t_off) / 0.1)
+            out.append((1.0, a))
+    return out
 
 
 def main():
@@ -176,8 +205,8 @@ def main():
 
     header = Image.fromarray(ims[-1][:CHAT_T])           # status bar + header (moi nhat)
     footer = Image.fromarray(ims[-1][CHAT_B:])
-    btn, (bx, by) = make_button(), (round(366 * PT), round(734 * PT))
-    R = btn.width // 2
+    bx, by = BTN_C[0] * PT, BTN_C[1] * PT
+    btn_cache = {}
 
     gestures = plan_gestures(smax)
     seconds = a.seconds or gestures[-1][0] + gestures[-1][2] + 0.2
@@ -187,9 +216,7 @@ def main():
     chip_op = fade(moving & ~at_bottom, 0.15, 0.2, 1.0)
     chip_op = np.minimum(chip_op, np.array([max(0.0, 1 - k) for k in np.convolve(at_bottom.astype(float), np.ones(12) / 12)[:len(at_bottom)]]))  # an ngay khi cham day (~0.2s)
     btn_show = (smax - pos) > V
-    btn_op, o = [], float(btn_show[0])
-    for b in btn_show:
-        o = min(1, o + 1 / FPS / 0.4) if b else max(0, o - 1 / FPS / 0.25); btn_op.append(o)
+    btn_anim = button_track(btn_show)
     font = next(ImageFont.truetype(f, round(11 * PT)) for f in FONTS if __import__("os").path.exists(f))
     chip_text = a.chip
 
@@ -226,9 +253,13 @@ def main():
             d.text((right - pad - tw, cy + ch / 2), chip_text, font=font, anchor="lm",
                    fill=(255, 255, 255, int(255 * chip_op[f])))
         img = Image.alpha_composite(img, ov_layer)
-        if btn_op[f] > 0:
-            b = btn.copy(); b.putalpha(b.getchannel("A").point(lambda x: int(x * btn_op[f])))
-            img.alpha_composite(b, (bx - R, by - R))
+        sc, al = btn_anim[f]
+        if al > 0:
+            key = round(sc, 2)
+            if key not in btn_cache: btn_cache[key] = make_button(key)
+            b = btn_cache[key]
+            if al < 1: b = b.copy(); b.putalpha(b.getchannel("A").point(lambda x: int(x * al)))
+            img.alpha_composite(b, (round(bx - b.width / 2), round(by - b.height / 2)))
         img = img.convert("RGB")
         img.paste(header, (0, 0)); img.paste(footer, (0, CHAT_B))
         ff.stdin.write(img.tobytes())
