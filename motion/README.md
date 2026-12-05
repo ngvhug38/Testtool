@@ -18,3 +18,17 @@ Mỗi cú vuốt là một **fling**: kéo ngắn (~0,1–0,3s) rồi thả tay,
 - `gestures.json`: danh sách 25 cú vuốt (thời điểm, hướng, toạ độ bắt đầu/kết thúc tính theo point, thời gian kéo).
 - `replay.py`: phát lại qua Appium (XCUITest). `python motion/replay.py --dry-run` để chỉ in kế hoạch.
 - `scroll.py`, `seg.py`: script phân tích video (đo độ dịch chuyển, rồi tách thành từng cú vuốt).
+
+## Cách hiển thị (xem `display.json`)
+- **Thanh cuộn dọc bên phải**: rộng 3pt, sát mép phải, màu đen mờ 39%. Chạy trong vùng từ dưới thẻ tin ghim (y≈93pt) tới trên ô nhập tin (y≈767pt).
+  Chiều cao = vùng nhìn / tổng nội dung, nên khi tải thêm tin cũ thì thanh ngắn lại (67 → 49 → 40 → 36pt) và nhảy xuống.
+  Khi chạm đáy, thanh bị nén lại rồi bật về trong khoảng 0,5s.
+- **Nhãn ngày nổi** (vd `T2, 30/11`): hình viên thuốc cao 16pt, nền đen mờ 23%, chữ trắng 11pt, nằm ngay bên trái thanh cuộn (cách 7pt).
+  Nhãn chạy dọc theo tiến độ cuộn, hiện **ngày của tin nhắn ngang hàng với nhãn**, đổi chữ bằng hiệu ứng mờ chồng, ẩn khi ở đáy.
+  Định dạng `T2…T7 / CN, dd/MM`, kể cả hôm nay (`T7, 05/12`).
+- **Mốc thời gian trong danh sách**: `HH:mm Hôm nay`, `HH:mm Hôm qua`, `HH:mm dd/MM/yyyy`, nằm giữa màn hình.
+- **Nút ⌄⌄** (tròn trắng 38pt, góc dưới phải): hiện khi cách đáy hơn khoảng 1 màn hình (mờ dần vào trong 0,4s), ẩn khi ở đáy.
+- **Tải thêm tin cũ**: khi còn cách đầu danh sách khoảng 3–4 màn hình. Trong video xảy ra 3 lần, ở các giây 8,3, 10,5 và 11,1.
+
+`demo.html` tái hiện các điểm trên bằng dữ liệu mẫu và nút "Phát lại 25 cú vuốt" (quán tính kiểu iOS, đã chỉnh để quãng trượt khớp video).
+`bar.py` là script đo thanh cuộn và nhãn ngày qua từng khung hình.

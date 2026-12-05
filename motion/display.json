@@ -1,0 +1,36 @@
+{
+ "source": "ScreenRecording_12-05-2026_18-52-28 (1179x2556 px, @3x => 393x852 pt)",
+ "units": "pt (px/3)",
+ "scroll_indicator": {
+  "x_right_edge": 390, "width": 3, "radius": 1.5,
+  "color": "rgba(0,0,0,0.39) tren nen #DDE5F0 (~#878C93)",
+  "track": {"top": 93, "bottom": 767, "note": "duoi the tin ghim, tren o nhap tin"},
+  "thumb_height": "track_h * viewport_h / content_h (thuc te 67pt -> 49 -> 40 -> 36pt khi tai them tin cu)",
+  "thumb_top": "track_top + progress * (track_h - thumb_h)",
+  "show": "hien ngay khi bat dau cuon; khong an trong cac lan dung <= 0.6s",
+  "overscroll": "cham day danh sach -> thumb bi nen con ~10pt roi bat lai (rubber band, ~0.5s)",
+  "content_growth": "tai them trang tin cu khi con cach dau ~3-4 man hinh; thumb ngan lai va nhay xuong (vi tri tuong doi giam)"
+ },
+ "date_chip": {
+  "position": "ben trai thumb, cach 7pt; mep phai x=381",
+  "y": "track_top + progress * (track_h - chip_h)  (chay theo tien do, khong theo kich thuoc thumb)",
+  "size": {"h": 16, "w": "tu dong theo chu (~52pt cho 'T2, 30/11')", "padding_x": 6, "radius": 8},
+  "fill": "rgba(0,0,0,0.23) (~#ABB0B7)", "text": {"color": "#FFFFFF", "size": 11},
+  "format": "T{2..7}|CN, dd/MM  (vd 'T7, 05/12' cho hom nay, khong dung 'Hom nay')",
+  "content": "ngay cua tin nhan nam ngang muc voi nhan",
+  "change": "doi chu bang cross-fade ~0.15s (thay 2 nhan chong mo len nhau)",
+  "hide": "an khi o day danh sach / dang nay (overscroll)"
+ },
+ "scroll_to_bottom_button": {
+  "center": [366, 734], "diameter": 38, "fill": "#FFFFFF + bong mo nhe",
+  "icon": "mui ten kep xuong, xam #737373",
+  "show": "hien khi cach day > ~1 man hinh; fade-in ~0.4s; an khi o day"
+ },
+ "in_list_separators": {
+  "style": "chu nho xam, giua man hinh, nen trong mo",
+  "format": ["HH:mm Hom nay", "HH:mm Hom qua", "HH:mm dd/MM/yyyy"],
+  "extra": "nut 'Xem cap nhat truoc' o dau nhom tin"
+ },
+ "pinned_card": "the tin ghim co dinh duoi thanh tieu de, noi dung cuon ben duoi",
+ "not_part_of_app": "vong tron xam ben phai la nut AssistiveTouch cua iOS (mo dan khi khong dung)"
+}

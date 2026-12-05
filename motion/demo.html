@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo cuộn chat: thanh cuộn + nhãn ngày</title>
+<style>
+  :root { --bg:#DDE5F0; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; gap:28px; align-items:flex-start; justify-content:center;
+         padding:24px; background:#f4f5f7; font:14px/1.35 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif; color:#1b1f24; }
+  .phone { width:393px; height:852px; border-radius:44px; overflow:hidden; position:relative; background:var(--bg);
+           box-shadow:0 0 0 10px #111, 0 20px 50px rgba(0,0,0,.25); flex:none; }
+  .top { position:absolute; inset:0 0 auto 0; height:93px; z-index:5; }
+  .header { height:58px; background:#2f7ff0; color:#fff; display:flex; align-items:flex-end; padding:0 16px 8px; font-weight:600; }
+  .header small { display:block; font-weight:400; opacity:.8; font-size:11px; }
+  .pinned { margin:4px 8px; height:27px; background:#fff; border-radius:8px; font-size:12px; color:#555;
+            display:flex; align-items:center; padding:0 10px; box-shadow:0 1px 2px rgba(0,0,0,.1); }
+  #list { position:absolute; top:93px; bottom:85px; left:0; right:0; overflow-y:scroll; scrollbar-width:none;
+          padding:6px 0; overscroll-behavior:contain; overflow-anchor:none; }
+  #list::-webkit-scrollbar { display:none; }
+  #inner { will-change:transform; }
+  .msg { max-width:72%; margin:6px 12px; padding:8px 11px; border-radius:12px; background:#fff;
+         box-shadow:0 1px 1px rgba(0,0,0,.06); word-wrap:break-word; }
+  .msg.me { margin-left:auto; background:#cfeefc; }
+  .msg time { display:block; font-size:11px; color:#8a939d; margin-top:3px; }
+  .sep { text-align:center; margin:14px 0 8px; }
+  .sep span { font-size:11px; color:#fff; background:rgba(0,0,0,.18); padding:2px 8px; border-radius:9px; }
+  .loader { text-align:center; color:#7c8794; font-size:12px; padding:8px; }
+  .input { position:absolute; inset:auto 0 0 0; height:85px; background:#fff; border-top:1px solid #e3e6ea;
+           padding:12px 16px; color:#9aa3ad; }
+  /* --- learned from video --- */
+  #thumb { position:absolute; right:3px; width:3px; border-radius:1.5px; background:rgba(0,0,0,.39);
+           opacity:0; transition:opacity .25s; z-index:6; pointer-events:none; }
+  #chip { position:absolute; right:12px; height:16px; z-index:6; pointer-events:none; opacity:0; transition:opacity .2s; }
+  #chip span { position:absolute; right:0; top:0; height:16px; line-height:16px; padding:0 6px; border-radius:8px;
+               background:rgba(0,0,0,.23); color:#fff; font-size:11px; white-space:nowrap; transition:opacity .15s; }
+  #toBottom { position:absolute; left:347px; top:715px; width:38px; height:38px; border-radius:50%; background:#fff;
+              box-shadow:0 1px 6px rgba(0,0,0,.18); border:0; z-index:6; opacity:0; pointer-events:none;
+              transition:opacity .4s; cursor:pointer; display:grid; place-items:center; }
+  #toBottom.on { opacity:1; pointer-events:auto; }
+  .panel { width:330px; }
+  .panel h1 { font-size:18px; margin:0 0 8px; }
+  .panel button { font:inherit; padding:8px 12px; border-radius:8px; border:1px solid #c9d0d8; background:#fff; cursor:pointer; margin:4px 4px 0 0; }
+  .panel button.primary { background:#2f7ff0; color:#fff; border-color:#2f7ff0; }
+  .panel ul { padding-left:18px; color:#444; }
+  #log { font:12px ui-monospace,Menlo,monospace; background:#fff; border:1px solid #e3e6ea; border-radius:8px; padding:8px; height:160px; overflow:auto; white-space:pre; }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="top">
+    <div class="header"><div>Nhóm demo<small>Dữ liệu mẫu</small></div></div>
+    <div class="pinned">📌 Tin ghim (cố định, nội dung cuộn bên dưới)</div>
+  </div>
+  <div id="list"><div id="inner"></div></div>
+  <div id="thumb"></div>
+  <div id="chip"></div>
+  <button id="toBottom" aria-label="Cuộn xuống cuối">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#737373" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 4.5L13 3M3 8.5l5 4.5 5-4.5"/></svg>
+  </button>
+  <div class="input">Tin nhắn</div>
+</div>
+
+<div class="panel">
+  <h1>Tái hiện cách cuộn và hiển thị</h1>
+  <button class="primary" id="play">▶ Phát lại 25 cú vuốt</button>
+  <button id="reset">Về cuối</button>
+  <ul>
+    <li>Thanh dọc 3pt sát mép phải; chiều cao = vùng nhìn / tổng nội dung, ngắn lại khi tải thêm tin cũ.</li>
+    <li>Nhãn ngày "T2, 30/11" chạy dọc theo tiến độ cuộn, hiện ngày của tin nằm ngang hàng, đổi chữ bằng hiệu ứng mờ chồng.</li>
+    <li>Chạm đáy: thanh bị nén lại rồi bật về, nhãn ẩn.</li>
+    <li>Nút ⌄⌄ hiện khi cách đáy hơn 1 màn hình.</li>
+  </ul>
+  <div id="log"></div>
+</div>
+
+<script>
+const GESTURES = [["up",0.05,548,2173,0.4],["up",0.45,528,2700,0.32],["up",0.77,431,2093,0.32],["up",1.08,361,1767,0.28],["up",1.37,572,2347,0.35],["up",1.72,508,3253,1.05],["down",2.77,149,427,0.57],["down",3.33,295,1020,0.53],["down",3.87,353,847,0.72],["down",4.58,272,840,0.5],["down",5.08,463,1200,0.67],["down",5.75,716,1773,0.83],["down",6.58,849,1660,1.1],["down",7.68,607,1787,0.57],["down",8.25,267,2187,0.22],["down",8.47,911,3000,0.95],["down",9.42,499,1967,0.52],["down",9.93,683,2193,0.45],["down",10.38,548,2240,0.33],["down",10.72,701,3413,0.33],["down",11.05,632,3287,0.32],["down",11.37,477,2600,0.57],["down",11.93,381,2127,0.6],["up",12.53,628,3273,0.33],["up",12.87,1125,3500,0.68]];
+const TRACK_TOP = 93, TRACK_BOT = 767, CHIP_H = 16;
+const list = document.getElementById('list'), inner = document.getElementById('inner');
+const thumb = document.getElementById('thumb'), chip = document.getElementById('chip'), toBottom = document.getElementById('toBottom');
+const logEl = document.getElementById('log');
+const log = s => { logEl.textContent += s + '\n'; logEl.scrollTop = 1e9; };
+
+// ---------- sample data: days going back from 05/12/2026 ----------
+const TODAY = new Date(2026, 11, 5);
+const LINES = ["ok em","Đã nhận nhé","Anh xem giúp em case này","Em gửi lại thông tin rồi ạ","Chiều nay gọi lại nhé","Cảm ơn anh","Để em kiểm tra lại","Được rồi","Khách hẹn mai qua","Em đã chuyển cho bạn phụ trách","Chị xem file đính kèm giúp em","Ok done","Nhắn lại số liên hệ giúp em nhé","Bên mình xử lý xong chưa?"];
+let dayCursor = 0, seed = 7;
+const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const pad = n => String(n).padStart(2, '0');
+const WD = ['CN','T2','T3','T4','T5','T6','T7'];
+const chipText = d => `${WD[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+function sepText(d, hh, mm) {
+  const diff = Math.round((TODAY - d) / 864e5);
+  const tail = diff === 0 ? 'Hôm nay' : diff === 1 ? 'Hôm qua' : `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+  return `${pad(hh)}:${pad(mm)} ${tail}`;
+}
+function buildDays(n) {   // returns a fragment with n older days (oldest first)
+  const frag = document.createDocumentFragment(), days = [];
+  for (let i = 0; i < n; i++) { const d = new Date(TODAY); d.setDate(d.getDate() - dayCursor++); days.unshift(d); }
+  for (const d of days) {
+    let h = 9 + Math.floor(rnd() * 3), m = Math.floor(rnd() * 60);
+    const s = document.createElement('div'); s.className = 'sep';
+    s.innerHTML = `<span>${sepText(d, h, m)}</span>`; s.dataset.date = chipText(d); frag.appendChild(s);
+    const count = 6 + Math.floor(rnd() * 8);
+    for (let k = 0; k < count; k++) {
+      m += 3 + Math.floor(rnd() * 25); if (m >= 60) { h++; m -= 60; }
+      const el = document.createElement('div');
+      el.className = 'msg' + (rnd() < .5 ? ' me' : '');
+      let t = LINES[Math.floor(rnd() * LINES.length)]; if (rnd() < .3) t += '. ' + LINES[Math.floor(rnd() * LINES.length)].toLowerCase();
+      el.innerHTML = `${t}<time>${pad(h)}:${pad(m)}</time>`; el.dataset.date = chipText(d);
+      frag.appendChild(el);
+    }
+  }
+  return frag;
+}
+const loader = document.createElement('div'); loader.className = 'loader'; loader.textContent = 'Xem cập nhật trước';
+inner.appendChild(loader); inner.appendChild(buildDays(12));
+
+let loading = false;
+function loadOlder() {   // keep visual position when prepending
+  if (loading || dayCursor > 60) return; loading = true;
+  const before = list.scrollHeight;
+  inner.insertBefore(buildDays(4), loader.nextSibling);
+  list.scrollTop += list.scrollHeight - before;
+  log(`tải thêm tin cũ → nội dung ${ (list.scrollHeight / list.clientHeight).toFixed(1) } màn hình`);
+  loading = false;
+}
+
+// ---------- indicator + chip ----------
+let overscroll = 0, hideTimer = 0, curChip = '';
+function maxScroll() { return list.scrollHeight - list.clientHeight; }
+function update() {
+  const trackH = TRACK_BOT - TRACK_TOP, max = maxScroll();
+  const progress = max > 0 ? Math.min(1, Math.max(0, list.scrollTop / max)) : 0;
+  let h = Math.max(10, trackH * list.clientHeight / list.scrollHeight);
+  let top = TRACK_TOP + progress * (trackH - h);
+  if (overscroll > 0) { const nh = Math.max(10, h - overscroll); top += h - nh; h = nh; }  // rubber band at bottom
+  if (overscroll < 0) { h = Math.max(10, h + overscroll); }
+  thumb.style.top = top + 'px'; thumb.style.height = h + 'px'; thumb.style.opacity = 1;
+
+  const atBottom = max - list.scrollTop < 2 || overscroll > 0;
+  const cy = TRACK_TOP + progress * (trackH - CHIP_H);
+  chip.style.top = cy + 'px';
+  chip.style.opacity = atBottom ? 0 : 1;
+  // date of the message level with the chip
+  const yInList = list.scrollTop + (cy + CHIP_H / 2 - list.offsetTop);
+  let date = null;
+  for (const el of inner.children) { if (!el.dataset.date) continue; if (el.offsetTop > yInList) break; date = el.dataset.date; }
+  if (date && date !== curChip) setChip(date);
+
+  toBottom.classList.toggle('on', max - list.scrollTop > list.clientHeight);
+  if (list.scrollTop < list.clientHeight * 3.5) loadOlder();
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => { thumb.style.opacity = 0; chip.style.opacity = 0; }, 1000);
+}
+function setChip(text) {   // cross-fade
+  curChip = text;
+  for (const old of [...chip.children]) { old.style.opacity = 0; setTimeout(() => old.remove(), 160); }
+  const s = document.createElement('span'); s.textContent = text; s.style.opacity = 0; chip.appendChild(s);
+  requestAnimationFrame(() => s.style.opacity = 1);
+}
+list.addEventListener('scroll', update, { passive: true });
+
+// ---------- fling physics (iOS normal deceleration 0.998/ms) ----------
+let vel = 0, last = 0, rafOn = false;
+function fling(v) { vel = v; if (!rafOn) { rafOn = true; last = performance.now(); requestAnimationFrame(step); } }
+function step(now) {
+  const dt = Math.min(32, now - last); last = now;
+  if (overscroll !== 0 && Math.abs(vel) < 1) {        // spring back
+    overscroll *= Math.pow(0.985, dt); if (Math.abs(overscroll) < .5) overscroll = 0;
+  }
+  if (Math.abs(vel) > 5) {
+    let next = list.scrollTop + vel * dt / 1000, max = maxScroll();
+    if (next > max) { overscroll += next - max; vel *= 0.5; next = max; }
+    if (next < 0) { overscroll -= -next; vel *= 0.5; next = 0; }
+    list.scrollTop = next;
+    vel *= Math.pow(overscroll ? 0.97 : 0.998, dt);
+  } else vel = 0;
+  inner.style.transform = `translateY(${-overscroll * 0.5}px)`;
+  update();
+  if (vel || overscroll) requestAnimationFrame(step); else rafOn = false;
+}
+
+// ---------- replay ----------
+let timers = [];
+document.getElementById('play').onclick = () => {
+  timers.forEach(clearTimeout); timers = []; logEl.textContent = '';
+  list.scrollTop = maxScroll() - 2850;   // start a few screens above the bottom, like the video
+  GESTURES.forEach(([dir, t, dist, peak, gap], i) => timers.push(setTimeout(() => {
+    log(`${t.toFixed(2)}s #${String(i + 1).padStart(2, '0')} vuốt ${dir === 'up' ? 'lên ' : 'xuống'} ${peak}pt/s`);
+    // v0 so that the distance coasted before the next swipe equals what the video shows
+    fling((dir === 'up' ? 1 : -1) * dist / (0.499 * (1 - Math.pow(0.998, gap * 1000))));
+  }, t * 1000)));
+};
+document.getElementById('reset').onclick = () => { list.scrollTo({ top: maxScroll(), behavior: 'smooth' }); };
+toBottom.onclick = () => list.scrollTo({ top: maxScroll(), behavior: 'smooth' });
+
+list.scrollTop = maxScroll();
+setTimeout(update, 0);
+</script>
+</body>
+</html>
