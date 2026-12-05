@@ -1,0 +1,412 @@
+{
+ "source": "ScreenRecording_12-05-2026_18-52-28 (13.5s, 60fps)",
+ "screen": {
+  "w_pt": 393,
+  "h_pt": 852,
+  "scale": 3,
+  "device": "iPhone 6.1\" (1179x2556 px)"
+ },
+ "notes": "Toa do theo point. finger=up: ngon tay vuot len -> noi dung cuon xuong tin moi hon.",
+ "gestures": [
+  {
+   "t_start_s": 0.05,
+   "finger": "up",
+   "scroll": "toi tin moi hon",
+   "from": [
+    160,
+    553
+   ],
+   "to": [
+    160,
+    307
+   ],
+   "drag_s": 0.182,
+   "content_moved_pt": 548,
+   "peak_speed_pt_s": 2173
+  },
+  {
+   "t_start_s": 0.45,
+   "finger": "up",
+   "scroll": "toi tin moi hon",
+   "from": [
+    160,
+    549
+   ],
+   "to": [
+    160,
+    311
+   ],
+   "drag_s": 0.141,
+   "content_moved_pt": 528,
+   "peak_speed_pt_s": 2700
+  },
+  {
+   "t_start_s": 0.77,
+   "finger": "up",
+   "scroll": "toi tin moi hon",
+   "from": [
+    160,
+    527
+   ],
+   "to": [
+    160,
+    333
+   ],
+   "drag_s": 0.148,
+   "content_moved_pt": 431,
+   "peak_speed_pt_s": 2093
+  },
+  {
+   "t_start_s": 1.08,
+   "finger": "up",
+   "scroll": "toi tin moi hon",
+   "from": [
+    160,
+    511
+   ],
+   "to": [
+    160,
+    349
+   ],
+   "drag_s": 0.147,
+   "content_moved_pt": 361,
+   "peak_speed_pt_s": 1767
+  },
+  {
+   "t_start_s": 1.37,
+   "finger": "up",
+   "scroll": "toi tin moi hon",
+   "from": [
+    160,
+    558
+   ],
+   "to": [
+    160,
+    302
+   ],
+   "drag_s": 0.175,
+   "content_moved_pt": 572,
+   "peak_speed_pt_s": 2347
+  },
+  {
+   "t_start_s": 1.72,
+   "finger": "up",
+   "scroll": "toi tin moi hon",
+   "from": [
+    160,
+    544
+   ],
+   "to": [
+    160,
+    316
+   ],
+   "drag_s": 0.113,
+   "content_moved_pt": 508,
+   "peak_speed_pt_s": 3253
+  },
+  {
+   "t_start_s": 2.77,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    370
+   ],
+   "to": [
+    160,
+    490
+   ],
+   "drag_s": 0.45,
+   "content_moved_pt": 149,
+   "peak_speed_pt_s": 427
+  },
+  {
+   "t_start_s": 3.33,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    364
+   ],
+   "to": [
+    160,
+    496
+   ],
+   "drag_s": 0.209,
+   "content_moved_pt": 295,
+   "peak_speed_pt_s": 1020
+  },
+  {
+   "t_start_s": 3.87,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    351
+   ],
+   "to": [
+    160,
+    509
+   ],
+   "drag_s": 0.3,
+   "content_moved_pt": 353,
+   "peak_speed_pt_s": 847
+  },
+  {
+   "t_start_s": 4.58,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    369
+   ],
+   "to": [
+    160,
+    491
+   ],
+   "drag_s": 0.232,
+   "content_moved_pt": 272,
+   "peak_speed_pt_s": 840
+  },
+  {
+   "t_start_s": 5.08,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    326
+   ],
+   "to": [
+    160,
+    534
+   ],
+   "drag_s": 0.277,
+   "content_moved_pt": 463,
+   "peak_speed_pt_s": 1200
+  },
+  {
+   "t_start_s": 5.75,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    269
+   ],
+   "to": [
+    160,
+    591
+   ],
+   "drag_s": 0.291,
+   "content_moved_pt": 716,
+   "peak_speed_pt_s": 1773
+  },
+  {
+   "t_start_s": 6.58,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    239
+   ],
+   "to": [
+    160,
+    621
+   ],
+   "drag_s": 0.368,
+   "content_moved_pt": 849,
+   "peak_speed_pt_s": 1660
+  },
+  {
+   "t_start_s": 7.68,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    294
+   ],
+   "to": [
+    160,
+    566
+   ],
+   "drag_s": 0.244,
+   "content_moved_pt": 607,
+   "peak_speed_pt_s": 1787
+  },
+  {
+   "t_start_s": 8.25,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    370
+   ],
+   "to": [
+    160,
+    490
+   ],
+   "drag_s": 0.088,
+   "content_moved_pt": 267,
+   "peak_speed_pt_s": 2187
+  },
+  {
+   "t_start_s": 8.47,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    225
+   ],
+   "to": [
+    160,
+    635
+   ],
+   "drag_s": 0.219,
+   "content_moved_pt": 911,
+   "peak_speed_pt_s": 3000
+  },
+  {
+   "t_start_s": 9.42,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    318
+   ],
+   "to": [
+    160,
+    542
+   ],
+   "drag_s": 0.183,
+   "content_moved_pt": 499,
+   "peak_speed_pt_s": 1967
+  },
+  {
+   "t_start_s": 9.93,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    277
+   ],
+   "to": [
+    160,
+    583
+   ],
+   "drag_s": 0.224,
+   "content_moved_pt": 683,
+   "peak_speed_pt_s": 2193
+  },
+  {
+   "t_start_s": 10.38,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    307
+   ],
+   "to": [
+    160,
+    553
+   ],
+   "drag_s": 0.176,
+   "content_moved_pt": 548,
+   "peak_speed_pt_s": 2240
+  },
+  {
+   "t_start_s": 10.72,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    273
+   ],
+   "to": [
+    160,
+    587
+   ],
+   "drag_s": 0.148,
+   "content_moved_pt": 701,
+   "peak_speed_pt_s": 3413
+  },
+  {
+   "t_start_s": 11.05,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    288
+   ],
+   "to": [
+    160,
+    572
+   ],
+   "drag_s": 0.138,
+   "content_moved_pt": 632,
+   "peak_speed_pt_s": 3287
+  },
+  {
+   "t_start_s": 11.37,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    323
+   ],
+   "to": [
+    160,
+    537
+   ],
+   "drag_s": 0.132,
+   "content_moved_pt": 477,
+   "peak_speed_pt_s": 2600
+  },
+  {
+   "t_start_s": 11.93,
+   "finger": "down",
+   "scroll": "ve tin cu hon",
+   "from": [
+    160,
+    345
+   ],
+   "to": [
+    160,
+    515
+   ],
+   "drag_s": 0.129,
+   "content_moved_pt": 381,
+   "peak_speed_pt_s": 2127
+  },
+  {
+   "t_start_s": 12.53,
+   "finger": "up",
+   "scroll": "toi tin moi hon",
+   "from": [
+    160,
+    571
+   ],
+   "to": [
+    160,
+    289
+   ],
+   "drag_s": 0.138,
+   "content_moved_pt": 628,
+   "peak_speed_pt_s": 3273
+  },
+  {
+   "t_start_s": 12.87,
+   "finger": "up",
+   "scroll": "toi tin moi hon",
+   "from": [
+    160,
+    670
+   ],
+   "to": [
+    160,
+    190
+   ],
+   "drag_s": 0.219,
+   "content_moved_pt": 1125,
+   "peak_speed_pt_s": 3500
+  }
+ ]
+}
