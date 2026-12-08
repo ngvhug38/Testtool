@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi" data-composition-variables='[{"id":"cta","type":"string","label":"Nút kêu gọi","default":"Inbox ngay để được tư vấn"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;src:url('assets/fonts/BeVietnamPro-600.ttf') format('truetype');}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url('assets/fonts/BeVietnamPro-800.ttf') format('truetype');}
+@font-face{font-family:"Be Vietnam Pro";font-weight:900;src:url('assets/fonts/BeVietnamPro-900.ttf') format('truetype');}
+
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#000; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Be Vietnam Pro",sans-serif; }
+      #cam { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+      #footage { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }
+      #flash { position:absolute; inset:0; background:#fff; opacity:0; z-index:4; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="65.5" data-width="1080" data-height="1920">
+      <div id="cam" data-layout-allow-overflow>
+        <video id="footage" class="clip" src="assets/cut.mp4" data-start="0" data-duration="63.49" data-track-index="0" playsinline data-has-audio="true" data-volume="1" style="z-index:1"></video>
+      </div>
+      <div id="flash" data-layout-ignore></div>
+      <div id="pain" data-composition-id="pain" data-composition-src="compositions/pain.html" data-start="2.95" data-duration="11.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="13.95" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <div id="usp1" data-composition-id="usp1" data-composition-src="compositions/usp1.html" data-start="16.55" data-duration="6.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:7"></div>
+      <div id="usp2" data-composition-id="usp2" data-composition-src="compositions/usp2.html" data-start="22.75" data-duration="6.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+      <div id="usp3" data-composition-id="usp3" data-composition-src="compositions/usp3.html" data-start="29.65" data-duration="18.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:9"></div>
+      <div id="usp4" data-composition-id="usp4" data-composition-src="compositions/usp4.html" data-start="48.45" data-duration="12.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="60.45" data-duration="5.05" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Hook 0–2.95 untouched. Pain: slow push on the notebooks.
+      tl.fromTo("#cam", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.1, duration: 11, ease: "none" }, 2.95);
+      // Cut to the app: white flash + punch-in on the phone screen.
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: .85, duration: .08 }, 13.9);
+      tl.to("#flash", { opacity: 0, duration: .3 }, 13.98);
+      tl.fromTo("#cam", { scale: 1.1, transformOrigin: "50% 58%" }, { scale: 1.32, duration: .5, ease: "power3.out", immediateRender: false }, 13.95);
+      // Gentle breathing zooms per USP chapter, re-punched at each chapter start.
+      [[16.55,6.2],[22.75,6.9],[29.65,18.8],[48.45,12.0]].forEach(([s,d],i)=>{
+        tl.fromTo("#cam", { scale: 1.26, transformOrigin: "50% 58%" }, { scale: 1.36, duration: .35, ease: "power3.out", immediateRender: false }, s);
+        tl.to("#cam", { scale: 1.42, duration: d - .4, ease: "sine.inOut" }, s + .35);
+      });
+      tl.to("#cam", { scale: 1.15, duration: .6, ease: "power2.inOut" }, 60.45);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

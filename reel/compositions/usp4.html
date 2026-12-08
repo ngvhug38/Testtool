@@ -1,0 +1,35 @@
+<template>
+  <style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;src:url('assets/fonts/BeVietnamPro-600.ttf') format('truetype');}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url('assets/fonts/BeVietnamPro-800.ttf') format('truetype');}
+@font-face{font-family:"Be Vietnam Pro";font-weight:900;src:url('assets/fonts/BeVietnamPro-900.ttf') format('truetype');}
+
+#root{position:absolute;inset:0;font-family:"Be Vietnam Pro",sans-serif;color:#fff;}
+.k{position:absolute;left:120px;width:768px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+
+.card{background:rgba(12,14,24,.86);border-radius:36px;padding:26px 30px 30px;width:768px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:3px solid rgba(255,225,77,.9);}
+.row{display:flex;align-items:center;gap:22px;}
+.num{font-weight:900;font-size:36px;flex:none;background:#FFE14D;color:#111;border-radius:16px;padding:6px 16px;}
+.ttl{font-weight:900;font-size:56px;line-height:1.08;}
+.sub{font-weight:600;font-size:32px;line-height:1.25;color:#e8e8ee;margin-top:14px;}
+.pts{position:absolute;left:120px;width:660px;top:900px;height:340px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;}
+.pt{font-weight:800;font-size:34px;background:#FFE14D;color:#111;padding:12px 26px;border-radius:999px;box-shadow:0 8px 0 rgba(0,0,0,.35);}
+.pt b{font-weight:900;}
+</style>
+  <div id="root" data-composition-id="usp4" data-width="1080" data-height="1920">
+<div id="usp4-hd" class="k clip" data-start="0" data-duration="12.0" style="top:300px"><div class="card"><div class="row"><div class="num">04</div><div class="ttl">Chốt sổ 1 chạm</div></div><div class="sub">Báo cáo cuối ngày tự động, ở đâu cũng xem được</div></div></div>
+<div id="usp4-pts" class="pts clip" data-start="0" data-duration="12.0"><div id="usp4-pt0" class="pt">Có sẵn mục <b>Báo cáo</b> · <b>Sổ quỹ</b></div><div id="usp4-pt1" class="pt">Tách <b>tiền mặt / chuyển khoản</b></div><div id="usp4-pt2" class="pt">Top gói dịch vụ bán chạy</div></div>
+  </div>
+  <script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#usp4-hd .card",{opacity:0,y:-70,scale:.92},{opacity:1,y:0,scale:1,duration:.38,ease:"back.out(1.7)"},0.05);
+tl.fromTo("#usp4-hd .num",{scale:0,rotation:-20},{scale:1,rotation:0,duration:.3,ease:"back.out(3)"},0.22);
+tl.fromTo("#usp4-hd .sub",{opacity:0,x:-30},{opacity:1,x:0,duration:.3,ease:"power2.out"},0.4);
+tl.fromTo("#usp4-pt0",{opacity:0,x:-80,scale:.85},{opacity:1,x:0,scale:1,duration:.32,ease:"back.out(2)"},2.0);
+tl.fromTo("#usp4-pt1",{opacity:0,x:-80,scale:.85},{opacity:1,x:0,scale:1,duration:.32,ease:"back.out(2)"},5.4);
+tl.fromTo("#usp4-pt2",{opacity:0,x:-80,scale:.85},{opacity:1,x:0,scale:1,duration:.32,ease:"back.out(2)"},8.6);
+
+tl.to(["#usp4-hd .card","#usp4-pts .pt"],{opacity:0,y:-30,duration:.22,ease:"power2.in",stagger:.03},11.65);
+window.__timelines["usp4"]=tl;
+</script>
+</template>
