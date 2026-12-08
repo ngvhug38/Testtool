@@ -69,6 +69,7 @@ USPCSS="""
 .sub{font-weight:600;font-size:32px;line-height:1.25;color:#e8e8ee;margin-top:14px;}
 .pts{position:absolute;left:120px;width:660px;top:1160px;height:80px;}
 .pts .pt{position:absolute;left:0;bottom:0;white-space:nowrap;}
+#usp4-pt3{bottom:120px;}
 .pt{font-weight:800;font-size:34px;background:#FFE14D;color:#111;padding:12px 26px;border-radius:999px;box-shadow:0 8px 0 rgba(0,0,0,.35);}
 .pt b{font-weight:900;}
 """
@@ -96,20 +97,20 @@ window.__timelines["{sid}"]=tl;
 
 # usp1 abs 18.1..23.45
 scenes["usp1"]=usp("usp1",5.35,"01","Lịch hẹn rõ ràng","Ai đến, mấy giờ, làm dịch vụ&nbsp;gì",
-  [(0.15,"Xem theo khách · giờ hẹn"),(1.5,"Chi tiết từng lịch hẹn"),(3.3,"Không còn quên lịch của khách")])
+  [(0.15,"Xem theo khách · giờ hẹn",1.2),(1.5,"Chi tiết từng lịch hẹn"),(3.3,"Không còn quên lịch của khách")])
 # usp2 abs 23.45..29.67
 scenes["usp2"]=usp("usp2",6.22,"02","Doanh thu tức thì","Mỗi hóa đơn tự cộng vào tổng, không cần bấm máy&nbsp;tính",
   [(0.9,'Hôm nay: <b id="usp2-num">0</b>đ'),(3.2,"10 hóa đơn · ghi rõ từng dịch vụ")],
-  extra_js='const o={v:0};tl.fromTo(o,{v:0},{v:7014000,duration:1.3,ease:"power2.out",onUpdate:()=>{document.querySelector("#usp2-num").textContent=Math.round(o.v/1000).toLocaleString("vi-VN")+".000"}},1.0);\n')
+  extra_js='const o={v:0};tl.fromTo(o,{v:0},{v:7014000,duration:1.3,ease:"power2.out",onUpdate:()=>{document.querySelector("#usp2-num").textContent=Math.round(o.v/1000).toLocaleString("en-US")+",000"}},1.0);\n')
 # usp3 abs 29.67..48.43
 scenes["usp3"]=usp("usp3",18.76,"03","Nhớ từng khách","Hồ sơ đầy đủ: sinh nhật, chi tiêu, liệu trình, lịch sử&nbsp;mua",
-  [(2.4,"Biết hôm nay <b>sinh nhật</b> khách"),(4.0,"Tổng chi tiêu · số lần ghé thăm"),(7.1,"Liệu trình còn <b>8/10 buổi</b>"),(11.6,"Lịch sử mua tra trong 1 giây",16.3)])
+  [(2.4,"Biết hôm nay <b>sinh nhật</b> khách"),(4.0,"Tổng chi tiêu · số lần ghé thăm",5.15),(7.1,"Liệu trình còn <b>8/10 buổi</b>"),(11.6,"Lịch sử mua tra trong 1 giây",16.3)])
 # usp4 abs 48.43..62.3
 scenes["usp4"]=usp("usp4",13.87,"04","Chốt sổ cuối ngày","Báo cáo tự động, ở đâu cũng xem&nbsp;được",
-  [(1.2,"Có sẵn mục <b>Báo cáo</b> · <b>Sổ quỹ</b>"),(5.4,"Tách <b>tiền mặt / chuyển khoản</b>"),(8.1,"Doanh thu · lợi nhuận theo biểu đồ",10.3),(12.0,"Top gói dịch vụ bán chạy")])
+  [(1.6,"Có sẵn mục <b>Báo cáo</b> · <b>Sổ quỹ</b>",4.5),(5.4,"Tách <b>tiền mặt / chuyển khoản</b>",7.32),(8.1,"Doanh thu · lợi nhuận theo biểu đồ",10.3),(12.0,"Top gói dịch vụ dùng nhiều nhất")])
 
 # CTA abs 60.45..65.5 (5.05)
-scenes["cta"]=(4.8,"""
+scenes["cta"]=(5.0,"""
 .bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#23284a 0%,#0b0d18 70%);}
 .chip{display:inline-block;background:#FF2E3F;color:#fff;font-weight:900;font-size:40px;padding:12px 28px;border-radius:999px;}
 .t{font-weight:900;font-size:72px;line-height:1.08;margin-top:26px;}
@@ -118,8 +119,8 @@ scenes["cta"]=(4.8,"""
 .li{font-weight:800;font-size:40px;color:#e8e8ee;}
 .btn{margin-top:54px;display:inline-block;background:#FFE14D;color:#111;font-weight:900;font-size:44px;padding:22px 40px;white-space:nowrap;border-radius:999px;box-shadow:0 12px 0 #b39a12;}
 ""","""
-<div id="cta-bg" class="bg clip" data-start="0" data-duration="4.8"></div>
-<div id="cta-box" class="k clip" data-start="0" data-duration="4.8" style="top:480px;width:660px"><div class="in">
+<div id="cta-bg" class="bg clip" data-start="0" data-duration="5.0"></div>
+<div id="cta-box" class="k clip" data-start="0" data-duration="5.0" style="top:480px;width:660px"><div class="in">
   <div class="chip">CHỦ SPA ƠI!</div>
   <div class="t">Bỏ sổ tay,<br><span class="y">quản lý bằng&nbsp;app</span></div>
   <div class="list"><div class="li">✓ Lịch hẹn &nbsp;✓ Hóa đơn</div><div class="li">✓ Khách hàng &nbsp;✓ Báo cáo</div></div>
@@ -137,7 +138,7 @@ tl.fromTo("#cta-box .t",{y:0},{y:-12,duration:3.2,ease:"sine.inOut",immediateRen
 window.__timelines["cta"]=tl;
 """)
 
-order=[("pain",2.933),("reveal",15.067),("usp1",18.1),("usp2",23.45),("usp3",29.667),("usp4",48.433),("cta",62.2)]
+order=[("pain",2.933),("reveal",15.067),("usp1",18.1),("usp2",23.45),("usp3",29.667),("usp4",48.433),("cta",62.0)]
 for sid,_ in order:
     dur,css,html,js=scenes[sid]
     open(f"{P}/compositions/{sid}.html","w").write(f"""<template>
