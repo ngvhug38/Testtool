@@ -70,7 +70,7 @@ USPCSS="""
 .pts{position:absolute;left:120px;width:660px;top:1160px;height:80px;}
 .pts .pt{position:absolute;left:0;bottom:0;white-space:nowrap;}
 #usp4-pt3{bottom:120px;}
-#usp3-pt1{bottom:100px;}
+#usp3-pt1{bottom:190px;}
 .pt{font-weight:800;font-size:34px;background:#FFE14D;color:#111;padding:12px 26px;border-radius:999px;box-shadow:0 8px 0 rgba(0,0,0,.35);}
 .pt b{font-weight:900;}
 """
@@ -105,7 +105,7 @@ scenes["usp2"]=usp("usp2",6.22,"02","Doanh thu tức thì","Mỗi hóa đơn t�
   extra_js='const o={v:0};tl.fromTo(o,{v:0},{v:7014000,duration:1.3,ease:"power2.out",onUpdate:()=>{document.querySelector("#usp2-num").textContent=Math.round(o.v/1000).toLocaleString("en-US")+",000"}},1.0);\n')
 # usp3 abs 29.67..48.43
 scenes["usp3"]=usp("usp3",18.76,"03","Nhớ từng khách","Hồ sơ đầy đủ: sinh nhật, chi tiêu, liệu trình, lịch sử&nbsp;mua",
-  [(2.7,"Biết hôm nay <b>sinh nhật</b> khách"),(4.0,"Tổng chi tiêu · số lần ghé thăm",5.15),(7.1,"Liệu trình còn <b>8/10 buổi</b>"),(11.6,"Lịch sử mua tra trong 1 giây",16.3)])
+  [(2.7,"Biết hôm nay <b>sinh nhật</b> khách"),(4.0,"Tổng chi tiêu · số lần ghé thăm",4.95),(7.1,"Liệu trình còn <b>8/10 buổi</b>"),(11.6,"Lịch sử mua tra trong 1 giây",16.3)])
 # usp4 abs 48.43..62.3
 scenes["usp4"]=usp("usp4",13.87,"04","Chốt sổ cuối ngày","Báo cáo tự động, ở đâu cũng xem&nbsp;được",
   [(1.6,"Có sẵn mục <b>Báo cáo</b> · <b>Sổ quỹ</b>",4.5),(5.4,"Tách <b>tiền mặt / chuyển khoản</b>",6.45),(8.1,"Doanh thu · lợi nhuận theo biểu đồ",10.3),(12.0,"Top gói dịch vụ dùng nhiều nhất")])
