@@ -12,25 +12,29 @@
 .num{font-weight:900;font-size:36px;flex:none;background:#FFE14D;color:#111;border-radius:16px;padding:6px 16px;}
 .ttl{font-weight:900;font-size:56px;line-height:1.08;}
 .sub{font-weight:600;font-size:32px;line-height:1.25;color:#e8e8ee;margin-top:14px;}
-.pts{position:absolute;left:120px;width:660px;top:900px;height:340px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;}
+.pts{position:absolute;left:120px;width:660px;top:1160px;height:80px;}
+.pts .pt{position:absolute;left:0;bottom:0;white-space:nowrap;}
 .pt{font-weight:800;font-size:34px;background:#FFE14D;color:#111;padding:12px 26px;border-radius:999px;box-shadow:0 8px 0 rgba(0,0,0,.35);}
 .pt b{font-weight:900;}
 </style>
   <div id="root" data-composition-id="usp3" data-width="1080" data-height="1920">
-<div id="usp3-hd" class="k clip" data-start="0" data-duration="18.8" style="top:300px"><div class="card"><div class="row"><div class="num">03</div><div class="ttl">Nhớ từng khách</div></div><div class="sub">Hồ sơ đầy đủ: liệu trình, sinh nhật, công nợ, lịch sử mua</div></div></div>
-<div id="usp3-pts" class="pts clip" data-start="0" data-duration="18.8"><div id="usp3-pt0" class="pt">Liệu trình còn <b>8/10 buổi</b></div><div id="usp3-pt1" class="pt">Biết hôm nay <b>sinh nhật</b> khách</div><div id="usp3-pt2" class="pt">Công nợ hiển thị rõ ràng</div><div id="usp3-pt3" class="pt">Lịch sử mua tra trong 1 giây</div></div>
+<div id="usp3-hd" class="k clip" data-start="0" data-duration="18.76" style="top:300px"><div class="card"><div class="row"><div class="num">03</div><div class="ttl">Nhớ từng khách</div></div><div class="sub">Hồ sơ đầy đủ: sinh nhật, chi tiêu, liệu trình, lịch sử&nbsp;mua</div></div></div>
+<div id="usp3-pts" class="pts clip" data-start="0" data-duration="18.76"><div id="usp3-pt0" class="pt">Biết hôm nay <b>sinh nhật</b> khách</div><div id="usp3-pt1" class="pt">Tổng chi tiêu · số lần ghé thăm</div><div id="usp3-pt2" class="pt">Liệu trình còn <b>8/10 buổi</b></div><div id="usp3-pt3" class="pt">Lịch sử mua tra trong 1 giây</div></div>
   </div>
   <script>
 const tl=gsap.timeline({paused:true});
 tl.fromTo("#usp3-hd .card",{opacity:0,y:-70,scale:.92},{opacity:1,y:0,scale:1,duration:.38,ease:"back.out(1.7)"},0.05);
 tl.fromTo("#usp3-hd .num",{scale:0,rotation:-20},{scale:1,rotation:0,duration:.3,ease:"back.out(3)"},0.22);
 tl.fromTo("#usp3-hd .sub",{opacity:0,x:-30},{opacity:1,x:0,duration:.3,ease:"power2.out"},0.4);
-tl.fromTo("#usp3-pt0",{opacity:0,x:-80,scale:.85},{opacity:1,x:0,scale:1,duration:.32,ease:"back.out(2)"},2.5);
-tl.fromTo("#usp3-pt1",{opacity:0,x:-80,scale:.85},{opacity:1,x:0,scale:1,duration:.32,ease:"back.out(2)"},6.0);
-tl.fromTo("#usp3-pt2",{opacity:0,x:-80,scale:.85},{opacity:1,x:0,scale:1,duration:.32,ease:"back.out(2)"},9.5);
-tl.fromTo("#usp3-pt3",{opacity:0,x:-80,scale:.85},{opacity:1,x:0,scale:1,duration:.32,ease:"back.out(2)"},13.5);
+tl.fromTo("#usp3-pt0",{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},2.4);
+tl.to("#usp3-pt0",{opacity:0,y:-30,duration:.18,ease:"power2.in"},3.80);
+tl.fromTo("#usp3-pt1",{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},4.0);
+tl.to("#usp3-pt1",{opacity:0,y:-30,duration:.18,ease:"power2.in"},5.40);
+tl.fromTo("#usp3-pt2",{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},5.6);
+tl.to("#usp3-pt2",{opacity:0,y:-30,duration:.18,ease:"power2.in"},14.20);
+tl.fromTo("#usp3-pt3",{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},14.4);
 
-tl.to(["#usp3-hd .card","#usp3-pts .pt"],{opacity:0,y:-30,duration:.22,ease:"power2.in",stagger:.03},18.45);
+tl.to(["#usp3-hd .card","#usp3-pts .pt"],{opacity:0,y:-30,duration:.22,ease:"power2.in"},18.46);
 window.__timelines["usp3"]=tl;
 </script>
 </template>

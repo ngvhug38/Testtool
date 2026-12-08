@@ -17,28 +17,28 @@
 </style>
   <div id="root" data-composition-id="pain" data-width="1080" data-height="1920">
 <div id="pain-scrim" class="scrim"></div>
-<div id="pain-a" class="k clip" data-start="0" data-duration="3.45" style="top:620px;width:660px"><div class="in">
-  <div class="tag">VẤN ĐỀ #1</div><div class="line red">Sổ sách viết tay</div><div class="line ink" style="margin-top:26px;font-size:38px">chép tay, mất trang, khó tra</div></div></div>
-<div id="pain-b" class="k clip" data-start="3.45" data-duration="3.2" style="top:620px;width:660px"><div class="in">
+<div id="pain-a" class="k clip" data-start="0" data-duration="3.47" style="top:620px;width:660px"><div class="in">
+  <div class="tag">VẤN ĐỀ #1</div><div class="line red">Sổ sách viết&nbsp;tay</div><div class="line ink" style="margin-top:26px;font-size:38px">chép tay, mất trang, khó tra</div></div></div>
+<div id="pain-b" class="k clip" data-start="3.47" data-duration="3.2" style="top:620px;width:660px"><div class="in">
   <div class="tag">VẤN ĐỀ #2</div><div class="line red">Quên lịch hẹn</div><div class="line ink" style="margin-top:26px;font-size:38px">sót buổi liệu trình của khách</div></div></div>
-<div id="pain-c" class="k clip" data-start="6.65" data-duration="2.5" style="top:620px;width:660px"><div class="in">
-  <div class="tag">VẤN ĐỀ #3</div><div class="line red">Công nợ tính tay</div><div class="line ink" style="margin-top:26px;font-size:38px">cuối ngày chốt sổ dễ sai</div></div></div>
-<div id="pain-d" class="k clip" data-start="9.15" data-duration="1.85" style="top:760px"><div class="in">
+<div id="pain-c" class="k clip" data-start="6.67" data-duration="2.8" style="top:620px;width:660px"><div class="in">
+  <div class="tag">VẤN ĐỀ #3</div><div class="line red">Công nợ tính&nbsp;tay</div><div class="line ink" style="margin-top:26px;font-size:38px">cuối ngày chốt sổ dễ sai</div></div></div>
+<div id="pain-d" class="k clip" data-start="9.47" data-duration="2.66" style="top:760px"><div class="in">
   <div class="big">BỎ SỔ<br>ĐI THÔI!</div></div></div>
 
   </div>
   <script>
 const tl=gsap.timeline({paused:true});
 tl.fromTo("#pain-scrim",{opacity:0},{opacity:1,duration:.3},0);
-[["#pain-a",0,3.45],["#pain-b",3.45,3.2],["#pain-c",6.65,2.5]].forEach(([id,s,d])=>{
+[["#pain-a",0,3.47],["#pain-b",3.47,3.2],["#pain-c",6.67,2.8]].forEach(([id,s,d])=>{
   const lines=document.querySelectorAll(id+" .line, "+id+" .tag");
   tl.fromTo(lines,{opacity:0,y:60,scale:.8,rotation:-3},{opacity:1,y:0,scale:1,rotation:-2,duration:.32,ease:"back.out(2.2)",stagger:.12},s+.05);
   tl.fromTo(id+" .red",{x:0},{x:10,duration:.05,repeat:5,yoyo:true,ease:"none"},s+.45);
   tl.to(id+" .in",{opacity:0,y:-40,duration:.18,ease:"power2.in"},s+d-.2);
 });
-tl.fromTo("#pain-d .big",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.3,ease:"power4.out"},9.2);
-tl.to("#pain-d .big",{scale:1.06,duration:1.2,ease:"sine.inOut"},9.5);
-tl.to("#pain-scrim",{opacity:0,duration:.25},10.7);
+tl.fromTo("#pain-d .big",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.3,ease:"power4.out"},9.5);
+tl.to("#pain-d .big",{scale:1.06,duration:2.0,ease:"sine.inOut"},9.8);
+tl.to("#pain-scrim",{opacity:0,duration:.12},12.0);
 window.__timelines["pain"]=tl;
 </script>
 </template>
