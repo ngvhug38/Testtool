@@ -43,7 +43,6 @@ tl.fromTo("#pain-scrim",{opacity:0},{opacity:1,duration:.3},0);
 });
 tl.fromTo("#pain-d .big",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.3,ease:"power4.out"},9.5);
 tl.to("#pain-d .big",{scale:1.06,duration:2.0,ease:"sine.inOut"},9.8);
-tl.to("#pain-scrim",{opacity:0,duration:.12},12.0);
 window.__timelines["pain"]=tl;
 """)
 
@@ -77,17 +76,18 @@ def usp(sid,dur,num,ttl,sub,points,extra_js=""):
     # points: list of (local_start, html); each pill holds until the next one (or chapter end)
     html=f"""
 <div id="{sid}-hd" class="k clip" data-start="0" data-duration="{dur}" style="top:300px"><div class="card"><div class="row"><div class="num">{num}</div><div class="ttl">{ttl}</div></div><div class="sub">{sub}</div></div></div>
-<div id="{sid}-pts" class="pts clip" data-start="0" data-duration="{dur}">""" + "".join(f'<div id="{sid}-pt{i}" class="pt">{h}</div>' for i,(_,h) in enumerate(points)) + "</div>"
+<div id="{sid}-pts" class="pts clip" data-start="0" data-duration="{dur}">""" + "".join(f'<div id="{sid}-pt{i}" class="pt">{pt[1]}</div>' for i,pt in enumerate(points)) + "</div>"
     js=f"""
 const tl=gsap.timeline({{paused:true}});
 tl.fromTo("#{sid}-hd .card",{{opacity:0,y:-70,scale:.92}},{{opacity:1,y:0,scale:1,duration:.38,ease:"back.out(1.7)"}},0.05);
 tl.fromTo("#{sid}-hd .num",{{scale:0,rotation:-20}},{{scale:1,rotation:0,duration:.3,ease:"back.out(3)"}},0.22);
 tl.fromTo("#{sid}-hd .sub",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:.3,ease:"power2.out"}},0.4);
 """
-    for i,(st,_) in enumerate(points):
-        en = points[i+1][0] if i+1<len(points) else dur-0.35
+    for i,pt in enumerate(points):
+        st=pt[0]
+        en = pt[2] if len(pt)>2 else (points[i+1][0] if i+1<len(points) else None)
         js+=f'tl.fromTo("#{sid}-pt{i}",{{opacity:0,y:40,scale:.85}},{{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"}},{st});\n'
-        if i+1<len(points): js+=f'tl.to("#{sid}-pt{i}",{{opacity:0,y:-30,duration:.18,ease:"power2.in"}},{en-0.2:.2f});\n'
+        if en is not None: js+=f'tl.to("#{sid}-pt{i}",{{opacity:0,y:-30,duration:.18,ease:"power2.in"}},{en-0.2:.2f});\n'
     js+=extra_js+f"""
 tl.to(["#{sid}-hd .card","#{sid}-pts .pt"],{{opacity:0,y:-30,duration:.22,ease:"power2.in"}},{dur-0.3:.2f});
 window.__timelines["{sid}"]=tl;
@@ -95,35 +95,35 @@ window.__timelines["{sid}"]=tl;
     return (dur,USPCSS,html,js)
 
 # usp1 abs 18.1..23.45
-scenes["usp1"]=usp("usp1",5.35,"01","Lịch hẹn rõ ràng","Ai đến, mấy giờ, làm dịch vụ gì, nhân viên nào phụ trách",
-  [(0.3,"Xem theo khách · giờ · nhân viên"),(1.5,"Chi tiết từng lịch hẹn"),(3.3,"Không còn quên lịch của khách")])
+scenes["usp1"]=usp("usp1",5.35,"01","Lịch hẹn rõ ràng","Ai đến, mấy giờ, làm dịch vụ&nbsp;gì",
+  [(0.15,"Xem theo khách · giờ hẹn"),(1.5,"Chi tiết từng lịch hẹn"),(3.3,"Không còn quên lịch của khách")])
 # usp2 abs 23.45..29.67
 scenes["usp2"]=usp("usp2",6.22,"02","Doanh thu tức thì","Mỗi hóa đơn tự cộng vào tổng, không cần bấm máy&nbsp;tính",
   [(0.9,'Hôm nay: <b id="usp2-num">0</b>đ'),(3.2,"10 hóa đơn · ghi rõ từng dịch vụ")],
   extra_js='const o={v:0};tl.fromTo(o,{v:0},{v:7014000,duration:1.3,ease:"power2.out",onUpdate:()=>{document.querySelector("#usp2-num").textContent=Math.round(o.v/1000).toLocaleString("vi-VN")+".000"}},1.0);\n')
 # usp3 abs 29.67..48.43
 scenes["usp3"]=usp("usp3",18.76,"03","Nhớ từng khách","Hồ sơ đầy đủ: sinh nhật, chi tiêu, liệu trình, lịch sử&nbsp;mua",
-  [(2.4,"Biết hôm nay <b>sinh nhật</b> khách"),(4.0,"Tổng chi tiêu · số lần ghé thăm"),(5.6,"Liệu trình còn <b>8/10 buổi</b>"),(14.4,"Lịch sử mua tra trong 1 giây")])
+  [(2.4,"Biết hôm nay <b>sinh nhật</b> khách"),(4.0,"Tổng chi tiêu · số lần ghé thăm"),(7.1,"Liệu trình còn <b>8/10 buổi</b>"),(11.6,"Lịch sử mua tra trong 1 giây",16.3)])
 # usp4 abs 48.43..62.3
 scenes["usp4"]=usp("usp4",13.87,"04","Chốt sổ cuối ngày","Báo cáo tự động, ở đâu cũng xem&nbsp;được",
-  [(1.2,"Có sẵn mục <b>Báo cáo</b> · <b>Sổ quỹ</b>"),(5.4,"Tách <b>tiền mặt / chuyển khoản</b>"),(8.1,"Doanh thu · lợi nhuận theo biểu đồ"),(12.0,"Top gói dịch vụ bán chạy")])
+  [(1.2,"Có sẵn mục <b>Báo cáo</b> · <b>Sổ quỹ</b>"),(5.4,"Tách <b>tiền mặt / chuyển khoản</b>"),(8.1,"Doanh thu · lợi nhuận theo biểu đồ",10.3),(12.0,"Top gói dịch vụ bán chạy")])
 
 # CTA abs 60.45..65.5 (5.05)
-scenes["cta"]=(4.7,"""
+scenes["cta"]=(4.8,"""
 .bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#23284a 0%,#0b0d18 70%);}
 .chip{display:inline-block;background:#FF2E3F;color:#fff;font-weight:900;font-size:40px;padding:12px 28px;border-radius:999px;}
-.t{font-weight:900;font-size:84px;line-height:1.05;margin-top:26px;}
+.t{font-weight:900;font-size:72px;line-height:1.08;margin-top:26px;}
 .y{color:#FFE14D;}
 .list{margin-top:40px;display:flex;flex-direction:column;gap:14px;align-items:center;}
 .li{font-weight:800;font-size:40px;color:#e8e8ee;}
-.btn{margin-top:54px;display:inline-block;background:#FFE14D;color:#111;font-weight:900;font-size:44px;padding:24px 40px;border-radius:999px;box-shadow:0 12px 0 #b39a12;}
+.btn{margin-top:54px;display:inline-block;background:#FFE14D;color:#111;font-weight:900;font-size:44px;padding:22px 40px;white-space:nowrap;border-radius:999px;box-shadow:0 12px 0 #b39a12;}
 ""","""
-<div id="cta-bg" class="bg clip" data-start="0" data-duration="4.7"></div>
-<div id="cta-box" class="k clip" data-start="0" data-duration="4.7" style="top:480px;width:660px"><div class="in">
+<div id="cta-bg" class="bg clip" data-start="0" data-duration="4.8"></div>
+<div id="cta-box" class="k clip" data-start="0" data-duration="4.8" style="top:480px;width:660px"><div class="in">
   <div class="chip">CHỦ SPA ƠI!</div>
-  <div class="t">Bỏ sổ tay,<br><span class="y">quản lý bằng app</span></div>
+  <div class="t">Bỏ sổ tay,<br><span class="y">quản lý bằng&nbsp;app</span></div>
   <div class="list"><div class="li">✓ Lịch hẹn &nbsp;✓ Hóa đơn</div><div class="li">✓ Khách hàng &nbsp;✓ Báo cáo</div></div>
-  <div class="btn" data-var-text="cta">Inbox ngay để được tư vấn</div>
+  <div class="btn" data-var-text="cta">Inbox ngay để tư&nbsp;vấn</div>
 </div></div>
 ""","""
 const tl=gsap.timeline({paused:true});
@@ -132,11 +132,12 @@ tl.fromTo("#cta-box .chip",{opacity:0,scale:0},{opacity:1,scale:1,duration:.3,ea
 tl.fromTo("#cta-box .t",{opacity:0,y:50},{opacity:1,y:0,duration:.35,ease:"power3.out"},0.2);
 tl.fromTo("#cta-box .li",{opacity:0,y:20},{opacity:1,y:0,duration:.25,stagger:.12,ease:"power2.out"},0.5);
 tl.fromTo("#cta-box .btn",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:"back.out(2.4)"},0.85);
-tl.to("#cta-box .btn",{scale:1.06,duration:.4,yoyo:true,repeat:3,ease:"sine.inOut"},1.3);
+tl.to("#cta-box .btn",{scale:1.03,duration:.45,yoyo:true,repeat:7,ease:"sine.inOut"},1.25);
+tl.fromTo("#cta-box .t",{y:0},{y:-12,duration:3.2,ease:"sine.inOut",immediateRender:false},1.5);
 window.__timelines["cta"]=tl;
 """)
 
-order=[("pain",2.933),("reveal",15.067),("usp1",18.1),("usp2",23.45),("usp3",29.667),("usp4",48.433),("cta",62.3)]
+order=[("pain",2.933),("reveal",15.067),("usp1",18.1),("usp2",23.45),("usp3",29.667),("usp4",48.433),("cta",62.2)]
 for sid,_ in order:
     dur,css,html,js=scenes[sid]
     open(f"{P}/compositions/{sid}.html","w").write(f"""<template>
@@ -152,7 +153,7 @@ hosts="".join(f"""
 
 ROOTDUR=67.0
 open(P+"/index.html","w").write(f"""<!doctype html>
-<html lang="vi" data-composition-variables='[{{"id":"cta","type":"string","label":"Nút kêu gọi","default":"Inbox ngay để được tư vấn"}}]'>
+<html lang="vi" data-composition-variables='[{{"id":"cta","type":"string","label":"Nút kêu gọi","default":"Inbox ngay để tư vấn"}}]'>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />

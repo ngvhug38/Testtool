@@ -18,15 +18,15 @@
 .pt b{font-weight:900;}
 </style>
   <div id="root" data-composition-id="usp1" data-width="1080" data-height="1920">
-<div id="usp1-hd" class="k clip" data-start="0" data-duration="5.35" style="top:300px"><div class="card"><div class="row"><div class="num">01</div><div class="ttl">Lịch hẹn rõ ràng</div></div><div class="sub">Ai đến, mấy giờ, làm dịch vụ gì, nhân viên nào phụ trách</div></div></div>
-<div id="usp1-pts" class="pts clip" data-start="0" data-duration="5.35"><div id="usp1-pt0" class="pt">Xem theo khách · giờ · nhân viên</div><div id="usp1-pt1" class="pt">Chi tiết từng lịch hẹn</div><div id="usp1-pt2" class="pt">Không còn quên lịch của khách</div></div>
+<div id="usp1-hd" class="k clip" data-start="0" data-duration="5.35" style="top:300px"><div class="card"><div class="row"><div class="num">01</div><div class="ttl">Lịch hẹn rõ ràng</div></div><div class="sub">Ai đến, mấy giờ, làm dịch vụ&nbsp;gì</div></div></div>
+<div id="usp1-pts" class="pts clip" data-start="0" data-duration="5.35"><div id="usp1-pt0" class="pt">Xem theo khách · giờ hẹn</div><div id="usp1-pt1" class="pt">Chi tiết từng lịch hẹn</div><div id="usp1-pt2" class="pt">Không còn quên lịch của khách</div></div>
   </div>
   <script>
 const tl=gsap.timeline({paused:true});
 tl.fromTo("#usp1-hd .card",{opacity:0,y:-70,scale:.92},{opacity:1,y:0,scale:1,duration:.38,ease:"back.out(1.7)"},0.05);
 tl.fromTo("#usp1-hd .num",{scale:0,rotation:-20},{scale:1,rotation:0,duration:.3,ease:"back.out(3)"},0.22);
 tl.fromTo("#usp1-hd .sub",{opacity:0,x:-30},{opacity:1,x:0,duration:.3,ease:"power2.out"},0.4);
-tl.fromTo("#usp1-pt0",{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},0.3);
+tl.fromTo("#usp1-pt0",{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},0.15);
 tl.to("#usp1-pt0",{opacity:0,y:-30,duration:.18,ease:"power2.in"},1.30);
 tl.fromTo("#usp1-pt1",{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.3,ease:"back.out(2)"},1.5);
 tl.to("#usp1-pt1",{opacity:0,y:-30,duration:.18,ease:"power2.in"},3.10);
