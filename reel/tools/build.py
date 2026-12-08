@@ -70,6 +70,7 @@ USPCSS="""
 .pts{position:absolute;left:120px;width:660px;top:1160px;height:80px;}
 .pts .pt{position:absolute;left:0;bottom:0;white-space:nowrap;}
 #usp4-pt3{bottom:120px;}
+#usp3-pt1{bottom:100px;}
 .pt{font-weight:800;font-size:34px;background:#FFE14D;color:#111;padding:12px 26px;border-radius:999px;box-shadow:0 8px 0 rgba(0,0,0,.35);}
 .pt b{font-weight:900;}
 """
@@ -104,27 +105,30 @@ scenes["usp2"]=usp("usp2",6.22,"02","Doanh thu tức thì","Mỗi hóa đơn t�
   extra_js='const o={v:0};tl.fromTo(o,{v:0},{v:7014000,duration:1.3,ease:"power2.out",onUpdate:()=>{document.querySelector("#usp2-num").textContent=Math.round(o.v/1000).toLocaleString("en-US")+",000"}},1.0);\n')
 # usp3 abs 29.67..48.43
 scenes["usp3"]=usp("usp3",18.76,"03","Nhớ từng khách","Hồ sơ đầy đủ: sinh nhật, chi tiêu, liệu trình, lịch sử&nbsp;mua",
-  [(2.4,"Biết hôm nay <b>sinh nhật</b> khách"),(4.0,"Tổng chi tiêu · số lần ghé thăm",5.15),(7.1,"Liệu trình còn <b>8/10 buổi</b>"),(11.6,"Lịch sử mua tra trong 1 giây",16.3)])
+  [(2.7,"Biết hôm nay <b>sinh nhật</b> khách"),(4.0,"Tổng chi tiêu · số lần ghé thăm",5.15),(7.1,"Liệu trình còn <b>8/10 buổi</b>"),(11.6,"Lịch sử mua tra trong 1 giây",16.3)])
 # usp4 abs 48.43..62.3
 scenes["usp4"]=usp("usp4",13.87,"04","Chốt sổ cuối ngày","Báo cáo tự động, ở đâu cũng xem&nbsp;được",
-  [(1.6,"Có sẵn mục <b>Báo cáo</b> · <b>Sổ quỹ</b>",4.5),(5.4,"Tách <b>tiền mặt / chuyển khoản</b>",7.32),(8.1,"Doanh thu · lợi nhuận theo biểu đồ",10.3),(12.0,"Top gói dịch vụ dùng nhiều nhất")])
+  [(1.6,"Có sẵn mục <b>Báo cáo</b> · <b>Sổ quỹ</b>",4.5),(5.4,"Tách <b>tiền mặt / chuyển khoản</b>",6.45),(8.1,"Doanh thu · lợi nhuận theo biểu đồ",10.3),(12.0,"Top gói dịch vụ dùng nhiều nhất")])
 
 # CTA abs 60.45..65.5 (5.05)
 scenes["cta"]=(5.0,"""
-.bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,#23284a 0%,#0b0d18 70%);}
+.bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 46%,#262b50 0%,#0b0d18 72%);}
 .chip{display:inline-block;background:#FF2E3F;color:#fff;font-weight:900;font-size:40px;padding:12px 28px;border-radius:999px;}
 .t{font-weight:900;font-size:72px;line-height:1.08;margin-top:26px;}
 .y{color:#FFE14D;}
 .list{margin-top:40px;display:flex;flex-direction:column;gap:14px;align-items:center;}
-.li{font-weight:800;font-size:40px;color:#e8e8ee;}
-.btn{margin-top:54px;display:inline-block;background:#FFE14D;color:#111;font-weight:900;font-size:44px;padding:22px 40px;white-space:nowrap;border-radius:999px;box-shadow:0 12px 0 #b39a12;}
+.li{font-weight:800;font-size:34px;color:#e8e8ee;}
+.who{margin-top:46px;font-weight:800;font-size:37px;color:#fff;white-space:nowrap;}
+.who b{color:#FFE14D;font-weight:900;}
+.btn{margin-top:20px;display:inline-block;background:#FFE14D;color:#111;font-weight:900;font-size:54px;letter-spacing:.02em;padding:18px 34px;white-space:nowrap;border-radius:999px;box-shadow:0 12px 0 #b39a12;}
 ""","""
 <div id="cta-bg" class="bg clip" data-start="0" data-duration="5.0"></div>
-<div id="cta-box" class="k clip" data-start="0" data-duration="5.0" style="top:480px;width:660px"><div class="in">
+<div id="cta-box" class="k clip" data-start="0" data-duration="5.0" style="top:565px;left:150px;width:780px"><div class="in">
   <div class="chip">CHỦ SPA ƠI!</div>
   <div class="t">Bỏ sổ tay,<br><span class="y">quản lý bằng&nbsp;app</span></div>
   <div class="list"><div class="li">✓ Lịch hẹn &nbsp;✓ Hóa đơn</div><div class="li">✓ Khách hàng &nbsp;✓ Báo cáo</div></div>
-  <div class="btn" data-var-text="cta">Inbox ngay để tư&nbsp;vấn</div>
+  <div class="who">Liên hệ em <b data-var-text="cta_name">Hưng KiotViet</b></div>
+  <div class="btn" data-var-text="cta_phone">0327 012 877</div>
 </div></div>
 ""","""
 const tl=gsap.timeline({paused:true});
@@ -132,6 +136,7 @@ tl.fromTo("#cta-bg",{opacity:0},{opacity:1,duration:.25},0);
 tl.fromTo("#cta-box .chip",{opacity:0,scale:0},{opacity:1,scale:1,duration:.3,ease:"back.out(3)"},0.1);
 tl.fromTo("#cta-box .t",{opacity:0,y:50},{opacity:1,y:0,duration:.35,ease:"power3.out"},0.2);
 tl.fromTo("#cta-box .li",{opacity:0,y:20},{opacity:1,y:0,duration:.25,stagger:.12,ease:"power2.out"},0.5);
+tl.fromTo("#cta-box .who",{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:"power2.out"},0.75);
 tl.fromTo("#cta-box .btn",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:"back.out(2.4)"},0.85);
 tl.to("#cta-box .btn",{scale:1.03,duration:.45,yoyo:true,repeat:7,ease:"sine.inOut"},1.25);
 tl.fromTo("#cta-box .t",{y:0},{y:-12,duration:3.2,ease:"sine.inOut",immediateRender:false},1.5);
@@ -154,7 +159,7 @@ hosts="".join(f"""
 
 ROOTDUR=67.0
 open(P+"/index.html","w").write(f"""<!doctype html>
-<html lang="vi" data-composition-variables='[{{"id":"cta","type":"string","label":"Nút kêu gọi","default":"Inbox ngay để tư vấn"}}]'>
+<html lang="vi" data-composition-variables='[{{"id":"cta_name","type":"string","label":"Tên liên hệ","default":"Hưng KiotViet"}},{{"id":"cta_phone","type":"string","label":"Số điện thoại","default":"0327 012 877"}}]'>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
