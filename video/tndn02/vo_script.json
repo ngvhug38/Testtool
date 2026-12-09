@@ -1,0 +1,15 @@
+{
+  "hook": "Mua hàng không có hóa đơn, vẫn được trừ chi phí khi tính thuế thu nhập doanh nghiệp! Nhưng phải có đủ hai thứ. Xem đến cuối nhé!",
+  "ctx": "Đó là Bảng kê thu mua, Mẫu không hai T N D N, theo Thông tư hai mươi năm hai không hai sáu. Mẫu này thay cho Mẫu không một T N D N cũ của Thông tư bảy mươi tám, áp dụng từ kỳ tính thuế năm hai không hai lăm. Lưu ý: đây là mẫu dành cho doanh nghiệp.",
+  "c1": "Năm trường hợp được dùng bảng kê. Một: nông, lâm, thủy sản, mua của người sản xuất, đánh bắt trực tiếp bán ra.",
+  "c2": "Hai: sản phẩm thủ công bằng tre, nứa, mây, cói, rơm, hoặc nguyên liệu tận dụng từ nông nghiệp, của người sản xuất trực tiếp bán ra.",
+  "c3": "Ba: phế liệu, mua của người trực tiếp thu nhặt.",
+  "c4": "Bốn: đồ dùng, tài sản của hộ gia đình, cá nhân trực tiếp bán ra.",
+  "c5": "Năm: hàng hóa, dịch vụ của cá nhân, hộ kinh doanh có doanh thu dưới ngưỡng chịu thuế giá trị gia tăng.",
+  "docs": "Và đây là hai thứ bắt buộc phải có. Thứ nhất: chứng từ chi trả tiền cho người bán. Thứ hai: bảng kê Mẫu không hai, do người đại diện theo pháp luật, hoặc người được ủy quyền ký, và chịu trách nhiệm.",
+  "warn": "Đặc biệt lưu ý! Mua của từng hộ, cá nhân từ năm triệu đồng trở lên trong một ngày, bắt buộc phải chuyển khoản.",
+  "head": "Cách ghi bảng kê. Phần đầu ghi: tên doanh nghiệp, mã số thuế, địa chỉ, số điện thoại, và địa chỉ nơi tổ chức thu mua.",
+  "cols": "Mười cột gồm: ngày mua, tên người bán, địa chỉ, số căn cước, số điện thoại nếu có, tên hàng hóa, số lượng, đơn giá, tổng giá thanh toán bằng số lượng nhân đơn giá, và ghi chú.",
+  "foot": "Cuối bảng: ghi tổng giá trị cột chín, và số tiền bằng chữ. Người lập bảng kê ký, ghi rõ họ tên. Người đại diện doanh nghiệp ký tên, đóng dấu. Lập theo thứ tự thời gian, tổng hợp hằng tháng.",
+  "outro": "Lưu lại video và chia sẻ cho kế toán của bạn nhé. Theo dõi Sếp Hưng Trùm Kiotviet để cập nhật thuế mới nhất."
+}
