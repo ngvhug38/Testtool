@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame
 import { SHOTS, TOTAL, LEAD, shot } from './timeline';
 import { CreamBG, Footer, Header, RedBG, clamp } from './parts';
 import { OutroScene, OUTRO_LOCK } from './Scenes';
-import { HookScene, CtxScene, CaseScene, DocsScene, WarnScene, HeadScene, ColsScene, FootScene, hookFrames, caseLandF, cueF, warnSlamF, formTapFrames } from './Tndn';
+import { HookScene, CtxScene, CaseScene, DocsScene, WarnScene, HeadScene, ColsScene, FootScene, hookFrames, caseLandF, cueF, warnSlamF, formTapFrames, odoLockF } from './Tndn';
 
 const RED_SCENES = ['hook', 'warn', 'outro'];
 
@@ -23,7 +23,9 @@ const sfxTable = (): Sfx[] => {
   [1, 3].forEach((i) => t.push({ from: docs.from + cueF('docs', i), src: 'paper-slide', volume: 0.4, dur: 24, note: `doc card ${i}` }));
   t.push({ from: docs.from + cueF('docs', 7) + 6, src: 'sparkle', volume: 0.35, dur: 40, note: 'result ✓' });
   const warn = shot('warn');
-  warnSlamF().forEach((fr, i) => t.push({ from: warn.from + fr + 2, src: i ? 'impact-zoom-quick' : 'bass-hit-short', volume: i ? 0.5 : 0.35, dur: 30, note: `warn slam ${i + 1}` }));
+  warnSlamF().forEach((fr, i) => t.push({ from: warn.from + fr + (i ? 2 : -18), src: i ? 'impact-zoom-quick' : 'bass-hit-short', volume: i ? 0.5 : 0.35, dur: 30, note: `warn slam ${i + 1}` }));
+  odoLockF().forEach((fr, i) => t.push({ from: warn.from + fr, src: i ? 'hit-fast-exciting' : 'switch-click-quick', volume: i ? 0.4 : 0.5, dur: 20, note: `odometer lock ${i + 1}` }));
+  t.push({ from: shot('head').from + 12, src: 'riser-cine', volume: 0.12, dur: 40, note: 'scan sweep' });
   for (const id of ['head', 'cols', 'foot']) {
     const s = shot(id);
     t.push({ from: s.from + 4, src: 'paper-slide', volume: 0.3, dur: 20, note: `form ${id}` });

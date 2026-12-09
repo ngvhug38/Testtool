@@ -139,15 +139,28 @@ const CASES = [
   { ic: '🪑', t: 'Đồ dùng, tài sản', d: 'Của **hộ gia đình, cá nhân** trực tiếp bán ra' },
   { ic: '🏪', t: 'Hàng hóa, dịch vụ của cá nhân, HKD', d: 'Có doanh thu **dưới ngưỡng chịu thuế GTGT**' },
 ];
-export const caseLandF = (n: number) => cueF(`c${n + 1}`, n === 0 ? 1 : 0);
+export const caseLandF = (n: number) => Math.max(cueF(`c${n + 1}`, n === 0 ? 1 : 0), 22);
 export const CaseScene: React.FC<{ s: Shot; n: number }> = ({ s, n }) => {
   const { f, a } = useEnvelope(s.dur);
   const c = CASES[n];
   const land = caseLandF(n);
   const t = f - land;
-  const sc = t < 0 ? 0 : t < 5 ? interpolate(t, [0, 5], [1.25, 0.97], { ...clamp, easing: Easing.in(Easing.quad) }) : interpolate(t, [5, 11], [0.97, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
-  const op = interpolate(t, [0, 3], [0, 1], clamp);
-  const glow = interpolate(t, [5, 24], [1, 0], clamp);
+  // deck-deal-flyin (adapted): the case card is dealt from a pile at bottom-right —
+  // anticipation press (12f) → dive 8f bezier(0.3,0,0.2,1) with arc scale 1.06 → settle 4f overshoot → press
+  const DIVE = Easing.bezier(0.3, 0, 0.2, 1), SETTLE = Easing.bezier(0.3, 0, 0.25, 1.15);
+  const diveT = interpolate(f, [land - 8, land], [0, 1], { ...clamp, easing: DIVE });
+  const settleT = interpolate(f, [land, land + 4], [0, 1], { ...clamp, easing: SETTLE });
+  const PX = 760, PY = 980, PR = 16; // pile offset relative to the card's rest position
+  const dx = PX * (1 - diveT) + (diveT >= 1 ? -18 * (1 - settleT) * Math.sin(settleT * Math.PI) : 0);
+  const dy = PY * (1 - diveT);
+  const rotC = PR * (1 - diveT) - 2 * Math.sin(settleT * Math.PI);
+  const press = interpolate(f, [land + 4, land + 5, land + 6], [1, 0.985, 1], clamp);
+  const sc = (1 + Math.sin(diveT * Math.PI) * 0.06) * press * (0.8 + 0.2 * diveT);
+  const op = f < land - 8 ? 0 : 1;
+  const ghost = diveT > 0.02 && diveT < 0.98;
+  const glow = interpolate(t, [4, 24], [1, 0], clamp);
+  const antic = interpolate(f, [land - 20, land - 8], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) }) * (f < land - 8 ? 1 : 0);
+  const pileOut = interpolate(f, [land + 10, land + 22], [0, 1], { ...clamp, easing: ease });
   const desc = pop(f, land + 12, 14);
   return (
     <AbsoluteFill style={{ opacity: a }}>
@@ -165,8 +178,18 @@ export const CaseScene: React.FC<{ s: Shot; n: number }> = ({ s, n }) => {
           );
         })}
       </div>
+      {/* deck pile (bottom-right), presses down before the deal */}
+      {[2, 1, 0].map((k) => (
+        <div key={k} style={{ position: 'absolute', left: 60 + PX + k * 10, top: 760 + PY - k * 8 + antic * 48 + pileOut * 300, width: 960, height: 660, borderRadius: 36,
+          background: k === 0 && f < land - 8 ? C.white : C.red, border: `6px solid ${C.white}`, transform: `rotate(${PR + k * 3}deg)`, boxShadow: '0 20px 40px rgba(110,6,12,0.3)',
+          transformOrigin: '0 0', opacity: 1 - pileOut }} />
+      ))}
+      {ghost ? (
+        <div style={{ position: 'absolute', left: 60 + dx + PX * 0.05, top: 760 + dy + PY * 0.05, width: 960, height: 660, borderRadius: 36, background: C.white,
+          transform: `rotate(${rotC}deg) scale(${sc})`, filter: 'blur(6px)', opacity: 0.25 * (1 - diveT) }} />
+      ) : null}
       {/* big card */}
-      <div style={{ position: 'absolute', left: 60, top: 760, width: 960, height: 660, borderRadius: 36, background: C.white, opacity: op, transform: `scale(${sc})`,
+      <div style={{ position: 'absolute', left: 60 + dx, top: 760 + dy, width: 960, height: 660, borderRadius: 36, background: C.white, opacity: op, transform: `rotate(${rotC}deg) scale(${sc})`,
         boxShadow: `0 24px 50px rgba(110,6,12,${0.14 + 0.25 * glow}), 0 0 0 ${5 * glow}px ${C.gold}`, borderTop: `18px solid ${C.red}`,
         display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '40px 56px', boxSizing: 'border-box', textAlign: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
@@ -213,6 +236,34 @@ export const DocsScene: React.FC<{ s: Shot }> = ({ s }) => {
   );
 };
 
+// ───────────────── odometer-digit-roll (adapted from demo: ROW/FS scaled, 2 reels "05")
+const OD_ROW = 200, OD_W = 124, OD_FS = 190, OD_SPIN = 0.85;
+const odPos = (f: number, i: number, d: number) => {
+  const s = 20 + i * 7, p0 = OD_SPIN * s, T = Math.ceil((p0 + 6 - d) / 10) * 10 + d;
+  if (f < s) return OD_SPIN * Math.max(f, 0);
+  if (f < s + 16) return interpolate(f, [s, s + 16], [p0, T + 0.5], { ...clamp, easing: Easing.out(Easing.cubic) });
+  if (f < s + 22) return interpolate(f, [s + 16, s + 22], [T + 0.5, T], { ...clamp, easing: Easing.out(Easing.cubic) });
+  return T;
+};
+const OdStrip: React.FC<{ pos: number; color: string; op?: number; dy?: number }> = ({ pos, color, op = 1, dy = 0 }) => (
+  <div style={{ position: 'absolute', left: 0, top: 0, width: OD_W, transform: `translateY(${-(pos % 10) * OD_ROW + dy}px)`, opacity: op }}>
+    {Array.from({ length: 20 }).map((_, k) => (
+      <div key={k} style={{ width: OD_W, height: OD_ROW, lineHeight: `${OD_ROW}px`, textAlign: 'center', fontFamily: FONT, fontSize: OD_FS, fontWeight: 900, fontVariantNumeric: 'tabular-nums', color }}>{k % 10}</div>
+    ))}
+  </div>
+);
+const Reel: React.FC<{ f: number; i: number; d: number; color: string }> = ({ f, i, d, color }) => {
+  const pos = odPos(f, i, d);
+  const gate = interpolate(Math.abs(pos - odPos(f - 1, i, d)), [0.06, 0.5], [0, 1], clamp);
+  return (
+    <div style={{ position: 'relative', width: OD_W, height: OD_ROW, overflow: 'hidden' }}>
+      {gate > 0.001 ? (<><OdStrip pos={pos} color={color} op={0.25 * gate} dy={OD_ROW * 0.5} /><OdStrip pos={pos} color={color} op={0.12 * gate} dy={-OD_ROW * 0.5} /></>) : null}
+      <OdStrip pos={pos} color={color} />
+    </div>
+  );
+};
+export const odoLockF = () => [warnSlamF()[0] - 20 + 42, warnSlamF()[0] - 20 + 49];
+
 // ───────────────── 5-MILLION WARNING (red scene)
 export const warnSlamF = () => [cueF('warn', 1), cueF('warn', 3)];
 export const WarnScene: React.FC<{ s: Shot }> = ({ s }) => {
@@ -222,7 +273,7 @@ export const WarnScene: React.FC<{ s: Shot }> = ({ s }) => {
     const t = f - at;
     return { op: interpolate(t, [0, 3], [0, 1], clamp), sc: t < 5 ? interpolate(t, [0, 5], [1.35, 0.97], { ...clamp, easing: Easing.in(Easing.quad) }) : interpolate(t, [5, 11], [0.97, 1], { ...clamp, easing: Easing.out(Easing.back(2)) }) };
   };
-  const b1 = big(m1), b2 = big(m2);
+  const b1 = big(m1 - 20), b2 = big(m2);
   const per = pop(f, cueF('warn', 2), 12);
   const head = pop(f, 0, 12);
   return (
@@ -230,7 +281,11 @@ export const WarnScene: React.FC<{ s: Shot }> = ({ s }) => {
       <div style={{ position: 'absolute', top: 300, opacity: head, background: C.gold, color: C.ink, fontFamily: FONT, fontWeight: 900, fontSize: 46, padding: '14px 40px', borderRadius: 50 }}>⚠ ĐẶC BIỆT LƯU Ý</div>
       <div style={{ position: 'absolute', top: 440, width: W, textAlign: 'center', opacity: b1.op, transform: `scale(${b1.sc})` }}>
         <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 64, color: C.white }}>MUA TỪ</div>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 190, color: C.gold, lineHeight: 1, letterSpacing: -4 }}>5 TRIỆU</div>
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: 26, transform: `scale(${interpolate(f, [m1 + 29, m1 + 33, m1 + 37], [1, 1.035, 1], clamp)})` }}>
+          <Reel f={f - (m1 - 20)} i={0} d={0} color={C.gold} />
+          <Reel f={f - (m1 - 20)} i={1} d={5} color={C.gold} />
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: C.gold, marginLeft: 24, letterSpacing: -3 }}>TRIỆU</div>
+        </div>
         <div style={{ opacity: per, fontFamily: FONT, fontWeight: 700, fontSize: 46, color: '#FFE0D9', marginTop: 14 }}>trở lên <b style={{ color: C.white }}>trong 1 ngày</b><br />của <b style={{ color: C.white }}>từng hộ, cá nhân</b></div>
       </div>
       <div style={{ position: 'absolute', top: 1020, width: 960, opacity: b2.op, transform: `scale(${b2.sc})`, background: C.white, borderRadius: 34, padding: '30px 0',
@@ -280,12 +335,47 @@ export const formTapFrames = (id: string) => {
   return Array.from({ length: n - start }, (_, i) => cueF(id, i + start));
 };
 
+// scan-bracket-sweep (adapted): corner L-brackets drop in, a red scan line with trail sweeps the static paper
+const ScanOverlay: React.FC<{ f: number; start: number; end: number }> = ({ f, start, end }) => {
+  const span = end - start;
+  const tt = (f - start) / span; // 0..1 over the scan window
+  if (tt < -0.2 || tt > 1.15) return null;
+  const c01 = (v: number) => Math.min(1, Math.max(0, v));
+  const PASSES = 3;
+  const raw = c01(tt) * PASSES, pi = Math.min(PASSES - 1, Math.floor(raw));
+  const local = c01((raw - pi) / 0.88), dir = pi % 2 === 0 ? 1 : -1;
+  const prog = 0.5 - Math.cos(Math.PI * local) / 2;
+  const clipOp = c01((tt + 0.05) / 0.08) * (1 - c01((tt - 0.97) / 0.06));
+  const INK = C.red, ARM = 64, CB = `5px solid ${C.gold}`;
+  const corners: [React.CSSProperties, number, number][] = [
+    [{ left: -14, top: -14, borderLeft: CB, borderTop: CB }, 1, 1], [{ right: -14, top: -14, borderRight: CB, borderTop: CB }, -1, 1],
+    [{ right: -14, bottom: -14, borderRight: CB, borderBottom: CB }, -1, -1], [{ left: -14, bottom: -14, borderLeft: CB, borderBottom: CB }, 1, -1],
+  ];
+  return (
+    <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+      <div style={{ position: 'absolute', inset: 0, borderRadius: 18, overflow: 'hidden', opacity: clipOp }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: `${(dir > 0 ? prog : 1 - prog) * 100}%`, height: 0 }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, height: 130, top: dir > 0 ? -130 : 3,
+            background: dir > 0 ? 'linear-gradient(180deg,rgba(194,21,29,0),rgba(194,21,29,.22))' : 'linear-gradient(180deg,rgba(194,21,29,.22),rgba(194,21,29,0))' }} />
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 3, background: INK }} />
+        </div>
+      </div>
+      {corners.map(([pos, dx, dy], i) => {
+        const p = interpolate(f, [start - 6 + i * 2, start - 6 + i * 2 + 6], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+        const out = interpolate(f, [end + 4, end + 12], [1, 0], clamp);
+        return <div key={i} style={{ position: 'absolute', width: ARM, height: ARM, ...pos, opacity: p * out, transform: `translate(${(1 - p) * 14 * dx}px, ${(1 - p) * 14 * dy}px)` }} />;
+      })}
+    </div>
+  );
+};
+
 export const HeadScene: React.FC<{ s: Shot }> = ({ s }) => {
   const { f, a, enter } = useEnvelope(s.dur);
   return (
     <AbsoluteFill style={{ opacity: a }}>
       <TopBlock s={s} f={f} label="CÁCH GHI BẢNG KÊ" title="Phần đầu bảng kê" />
       <div style={{ position: 'absolute', left: 50, top: 600 + (1 - enter) * 200, width: 980 }}>
+        <ScanOverlay f={f} start={12} end={cueF('head', 2) - 2} />
         <Paper>
           <FormTitle size={34} />
           <div style={{ marginTop: 26, display: 'flex', flexDirection: 'column', gap: 10 }}>
