@@ -1,7 +1,7 @@
 """Build src/captions.json and src/scenes.json from vo_script.json + vo_words.json (edge-tts word boundaries)."""
 import json, re, subprocess
 S = json.load(open('vo_script.json')); Wd = json.load(open('vo_words.json'))
-REP = [('Mẫu không hai T N D N', 'Mẫu 02/TNDN'), ('Mẫu không một T N D N', 'Mẫu 01/TNDN'),
+REP = [('Mẫu không hai T N D N', 'Mẫu 02/TNDN'), ('năm trường hợp', '5 trường hợp'), ('một điều kiện', '1 điều kiện'), ('Mẫu không một T N D N', 'Mẫu 01/TNDN'),
        ('Thông tư hai mươi năm hai không hai sáu', 'Thông tư 20/2026'), ('Thông tư bảy mươi tám', 'Thông tư 78/2014'),
        ('năm hai không hai lăm', 'năm 2025'), ('Mẫu không hai', 'Mẫu 02'), ('năm triệu đồng', '5 triệu đồng'),
        ('Năm trường hợp', '5 trường hợp'), ('cột chín', 'cột 9'), ('Mười cột', '10 cột'), ('hai thứ', '2 thứ'),
@@ -32,7 +32,7 @@ for k, text in S.items():
     cues[k] = [p['s'] for p in out]
     merged = []
     for p in out:
-        if merged and (len(merged[-1]['t'].split()) < 5 or len(p['t'].split()) < 2) and len(merged[-1]['t'].split()) + len(p['t'].split()) <= 13:
+        if merged and not re.search(r'[.!?]$', merged[-1]['t']) and (len(merged[-1]['t'].split()) < 5 or len(p['t'].split()) < 2) and len(merged[-1]['t'].split()) + len(p['t'].split()) <= 13:
             m = merged[-1]; m['t'] += ' ' + p['t']; m['e'] = p['e']; m['w'] += p['w']
         else: merged.append(dict(p))
     caps[k] = merged

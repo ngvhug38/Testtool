@@ -12,8 +12,8 @@ type Sfx = { from: number; src: string; volume: number; dur?: number; note: stri
 const sfxTable = (): Sfx[] => {
   const t: Sfx[] = [];
   const hook = shot('hook');
-  hookFrames().forEach((fr, i) => t.push({ from: hook.from + fr + 2, src: i === 2 ? 'impact-cine-big' : 'bass-hit-short', volume: i === 2 ? 0.7 : 0.26, dur: 40, note: `stomp ${i + 1}` }));
-  t.push({ from: hook.from + cueF('hook', 3), src: 'whoosh-fast', volume: 0.4, note: 'paper rises' });
+  hookFrames().forEach((fr, i) => i > 0 && t.push({ from: hook.from + fr + 2, src: i === 2 ? 'impact-cine-big' : 'bass-hit-short', volume: i === 2 ? 0.7 : 0.26, dur: 40, note: `stomp ${i + 1}` }));
+  t.push({ from: hook.from + cueF('hook', 4), src: 'whoosh-fast', volume: 0.4, note: 'paper rises' });
   for (const s of SHOTS) {
     if (s.id === 'hook' || s.id === 'outro') continue;
     t.push({ from: s.from, src: 'swoosh-quick', volume: 0.3, note: `enter ${s.id}` });
@@ -21,7 +21,7 @@ const sfxTable = (): Sfx[] => {
   [0, 1, 2, 3, 4].forEach((n) => t.push({ from: shot(`c${n + 1}`).from + caseLandF(n) + 2, src: 'bass-hit-short', volume: 0.3, dur: 30, note: `case ${n + 1} lands` }));
   const docs = shot('docs');
   [1, 3].forEach((i) => t.push({ from: docs.from + cueF('docs', i), src: 'paper-slide', volume: 0.4, dur: 24, note: `doc card ${i}` }));
-  t.push({ from: docs.from + cueF('docs', 7) + 6, src: 'sparkle', volume: 0.35, dur: 40, note: 'result ✓' });
+  t.push({ from: docs.from + cueF('docs', 8), src: 'bass-hit-short', volume: 0.3, dur: 30, note: 'one more condition' });
   const warn = shot('warn');
   warnSlamF().forEach((fr, i) => t.push({ from: warn.from + fr + (i ? 2 : -18), src: i ? 'impact-zoom-quick' : 'bass-hit-short', volume: i ? 0.5 : 0.35, dur: 30, note: `warn slam ${i + 1}` }));
   odoLockF().forEach((fr, i) => t.push({ from: warn.from + fr, src: i ? 'hit-fast-exciting' : 'switch-click-quick', volume: i ? 0.4 : 0.5, dur: 20, note: `odometer lock ${i + 1}` }));
@@ -29,11 +29,11 @@ const sfxTable = (): Sfx[] => {
   for (const id of ['head', 'cols', 'foot']) {
     const s = shot(id);
     t.push({ from: s.from + 4, src: 'paper-slide', volume: 0.3, dur: 20, note: `form ${id}` });
-    formTapFrames(id).forEach((fr) => t.push({ from: s.from + fr, src: 'switch-tap', volume: 0.3, dur: 15, note: `tap ${id}` }));
+    if (id === 'cols') formTapFrames(id).forEach((fr) => t.push({ from: s.from + fr - 4, src: 'switch-tap', volume: 0.14, dur: 15, note: `tap ${id}` }));
   }
   const outro = shot('outro');
-  t.push({ from: outro.from - 40, src: 'riser-cine', volume: 0.3, dur: 44, note: 'riser into lockup' });
-  t.push({ from: outro.from + OUTRO_LOCK, src: 'impact-cine-big', volume: 0.85, dur: 60, note: 'lockup lands' });
+  t.push({ from: outro.from - 20, src: 'riser-cine', volume: 0.3, dur: 44, note: 'riser into lockup' });
+  t.push({ from: outro.from + OUTRO_LOCK, src: 'impact-cine-big', volume: 0.85, dur: 90, note: 'lockup lands' });
   t.push({ from: outro.from + OUTRO_LOCK + 20, src: 'shimmer-sparkle-sweep', volume: 0.4, dur: 60, note: 'sparkle tail' });
   return t;
 };
@@ -76,12 +76,12 @@ export const Promo: React.FC<{ bgm: boolean }> = ({ bgm }) => {
       ))}
       {SFX.map((x, k) => (
         <Sequence key={k} from={Math.max(0, x.from)} durationInFrames={x.dur ?? 45} name={`sfx ${x.note}`}>
-          <Audio src={staticFile(`sfx/${x.src}.mp3`)} volume={x.volume} />
+          <Audio src={staticFile(`sfx/${x.src}.mp3`)} volume={(fr) => x.volume * interpolate(fr, [(x.dur ?? 45) - 10, (x.dur ?? 45)], [1, 0], clamp)} />
         </Sequence>
       ))}
       {bgm ? (
         <Audio src={staticFile('bgm/house-vibez.mp3')} loop
-          volume={(fr) => interpolate(fr, [0, 20, TOTAL - 60, TOTAL], [0, 0.11, 0.11, 0], clamp)} />
+          volume={(fr) => interpolate(fr, [0, 20, TOTAL - 60, TOTAL], [0, 0.065, 0.065, 0], clamp)} />
       ) : null}
     </AbsoluteFill>
   );

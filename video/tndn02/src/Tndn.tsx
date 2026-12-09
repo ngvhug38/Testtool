@@ -22,7 +22,7 @@ const pop = (f: number, at: number, len = 12) => interpolate(f, [at, at + len], 
 const TopBlock: React.FC<{ s: Shot; f: number; label: string; title: string; labelBg?: string }> = ({ s, f, label, title, labelBg = C.red }) => {
   const a = interpolate(f, [0, 12], [0, 1], { ...clamp, easing: ease });
   return (
-    <div style={{ position: 'absolute', left: 60, top: 196, width: 960, opacity: a, transform: `translateY(${(1 - a) * 26}px)` }}>
+    <div style={{ position: 'absolute', left: 60, top: 196, width: 880, opacity: a, transform: `translateY(${(1 - a) * 26}px)` }}>
       <div style={{ display: 'inline-block', background: labelBg, color: labelBg === C.gold ? C.ink : C.white, fontFamily: FONT, fontWeight: 800, fontSize: 32, padding: '8px 26px', borderRadius: 40 }}>{label}</div>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 38, color: C.grey, marginTop: 12 }}>{title}</div>
       <div style={{ marginTop: 10, minHeight: 190 }}><KCaption id={s.id} f={f} /></div>
@@ -34,7 +34,7 @@ const TopBlock: React.FC<{ s: Shot; f: number; label: string; title: string; lab
 const HOOK = [
   { cue: 0, lines: ['MUA HÀNG', 'KHÔNG HÓA ĐƠN?'], rot: 2.5, size: 100 },
   { cue: 1, lines: ['VẪN ĐƯỢC TRỪ', 'CHI PHÍ!'], rot: -2.5, size: 116 },
-  { cue: 2, lines: ['NẾU CÓ ĐỦ', '2 THỨ NÀY'], rot: 0, size: 140, last: true },
+  { cue: 2, lines: ['CHỈ 5 TRƯỜNG HỢP', '+ ĐỦ 2 THỨ'], rot: 0, size: 90, last: true },
 ];
 export const hookFrames = () => HOOK.map((h, i) => (i === 0 ? 0 : cueF('hook', h.cue)));
 export const HookScene: React.FC<{ s: Shot }> = ({ s }) => {
@@ -44,11 +44,11 @@ export const HookScene: React.FC<{ s: Shot }> = ({ s }) => {
   fr.forEach((x, i) => { if (f >= x) idx = i; });
   const w = HOOK[idx];
   const t = f - fr[idx];
-  const scale = t < 4 ? interpolate(t, [0, 4], [1.18, 0.98], { ...clamp, easing: easeOut5 }) : interpolate(t, [4, 6], [0.98, 1], clamp);
+  const scale = idx === 0 ? 1 : t < 4 ? interpolate(t, [0, 4], [1.18, 0.98], { ...clamp, easing: easeOut5 }) : interpolate(t, [4, 6], [0.98, 1], clamp);
   const ft = t - 6;
-  const flashing = ft >= 0 && ft < (w.last ? 8 : 6) && idx > 0;
-  const bg = flashing && Math.floor(ft / 2) % 2 === 0 ? (w.last ? '#3D0306' : C.redDeep) : C.red;
-  const dAt = cueF('hook', 3) - 4;
+  const flashing = ft >= 0 && ft < 3 && idx > 0;
+  const bg = flashing ? (w.last ? '#3D0306' : C.redDeep) : C.red;
+  const dAt = cueF('hook', 4) - 4;
   const demote = interpolate(f, [dAt, dAt + 16], [0, 1], { ...clamp, easing: ease });
   const paper = interpolate(f, [dAt + 4, dAt + 26], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   const bar = interpolate(f, [dAt + 8, dAt + 20], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) });
@@ -100,30 +100,30 @@ const MiniForm: React.FC = () => (
 // ───────────────── CONTEXT
 export const CtxScene: React.FC<{ s: Shot }> = ({ s }) => {
   const { f, a } = useEnvelope(s.dur);
-  const r = (i: number) => pop(f, cueF('ctx', i) - 2);
+  const r = (i: number) => (i === 1.5 ? pop(f, cueF('ctx', 1) + 18) : pop(f, cueF('ctx', i) - 2));
   const row = (i: number, el: React.ReactNode) => (
     <div style={{ opacity: r(i), transform: `translateX(${(1 - r(i)) * -60}px)` }}>{el}</div>
   );
-  const strike = interpolate(f, [cueF('ctx', 3) + 20, cueF('ctx', 3) + 30], [0, 1], clamp);
+  const strike = interpolate(f, [cueF('ctx', 1) + 34, cueF('ctx', 1) + 44], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ opacity: a }}>
       <TopBlock s={s} f={f} label="MẪU MỚI 2026" title="Bảng kê thu mua không có hóa đơn" />
-      <div style={{ position: 'absolute', left: 60, top: 640, width: 960, display: 'flex', flexDirection: 'column', gap: 26 }}>
-        {row(1, <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+      <div style={{ position: 'absolute', left: 60, top: 640, width: 880, display: 'flex', flexDirection: 'column', gap: 26 }}>
+        {row(0, <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
           <div style={{ background: C.red, color: C.white, fontFamily: FONT, fontWeight: 900, fontSize: 92, padding: '6px 34px', borderRadius: 24, letterSpacing: -1 }}>02/TNDN</div>
           <div style={{ fontFamily: EMOJI, fontSize: 96 }}>📋</div>
         </div>)}
-        {row(2, <Rich text="Ban hành kèm **Thông tư 20/2026/TT-BTC**" size={44} weight={700} />)}
-        {row(3, <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontFamily: FONT, fontSize: 40, fontWeight: 700, color: C.ink }}>
+        {row(1, <Rich text="Ban hành kèm **Thông tư 20/2026/TT-BTC**" size={38} weight={700} />)}
+        {row(1.5, <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontFamily: FONT, fontSize: 40, fontWeight: 700, color: C.ink }}>
           <span>Thay</span>
           <span style={{ position: 'relative', color: C.grey }}>Mẫu 01/TNDN cũ (TT 78/2014)
             <span style={{ position: 'absolute', left: 0, top: '52%', height: 6, width: `${strike * 100}%`, background: C.red, borderRadius: 3 }} />
           </span>
         </div>)}
-        {row(4, <div style={{ background: C.goldSoft, borderRadius: 22, padding: '18px 28px' }}>
+        {row(2, <div style={{ background: C.goldSoft, borderRadius: 22, padding: '18px 28px' }}>
           <Rich text={'Hiệu lực **12/03/2026**\nÁp dụng từ **kỳ tính thuế năm 2025**'} size={40} weight={700} lh={1.45} />
         </div>)}
-        {row(5, <div style={{ background: C.ink, borderRadius: 22, padding: '20px 28px', fontFamily: FONT, fontWeight: 800, fontSize: 40, color: C.white }}>
+        {row(3, <div style={{ background: C.ink, borderRadius: 22, padding: '20px 28px', fontFamily: FONT, fontWeight: 800, fontSize: 40, color: C.white }}>
           ⚠ Dành cho <span style={{ color: C.gold }}>DOANH NGHIỆP</span> nộp thuế TNDN
         </div>)}
       </div>
@@ -166,11 +166,11 @@ export const CaseScene: React.FC<{ s: Shot; n: number }> = ({ s, n }) => {
     <AbsoluteFill style={{ opacity: a }}>
       <TopBlock s={s} f={f} label="5 TRƯỜNG HỢP ĐƯỢC DÙNG BẢNG KÊ" title={`Trường hợp ${n + 1}/5`} labelBg={C.gold} />
       {/* progress chips */}
-      <div style={{ position: 'absolute', left: 60, top: 600, width: 960, display: 'flex', justifyContent: 'space-between' }}>
+      <div style={{ position: 'absolute', left: 60, top: 600, width: 880, display: 'flex', justifyContent: 'space-between' }}>
         {CASES.map((x, i) => {
           const on = i < n || (i === n && t >= 0);
           return (
-            <div key={i} style={{ width: 172, height: 110, borderRadius: 24, background: i === n && on ? C.red : on ? '#F3D9D3' : '#EFE6E1',
+            <div key={i} style={{ width: 164, height: 110, borderRadius: 24, background: i === n && on ? C.red : on ? '#F3D9D3' : '#EFE6E1',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, boxShadow: i === n && on ? `0 0 0 ${4 * glow + 2}px ${C.gold}` : 'none' }}>
               <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 36, color: i === n && on ? C.white : on ? C.red : '#B9A9A3' }}>{i + 1}</span>
               <span style={{ fontFamily: EMOJI, fontSize: 48, opacity: on ? 1 : 0.35, filter: on ? 'none' : 'grayscale(1)' }}>{x.ic}</span>
@@ -180,16 +180,16 @@ export const CaseScene: React.FC<{ s: Shot; n: number }> = ({ s, n }) => {
       </div>
       {/* deck pile (bottom-right), presses down before the deal */}
       {[2, 1, 0].map((k) => (
-        <div key={k} style={{ position: 'absolute', left: 60 + PX + k * 10, top: 760 + PY - k * 8 + antic * 48 + pileOut * 300, width: 960, height: 660, borderRadius: 36,
+        <div key={k} style={{ position: 'absolute', left: 60 + PX + k * 10, top: 760 + PY - k * 8 + antic * 48 + pileOut * 300, width: 880, height: 520, borderRadius: 36,
           background: k === 0 && f < land - 8 ? C.white : C.red, border: `6px solid ${C.white}`, transform: `rotate(${PR + k * 3}deg)`, boxShadow: '0 20px 40px rgba(110,6,12,0.3)',
           transformOrigin: '0 0', opacity: 1 - pileOut }} />
       ))}
       {ghost ? (
-        <div style={{ position: 'absolute', left: 60 + dx + PX * 0.05, top: 760 + dy + PY * 0.05, width: 960, height: 660, borderRadius: 36, background: C.white,
+        <div style={{ position: 'absolute', left: 60 + dx + PX * 0.05, top: 760 + dy + PY * 0.05, width: 880, height: 520, borderRadius: 36, background: C.white,
           transform: `rotate(${rotC}deg) scale(${sc})`, filter: 'blur(6px)', opacity: 0.25 * (1 - diveT) }} />
       ) : null}
       {/* big card */}
-      <div style={{ position: 'absolute', left: 60 + dx, top: 760 + dy, width: 960, height: 660, borderRadius: 36, background: C.white, opacity: op, transform: `rotate(${rotC}deg) scale(${sc})`,
+      <div style={{ position: 'absolute', left: 60 + dx, top: 760 + dy, width: 880, height: 520, borderRadius: 36, background: C.white, opacity: op, transform: `rotate(${rotC}deg) scale(${sc})`,
         boxShadow: `0 24px 50px rgba(110,6,12,${0.14 + 0.25 * glow}), 0 0 0 ${5 * glow}px ${C.gold}`, borderTop: `18px solid ${C.red}`,
         display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '40px 56px', boxSizing: 'border-box', textAlign: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
@@ -209,7 +209,7 @@ export const DocsScene: React.FC<{ s: Shot }> = ({ s }) => {
   const { f, a } = useEnvelope(s.dur);
   const c1 = pop(f, cueF('docs', 1) - 2, 14), c2 = pop(f, cueF('docs', 3) - 2, 14);
   const who = pop(f, cueF('docs', 5), 12);
-  const res = pop(f, cueF('docs', 7) + 6, 14);
+  const res = pop(f, cueF('docs', 8) - 2, 14);
   const Card: React.FC<{ v: number; n: string; ic: string; t: string; d: React.ReactNode }> = ({ v, n, ic, t, d }) => (
     <div style={{ opacity: v, transform: `translateY(${(1 - v) * 80}px) scale(${0.92 + 0.08 * v})`, background: C.white, borderRadius: 30, padding: '28px 34px',
       boxShadow: '0 18px 40px rgba(110,6,12,0.16)', borderLeft: `16px solid ${C.red}`, display: 'flex', gap: 26, alignItems: 'center' }}>
@@ -224,13 +224,13 @@ export const DocsScene: React.FC<{ s: Shot }> = ({ s }) => {
   return (
     <AbsoluteFill style={{ opacity: a }}>
       <TopBlock s={s} f={f} label="HỒ SƠ BẮT BUỘC" title="Đủ 2 thứ mới được trừ chi phí" />
-      <div style={{ position: 'absolute', left: 60, top: 620, width: 960, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      <div style={{ position: 'absolute', left: 60, top: 620, width: 880, display: 'flex', flexDirection: 'column', gap: 22 }}>
         <Card v={c1} n="THỨ NHẤT" ic="🧾" t="Chứng từ chi trả tiền" d={<Rich text="cho người bán, theo **pháp luật về kế toán**" size={34} weight={600} />} />
         <div style={{ textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 64, color: C.gold, opacity: c2, lineHeight: 0.8 }}>+</div>
         <Card v={c2} n="THỨ HAI" ic="📋" t="Bảng kê Mẫu 02/TNDN" d={
           <div style={{ opacity: who }}><Rich text="**Người đại diện theo pháp luật** hoặc **người được ủy quyền** ký và chịu trách nhiệm" size={32} weight={600} lh={1.35} /></div>} />
         <div style={{ opacity: res, transform: `scale(${0.9 + 0.1 * res})`, marginTop: 8, background: C.ink, borderRadius: 26, padding: '20px 0', textAlign: 'center',
-          fontFamily: FONT, fontWeight: 900, fontSize: 42, color: C.gold }}>= ĐƯỢC TÍNH VÀO CHI PHÍ ĐƯỢC TRỪ ✓</div>
+          fontFamily: FONT, fontWeight: 900, fontSize: 42, color: C.gold }}>⚠ CÒN 1 ĐIỀU KIỆN NỮA ▼</div>
       </div>
     </AbsoluteFill>
   );
@@ -286,17 +286,17 @@ export const WarnScene: React.FC<{ s: Shot }> = ({ s }) => {
           <Reel f={f - (m1 - 20)} i={1} d={5} color={C.gold} />
           <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: C.gold, marginLeft: 24, letterSpacing: -3 }}>TRIỆU</div>
         </div>
-        <div style={{ opacity: per, fontFamily: FONT, fontWeight: 700, fontSize: 46, color: '#FFE0D9', marginTop: 14 }}>trở lên <b style={{ color: C.white }}>trong 1 ngày</b><br />của <b style={{ color: C.white }}>từng hộ, cá nhân</b></div>
+        <div style={{ opacity: per, fontFamily: FONT, fontWeight: 700, fontSize: 46, color: '#FFE0D9', marginTop: 30 }}>trở lên <b style={{ color: C.white }}>trong 1 ngày</b><br />của <b style={{ color: C.white }}>từng hộ, cá nhân</b></div>
       </div>
-      <div style={{ position: 'absolute', top: 1020, width: 960, opacity: b2.op, transform: `scale(${b2.sc})`, background: C.white, borderRadius: 34, padding: '30px 0',
+      <div style={{ position: 'absolute', top: 1020, width: 860, opacity: b2.op, transform: `scale(${b2.sc})`, background: C.white, borderRadius: 34, padding: '30px 0',
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, boxShadow: '0 30px 60px rgba(0,0,0,0.35)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 26 }}>
           <span style={{ fontFamily: EMOJI, fontSize: 84, opacity: 0.45 }}>💵</span>
           <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 84, color: C.red }}>✗</span>
           <span style={{ fontFamily: EMOJI, fontSize: 84 }}>🏦</span>
         </div>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: C.red }}>BẮT BUỘC CHUYỂN KHOẢN</div>
-        <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 32, color: C.grey }}>Thanh toán không dùng tiền mặt</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: C.red }}>KHÔNG DÙNG TIỀN MẶT</div>
+        <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 34, color: C.grey }}>Bắt buộc — ví dụ: chuyển khoản</div>
       </div>
     </AbsoluteFill>
   );
@@ -304,15 +304,16 @@ export const WarnScene: React.FC<{ s: Shot }> = ({ s }) => {
 
 // ───────────────── FORM: header fields / 10 columns / footer
 const FIELDS = [
-  ['Tên doanh nghiệp', 'đúng tên theo giấy đăng ký kinh doanh'],
+  ['Tên doanh nghiệp', 'đúng tên theo giấy chứng nhận ĐKDN'],
   ['Mã số thuế', 'mã số thuế của doanh nghiệp thu mua'],
   ['Địa chỉ', 'địa chỉ của doanh nghiệp thu mua'],
   ['Số điện thoại', 'số điện thoại của doanh nghiệp'],
   ['Địa chỉ nơi tổ chức thu mua', 'nơi doanh nghiệp thực hiện thu mua'],
 ];
+const SHORT = ['Ngày mua', 'Tên người bán', 'Địa chỉ', 'Số căn cước', 'SĐT (nếu có)', 'Tên hàng hóa, DV', 'Số lượng', 'Đơn giá', 'Tổng giá TT', 'Ghi chú'];
 const COLS = [
-  ['Ngày tháng năm mua hàng', 'Ngày thực tế mua hàng / nhận hàng', '12/03/2026'],
-  ['Tên người bán', 'Họ và tên đầy đủ của người bán', 'Nguyễn Văn A'],
+  ['Ngày tháng năm mua hàng', 'Ngày thực tế mua hàng / nhận hàng', '12/03'],
+  ['Tên người bán', 'Họ và tên đầy đủ của người bán', 'Văn A'],
   ['Địa chỉ', 'Nơi cư trú của người bán', 'Thôn …'],
   ['Số căn cước', 'Số căn cước của người bán', '0xx…'],
   ['Số điện thoại (nếu có)', 'Không có thì để trống', '—'],
@@ -374,7 +375,7 @@ export const HeadScene: React.FC<{ s: Shot }> = ({ s }) => {
   return (
     <AbsoluteFill style={{ opacity: a }}>
       <TopBlock s={s} f={f} label="CÁCH GHI BẢNG KÊ" title="Phần đầu bảng kê" />
-      <div style={{ position: 'absolute', left: 50, top: 600 + (1 - enter) * 200, width: 980 }}>
+      <div style={{ position: 'absolute', left: 60, top: 600 + (1 - enter) * 200, width: 880 }}>
         <ScanOverlay f={f} start={12} end={cueF('head', 2) - 2} />
         <Paper>
           <FormTitle size={34} />
@@ -415,11 +416,11 @@ export const ColsScene: React.FC<{ s: Shot }> = ({ s }) => {
                 <div key={i} style={{ width: cw, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                   <div style={{ width: cw - 6, height: 56, borderRadius: 8, background: on > 0.5 ? C.gold : C.red, color: on > 0.5 ? C.ink : C.white,
                     fontFamily: FONT, fontWeight: 900, fontSize: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${1 + 0.12 * on})` }}>{i + 1}</div>
-                  <Hi on={on} style={{ width: cw - 6, height: 170, marginTop: 6, padding: '6px 2px', boxSizing: 'border-box' }}>
-                    <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 18, lineHeight: 1.22, color: C.ink, textAlign: 'center' }}>{t}</div>
+                  <Hi on={on} style={{ width: cw - 6, height: 150, marginTop: 6, padding: '6px 2px', boxSizing: 'border-box' }}>
+                    <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 21, lineHeight: 1.2, color: C.ink, textAlign: 'center' }}>{SHORT[i]}</div>
                   </Hi>
                   <div style={{ width: cw - 6, height: 74, marginTop: 6, border: '2px solid #E6D9D3', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontFamily: FONT, fontWeight: 700, fontSize: 17, color: C.red, opacity: f >= cueF('cols', i + 1) ? 1 : 0, textAlign: 'center' }}>{COLS[i][2]}</div>
+                    fontFamily: FONT, fontWeight: 700, fontSize: 15, whiteSpace: 'nowrap', overflow: 'hidden', color: C.red, opacity: f >= cueF('cols', i + 1) ? 1 : 0, textAlign: 'center' }}>{COLS[i][2]}</div>
                 </div>
               );
             })}
@@ -427,7 +428,7 @@ export const ColsScene: React.FC<{ s: Shot }> = ({ s }) => {
         </Paper>
       </div>
       {k >= 1 ? (
-        <div style={{ position: 'absolute', left: 60, top: 1020, width: 960, height: 330, borderRadius: 32, background: C.red, opacity: call, transform: `translateY(${(1 - call) * 30}px)`,
+        <div style={{ position: 'absolute', left: 60, top: 1000, width: 880, height: 330, borderRadius: 32, background: C.red, opacity: call, transform: `translateY(${(1 - call) * 30}px)`,
           display: 'flex', alignItems: 'center', gap: 30, padding: '0 44px', boxSizing: 'border-box', boxShadow: '0 24px 50px rgba(110,6,12,0.3)' }}>
           <div style={{ flex: '0 0 140px', height: 140, borderRadius: 70, background: C.gold, color: C.red, fontFamily: FONT, fontWeight: 900, fontSize: 80, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{col}</div>
           <div>
@@ -447,7 +448,7 @@ export const FootScene: React.FC<{ s: Shot }> = ({ s }) => {
   return (
     <AbsoluteFill style={{ opacity: a }}>
       <TopBlock s={s} f={f} label="CÁCH GHI BẢNG KÊ" title="Cuối bảng kê & ký xác nhận" />
-      <div style={{ position: 'absolute', left: 50, top: 600 + (1 - enter) * 200, width: 980 }}>
+      <div style={{ position: 'absolute', left: 60, top: 600 + (1 - enter) * 200, width: 880 }}>
         <Paper>
           <Hi on={o(1)} style={{ padding: '10px 14px' }}>
             <div style={{ fontFamily: FONT, fontSize: 32, fontWeight: 800, color: C.ink }}>Tổng giá trị hàng hóa, dịch vụ mua vào:
@@ -458,7 +459,7 @@ export const FootScene: React.FC<{ s: Shot }> = ({ s }) => {
               <span style={{ color: seen(2) ? C.red : '#CDBFB9', marginLeft: 10, fontStyle: 'italic', fontWeight: 600 }}>{seen(2) ? 'Một triệu sáu trăm nghìn đồng' : '……'}</span></div>
           </Hi>
           <div style={{ display: 'flex', gap: 22, marginTop: 26 }}>
-            {[[3, 4, 'NGƯỜI LẬP BẢNG KÊ', '(Ký, ghi rõ họ tên)', '✍️'], [5, 6, 'NGƯỜI ĐẠI DIỆN HOẶC NGƯỜI ĐƯỢC ỦY QUYỀN CỦA DOANH NGHIỆP', '(Ký tên, đóng dấu)', '🔏']].map(([i, j, t, d, ic]) => (
+            {[[3, 4, 'NGƯỜI LẬP BẢNG KÊ', '(Ký, ghi rõ họ tên)', '✍️'], [5, 7, 'NGƯỜI ĐẠI DIỆN HOẶC NGƯỜI ĐƯỢC ỦY QUYỀN CỦA DOANH NGHIỆP', '(Ký tên, đóng dấu)', '🏢']].map(([i, j, t, d, ic]) => (
               <Hi key={t as string} on={o(i as number, j as number)} style={{ flex: 1, padding: '16px 14px', textAlign: 'center', minHeight: 250, boxSizing: 'border-box' }}>
                 <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 26, color: C.ink, lineHeight: 1.25 }}>{t}</div>
                 <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 24, color: C.grey, fontStyle: 'italic', marginTop: 6 }}>{d}</div>
@@ -468,10 +469,10 @@ export const FootScene: React.FC<{ s: Shot }> = ({ s }) => {
           </div>
         </Paper>
       </div>
-      <div style={{ position: 'absolute', left: 60, top: 1240, width: 960, display: 'flex', gap: 16, opacity: pop(f, cueF('foot', 7) - 2, 12) }}>
-        {['🕒 Lập theo thứ tự thời gian mua', '📅 Tổng hợp hằng tháng'].map((x, i) => (
-          <div key={i} style={{ flex: 1, background: C.ink, color: C.white, borderRadius: 22, padding: '18px 20px', fontFamily: FONT, fontWeight: 800, fontSize: 30, textAlign: 'center',
-            opacity: i === 0 ? 1 : interpolate(f, [cueF('foot', 8) - 2, cueF('foot', 8) + 6], [0, 1], clamp) }}>{x}</div>
+      <div style={{ position: 'absolute', left: 60, top: 1220, width: 880, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {['🕒 Lập theo thứ tự thời gian mua', '📅 Tổng hợp hằng tháng', '📍 Mỗi trạm thu mua lập bảng kê riêng'].map((x, i) => (
+          <div key={i} style={{ background: C.ink, color: C.white, borderRadius: 20, padding: '12px 22px', fontFamily: FONT, fontWeight: 800, fontSize: 30,
+            opacity: pop(f, cueF('foot', 8 + i) - 2, 10), transform: `translateX(${(1 - pop(f, cueF('foot', 8 + i) - 2, 10)) * -40}px)` }}>{x}</div>
         ))}
       </div>
     </AbsoluteFill>
