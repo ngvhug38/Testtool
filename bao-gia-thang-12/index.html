@@ -131,7 +131,7 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
 .hblock.hot .hhead { background: var(--blue); }
 .hhead .n { font-size: 11pt; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: .3px; }
 .hhead .n small { font-size: 9pt; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; margin-left: 2mm; }
-.hhead .o { font-size: 8.2pt; font-weight: 700; color: var(--green); background: var(--green-bg); border-radius: 999px; padding: .5mm 3mm; }
+.hhead .o { white-space: nowrap; font-size: 8.2pt; font-weight: 700; color: var(--green); background: var(--green-bg); border-radius: 999px; padding: .5mm 3mm; }
 .hblock.hot .hhead .n, .hblock.hot .hhead .n small { color: #fff; }
 .htab { width: 100%; border-collapse: collapse; font-size: 9pt; table-layout: fixed; }
 .htab th:nth-child(1) { width: 20mm; } .htab th:nth-child(2) { width: 27mm; } .htab th:nth-child(3) { width: 27mm; } .htab th:nth-child(4) { width: 36mm; }
@@ -143,6 +143,9 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
 .htab td.t { font-weight: 700; color: var(--navy); }
 .htab td.old { color: var(--muted); }
 .htab td.km { color: var(--orange); font-weight: 600; }
+.htab td.km.bonus { color: var(--green); }
+.htab td.none { color: #A3AFC2; font-weight: 500; }
+.hhead .n small { font-size: 8.6pt; }
 .htab td.fin { font-weight: 800; color: var(--navy); font-size: 10.5pt; }
 .htab td.g { white-space: normal; border-left: 1px solid var(--line); font-size: 8.3pt; line-height: 1.35; color: var(--navy); font-weight: 600; vertical-align: middle; background: #FBFCFE; }
 .htab td.g .or { color: var(--orange); font-weight: 800; }
@@ -237,58 +240,22 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
   <p class="eyebrow">Phần 2 · Retail, FnB, Salon</p>
   <div class="title-row" style="margin-top:2mm"><div class="bar"></div><h2 class="title">Bảng báo giá tháng 12</h2></div>
   <div class="apply"><span class="lbl">Áp dụng chung cho:</span><span class="ind">KiotViet Retail</span><span class="ind">KiotViet FnB</span><span class="ind">KiotViet Salon</span></div>
-
-  <div class="plans">
-    <div></div>
-    <div class="ph"><p class="n">Gói hỗ trợ</p><p class="p">270.000đ <small>/tháng</small></p><p class="u">Giới hạn 3 tài khoản</p></div>
-    <div class="ph hot"><span class="badge">Phổ biến</span><p class="n">Gói chuyên nghiệp</p><p class="p">330.000đ <small>/tháng</small></p><p class="u">Không giới hạn tài khoản</p></div>
-    <div class="ph"><p class="n">Gói cao cấp</p><p class="p">490.000đ <small>/tháng</small></p><p class="u">Không giới hạn tài khoản</p></div>
-
-    <!-- 1 năm -->
-    <div class="term"><b>1</b><span>năm</span></div>
-    <div class="cell"><p class="amt">3.240.000đ</p><ul><li>Tặng 10.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-    <div class="cell hot"><p class="amt">3.960.000đ</p><ul><li>Tặng 30.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-    <div class="cell"><p class="amt">5.880.000đ</p><ul><li>Tặng 60.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-
-    <!-- 2 năm -->
-    <div class="term"><b>2</b><span>năm</span></div>
-    <div class="cell"><p class="amt">6.480.000đ</p><span class="sv">Giảm 500.000đ</span><ul><li>Tặng 10.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-    <div class="cell hot"><p class="amt">7.920.000đ</p><span class="sv">Giảm 800.000đ</span><ul><li>Tặng 30.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li class="dev">Tặng máy in hóa đơn + máy quét mã vạch</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-    <div class="cell"><p class="amt">11.760.000đ</p><span class="sv">Giảm 1.000.000đ</span><ul><li>Tặng 60.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li class="dev">Tặng máy in hóa đơn + máy quét mã vạch</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-
-    <!-- 3 năm -->
-    <div class="term"><b>3</b><span>năm</span></div>
-    <div class="cell"><p class="amt">9.720.000đ</p><span class="bn">+3 tháng sử dụng</span><ul><li>Tặng 10.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-    <div class="cell hot"><p class="amt">11.880.000đ</p><span class="bn">+3 tháng sử dụng</span><ul><li>Tặng 30.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li class="dev">Tặng máy in hóa đơn + máy quét mã vạch</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-    <div class="cell"><p class="amt">17.640.000đ</p><span class="bn">+3 tháng sử dụng</span><ul><li>Tặng 60.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li class="dev">Tặng máy in hóa đơn + máy quét mã vạch</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-
-    <!-- 5 năm -->
-    <div class="term"><b>5</b><span>năm</span></div>
-    <div class="cell"><p class="amt">13.500.000đ</p><span class="bn">+6 tháng sử dụng</span><ul><li>Tặng 10.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-    <div class="cell hot"><p class="amt">16.500.000đ</p><span class="bn">+6 tháng sử dụng</span><ul><li>Tặng 30.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li class="dev">Tặng máy in hóa đơn + máy quét mã vạch</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-    <div class="cell"><p class="amt">25.200.000đ</p><span class="bn">+6 tháng sử dụng</span><ul><li>Tặng 60.000 HĐĐT &amp; chữ&nbsp;ký&nbsp;số</li><li class="dev">Tặng máy in hóa đơn + máy quét mã vạch</li><li>Tặng phần mềm kế&nbsp;toán&nbsp;HKD</li></ul></div>
-  </div>
-
-  <div class="legend">
-    <span><i style="background:var(--orange)"></i>Quà tặng thiết bị (gói Chuyên nghiệp &amp; Cao cấp từ 2 năm)</span>
-    <span><i style="background:var(--blue)"></i>Quà tặng phần mềm, hóa đơn</span>
-  </div>
-  <p class="note">HĐĐT = hóa đơn điện tử · HKD = hộ kinh doanh. Giá áp dụng cho 1 chi nhánh. Mọi gói đều miễn phí khởi tạo và hỗ trợ qua tổng đài; Retail và FnB có thêm giải pháp thanh toán Napas VietQR/Visa/Master.</p>
+  <div class="hblock"><div class="hhead"><p class="n">Gói hỗ trợ<small>270.000đ/tháng</small></p><span class="o">Tặng 10.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán&nbsp;HKD</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">3.240.000đ</td><td class="km none">—</td><td class="fin">3.240.000đ</td><td class="g none" rowspan="4">—</td></tr><tr><td class="t">2 năm</td><td class="old">6.480.000đ</td><td class="km">−500.000đ</td><td class="fin">5.980.000đ</td></tr><tr><td class="t">3 năm</td><td class="old">9.720.000đ</td><td class="km bonus">+3 tháng sử dụng</td><td class="fin">9.720.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">13.500.000đ</td><td class="km bonus">+6 tháng sử dụng</td><td class="fin">13.500.000đ</td></tr></table></div>
+  <div class="hblock hot"><div class="hhead"><p class="n">Gói chuyên nghiệp<small>330.000đ/tháng</small></p><span class="o">Tặng 30.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán&nbsp;HKD</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">3.960.000đ</td><td class="km none">—</td><td class="fin">3.960.000đ</td><td class="g none" rowspan="1">—</td></tr><tr><td class="t">2 năm</td><td class="old">7.920.000đ</td><td class="km">−800.000đ</td><td class="fin">7.120.000đ</td><td class="g" rowspan="3">Máy in hóa đơn + máy quét mã vạch</td></tr><tr><td class="t">3 năm</td><td class="old">11.880.000đ</td><td class="km bonus">+3 tháng sử dụng</td><td class="fin">11.880.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">16.500.000đ</td><td class="km bonus">+6 tháng sử dụng</td><td class="fin">16.500.000đ</td></tr></table></div>
+  <div class="hblock"><div class="hhead"><p class="n">Gói cao cấp<small>490.000đ/tháng</small></p><span class="o">Tặng 60.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán&nbsp;HKD</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">5.880.000đ</td><td class="km none">—</td><td class="fin">5.880.000đ</td><td class="g none" rowspan="1">—</td></tr><tr><td class="t">2 năm</td><td class="old">11.760.000đ</td><td class="km">−1.000.000đ</td><td class="fin">10.760.000đ</td><td class="g" rowspan="3">Máy in hóa đơn + máy quét mã vạch</td></tr><tr><td class="t">3 năm</td><td class="old">17.640.000đ</td><td class="km bonus">+3 tháng sử dụng</td><td class="fin">17.640.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">25.200.000đ</td><td class="km bonus">+6 tháng sử dụng</td><td class="fin">25.200.000đ</td></tr></table></div>
+  <p class="note">HĐĐT = hóa đơn điện tử · HKD = hộ kinh doanh. “Giá sau khuyến mãi” là số tiền khách thanh toán cho cả kỳ hạn; kỳ 3 và 5 năm được tặng thêm thời gian sử dụng. Gói Hỗ trợ tối đa 3 tài khoản; gói Chuyên nghiệp và Cao cấp không giới hạn tài khoản. Giá áp dụng cho 1 chi nhánh. Mọi gói đều miễn phí khởi tạo và hỗ trợ qua tổng đài; Retail và FnB có thêm giải pháp thanh toán Napas VietQR/Visa/Master.</p>
   <div class="foot"><img src="assets/logo.png" alt="KiotViet"><span>Báo giá KiotViet · Tháng 12/2026 · Trang 3</span></div>
 </section>
-
 
 <!-- ============ TRANG 4: PHẦN 2 – BẢNG GIÁ HOTEL ============ -->
 <section class="page">
   <p class="eyebrow">Phần 2 · Lưu trú</p>
   <div class="title-row" style="margin-top:2mm"><div class="bar"></div><h2 class="title">Bảng báo giá KiotViet Hotel</h2></div>
   <div class="apply"><span class="lbl">Áp dụng cho:</span><span class="ind">KiotViet Hotel</span><span class="pill">Khách sạn · Homestay · Nhà nghỉ · Nhà trọ · Villa · Resort · Camping/Glamping</span></div>
-
-  <div class="hblock"><div class="hhead"><p class="n">Gói hỗ trợ</p><span class="o">Tặng 10.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">2.640.000đ</td><td class="km">−500.000đ</td><td class="fin">2.140.000đ</td><td class="g" rowspan="4">Tặng QR KV66</td></tr><tr><td class="t">2 năm</td><td class="old">5.280.000đ</td><td class="km">−500.000đ</td><td class="fin">4.780.000đ</td></tr><tr><td class="t">3 năm</td><td class="old">7.920.000đ</td><td class="km">−500.000đ</td><td class="fin">7.420.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">11.000.000đ</td><td class="km">−1.000.000đ</td><td class="fin">10.000.000đ</td></tr></table></div>
-  <div class="hblock hot"><div class="hhead"><p class="n">Gói chuyên nghiệp</p><span class="o">Tặng 30.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">5.880.000đ</td><td class="km">−1.000.000đ</td><td class="fin">4.880.000đ</td><td class="g" rowspan="1">Tặng QR KV66</td></tr><tr><td class="t">2 năm</td><td class="old">11.760.000đ</td><td class="km">−1.500.000đ</td><td class="fin">10.260.000đ</td><td class="g" rowspan="3">01 máy in KV804 + 01 máy quét đa tia Kpos XL‑2302 + 01 máy QR KV66 <span class="or">HOẶC</span> ½&nbsp;thùng giấy in nhiệt</td></tr><tr><td class="t">3 năm</td><td class="old">17.640.000đ</td><td class="km">−1.500.000đ</td><td class="fin">16.140.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">25.200.000đ</td><td class="km">−2.000.000đ</td><td class="fin">23.200.000đ</td></tr></table></div>
-  <div class="hblock"><div class="hhead"><p class="n">Gói cao cấp</p><span class="o">Tặng 60.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">11.880.000đ</td><td class="km">−1.500.000đ</td><td class="fin">10.380.000đ</td><td class="g" rowspan="1">01 máy in KV804 <span class="or">HOẶC</span> 01 máy quét đa tia Kpos XL‑2302</td></tr><tr><td class="t">2 năm</td><td class="old">23.760.000đ</td><td class="km">−2.000.000đ</td><td class="fin">21.760.000đ</td><td class="g" rowspan="3">01 máy in KV804 + 01 máy quét đa tia Kpos XL‑2302 + 01 máy QR KV66 <span class="or">HOẶC</span> ½&nbsp;thùng giấy in nhiệt</td></tr><tr><td class="t">3 năm</td><td class="old">35.640.000đ</td><td class="km">−2.000.000đ</td><td class="fin">33.640.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">50.900.000đ</td><td class="km">−3.000.000đ</td><td class="fin">47.900.000đ</td></tr></table></div>
-
-  <p class="note">HĐĐT = hóa đơn điện tử. “Giá sau khuyến mãi” là số tiền khách thanh toán cho cả kỳ hạn. Thiết bị tặng: KV804 là máy in hóa đơn, Kpos XL‑2302 là máy quét mã vạch đa tia.</p>
+  <div class="hblock"><div class="hhead"><p class="n">Gói hỗ trợ<small>220.000đ/tháng</small></p><span class="o">Tặng 10.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán&nbsp;HKD</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">2.640.000đ</td><td class="km">−500.000đ</td><td class="fin">2.140.000đ</td><td class="g" rowspan="4">Tặng QR KV66</td></tr><tr><td class="t">2 năm</td><td class="old">5.280.000đ</td><td class="km">−500.000đ</td><td class="fin">4.780.000đ</td></tr><tr><td class="t">3 năm</td><td class="old">7.920.000đ</td><td class="km">−500.000đ</td><td class="fin">7.420.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">11.000.000đ</td><td class="km">−1.000.000đ</td><td class="fin">10.000.000đ</td></tr></table></div>
+  <div class="hblock hot"><div class="hhead"><p class="n">Gói chuyên nghiệp<small>490.000đ/tháng</small></p><span class="o">Tặng 30.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán&nbsp;HKD</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">5.880.000đ</td><td class="km">−1.000.000đ</td><td class="fin">4.880.000đ</td><td class="g" rowspan="1">Tặng QR KV66</td></tr><tr><td class="t">2 năm</td><td class="old">11.760.000đ</td><td class="km">−1.500.000đ</td><td class="fin">10.260.000đ</td><td class="g" rowspan="3">01 máy in KV804 + 01 máy quét đa tia Kpos XL‑2302 + 01 máy QR KV66 <span class="or">HOẶC</span> ½&nbsp;thùng giấy in nhiệt</td></tr><tr><td class="t">3 năm</td><td class="old">17.640.000đ</td><td class="km">−1.500.000đ</td><td class="fin">16.140.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">25.200.000đ</td><td class="km">−2.000.000đ</td><td class="fin">23.200.000đ</td></tr></table></div>
+  <div class="hblock"><div class="hhead"><p class="n">Gói cao cấp<small>990.000đ/tháng</small></p><span class="o">Tặng 60.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán&nbsp;HKD</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">11.880.000đ</td><td class="km">−1.500.000đ</td><td class="fin">10.380.000đ</td><td class="g" rowspan="1">01 máy in KV804 <span class="or">HOẶC</span> 01 máy quét đa tia Kpos XL‑2302</td></tr><tr><td class="t">2 năm</td><td class="old">23.760.000đ</td><td class="km">−2.000.000đ</td><td class="fin">21.760.000đ</td><td class="g" rowspan="3">01 máy in KV804 + 01 máy quét đa tia Kpos XL‑2302 + 01 máy QR KV66 <span class="or">HOẶC</span> ½&nbsp;thùng giấy in nhiệt</td></tr><tr><td class="t">3 năm</td><td class="old">35.640.000đ</td><td class="km">−2.000.000đ</td><td class="fin">33.640.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">50.900.000đ</td><td class="km">−3.000.000đ</td><td class="fin">47.900.000đ</td></tr></table></div>
+  <p class="note">HĐĐT = hóa đơn điện tử · HKD = hộ kinh doanh. “Giá sau khuyến mãi” là số tiền khách thanh toán cho cả kỳ hạn. Thiết bị tặng: KV804 là máy in hóa đơn, Kpos XL‑2302 là máy quét mã vạch đa tia.</p>
   <div class="foot"><img src="assets/logo.png" alt="KiotViet"><span>Báo giá KiotViet · Tháng 12/2026 · Trang 4</span></div>
 </section>
 
@@ -304,7 +271,7 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
       <div class="gcard"><h3>Máy in hóa đơn</h3><p>In hóa đơn bán hàng ngay tại quầy, kết nối trực tiếp với phần mềm.</p><p class="when">Gói Chuyên nghiệp &amp; Cao cấp (điều kiện theo trang 3, 4)</p></div>
       <div class="gcard"><h3>Máy quét mã vạch</h3><p>Quét mã sản phẩm nhanh, giảm sai sót khi thanh toán và kiểm kho.</p><p class="when">Gói Chuyên nghiệp &amp; Cao cấp (điều kiện theo trang 3, 4)</p></div>
       <div class="gcard"><h3>QR KV66 (KiotViet Hotel)</h3><p>Tặng kèm gói Hotel Hỗ trợ (mọi kỳ hạn) và Chuyên nghiệp 1 năm; nằm trong combo thiết bị gói Chuyên nghiệp &amp; Cao cấp từ 2 năm.</p></div>
-      <div class="gcard"><h3>Hóa đơn điện tử &amp; chữ ký số</h3><p>10.000 / 30.000 / 60.000 HĐĐT theo gói Hỗ trợ / Chuyên nghiệp / Cao cấp, kèm chữ ký số (Hotel: tính theo năm).</p><p class="when">Tặng: tất cả gói, mọi kỳ hạn</p></div>
+      <div class="gcard"><h3>Hóa đơn điện tử &amp; chữ ký số</h3><p>10.000 / 30.000 / 60.000 HĐĐT theo gói Hỗ trợ / Chuyên nghiệp / Cao cấp, kèm chữ ký số, tính theo mỗi năm.</p><p class="when">Tặng: tất cả gói, mọi kỳ hạn</p></div>
       <div class="gcard"><h3>Phần mềm kế toán hộ kinh doanh</h3><p>Giúp hộ kinh doanh tuân thủ quy định kế toán &amp; thuế.</p><p class="when">Tặng: tất cả gói, mọi kỳ hạn</p></div>
     </div>
   </div>
