@@ -103,17 +103,17 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
 .legend i { display: inline-block; width: 2mm; height: 2mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: middle; }
 
 /* ---------- quà tặng thiết bị ---------- */
-.gift { display: grid; grid-template-columns: 74mm 1fr; gap: 5mm; margin-top: 5mm; }
+.gift { display: grid; grid-template-columns: 74mm 1fr; gap: 5mm; margin-top: 4mm; }
 .gift-photo { width: 100%; height: 100%; min-height: 80mm; border-radius: 6mm; object-fit: cover; object-position: 55% center; }
-.gift-list { display: flex; flex-direction: column; gap: 2.6mm; }
-.gcard { background: #fff; border: 1.5px solid var(--line); border-radius: 5mm; padding: 3mm 4.5mm; }
+.gift-list { display: flex; flex-direction: column; gap: 2mm; }
+.gcard { background: #fff; border: 1.5px solid var(--line); border-radius: 5mm; padding: 2.4mm 4.5mm; }
 .gcard h3 { font-size: 11.5pt; font-weight: 800; color: var(--navy); }
-.gcard p { font-size: 9pt; color: var(--muted); margin-top: 1mm; }
+.gcard p { font-size: 8.6pt; color: var(--muted); margin-top: .6mm; }
 .gcard .when { font-size: 8.4pt; font-weight: 700; color: var(--blue); margin-top: 1.5mm; }
 .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 4mm; }
-.photos img { width: 100%; height: 34mm; border-radius: 5mm; object-fit: cover; }
+.photos img { width: 100%; height: 26mm; border-radius: 5mm; object-fit: cover; }
 .photos figcaption { font-size: 8pt; color: var(--muted); margin-top: 1.2mm; }
-.cta { margin-top: 4mm; background: var(--blue); color: #fff; border-radius: 6mm; padding: 6mm 7mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; }
+.cta { margin-top: 3mm; padding: 4.5mm 6mm !important; background: var(--blue); color: #fff; border-radius: 6mm; padding: 6mm 7mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; }
 .cta h3 { font-size: 16pt; font-weight: 800; line-height: 1.15; }
 .cta p { font-size: 9.5pt; color: #E3EEFF; margin-top: 1.5mm; }
 .cta .ct { background: #fff; color: var(--navy); border-radius: 5mm; padding: 4mm 5mm; min-width: 64mm; }
@@ -123,6 +123,29 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
 .cta .ct .hd { font-size: 10.5pt; font-weight: 800; margin: 0 0 1mm; color: var(--navy); }
 .terms { margin-top: 3.5mm; font-size: 8.2pt; color: var(--muted); }
 .terms li { margin-left: 4mm; margin-top: .8mm; }
+
+/* ---------- bảng giá hotel ---------- */
+.hblock { background: #fff; border: 1.5px solid var(--line); border-radius: 5mm; margin-top: 4mm; overflow: hidden; }
+.hblock.hot { border-color: var(--blue); }
+.hhead { display: flex; align-items: center; justify-content: space-between; gap: 4mm; padding: 2.6mm 4.5mm; background: var(--panel); }
+.hblock.hot .hhead { background: var(--blue); }
+.hhead .n { font-size: 11pt; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: .3px; }
+.hhead .n small { font-size: 9pt; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; margin-left: 2mm; }
+.hhead .o { font-size: 8.2pt; font-weight: 700; color: var(--green); background: var(--green-bg); border-radius: 999px; padding: .5mm 3mm; }
+.hblock.hot .hhead .n, .hblock.hot .hhead .n small { color: #fff; }
+.htab { width: 100%; border-collapse: collapse; font-size: 9pt; table-layout: fixed; }
+.htab th:nth-child(1) { width: 20mm; } .htab th:nth-child(2) { width: 27mm; } .htab th:nth-child(3) { width: 27mm; } .htab th:nth-child(4) { width: 36mm; }
+.htab th { font-size: 7.8pt; font-weight: 700; color: var(--muted); text-align: right; padding: 1.6mm 4.5mm; border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: .3px; white-space: nowrap; }
+.htab th:first-child, .htab td:first-child { text-align: left; }
+.htab th.g, .htab td.g { text-align: left; width: 62mm; }
+.htab td { padding: 1.7mm 4.5mm; text-align: right; border-bottom: 1px solid var(--line); color: var(--text); white-space: nowrap; }
+.htab tr:last-child td { border-bottom: none; }
+.htab td.t { font-weight: 700; color: var(--navy); }
+.htab td.old { color: var(--muted); }
+.htab td.km { color: var(--orange); font-weight: 600; }
+.htab td.fin { font-weight: 800; color: var(--navy); font-size: 10.5pt; }
+.htab td.g { white-space: normal; border-left: 1px solid var(--line); font-size: 8.3pt; line-height: 1.35; color: var(--navy); font-weight: 600; vertical-align: middle; background: #FBFCFE; }
+.htab td.g .or { color: var(--orange); font-weight: 800; }
 </style>
 </head>
 <body>
@@ -136,9 +159,9 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
     <img class="cover-logo" src="assets/logo.png" alt="Logo KiotViet">
     <p class="eyebrow">Báo giá phần mềm quản lý bán hàng</p>
     <h1 class="cover-title">Báo giá KiotViet<br><span class="g">Tháng 12/2026</span></h1>
-    <p class="cover-sub">Áp dụng cho KiotViet Retail (bán buôn, bán lẻ), KiotViet FnB (ăn uống, giải trí) và KiotViet Salon (sức khỏe, làm đẹp). Thanh toán theo năm, nhận thêm hóa đơn điện tử, chữ ký số và thiết bị bán hàng.</p>
+    <p class="cover-sub">Áp dụng cho KiotViet Retail (bán buôn, bán lẻ), KiotViet FnB (ăn uống, giải trí), KiotViet Salon (sức khỏe, làm đẹp) và KiotViet Hotel (khách sạn, nhà nghỉ). Thanh toán theo năm, nhận thêm hóa đơn điện tử, chữ ký số và thiết bị bán hàng.</p>
     <div class="cover-tags">
-      <span class="pill">KiotViet Retail</span><span class="pill">KiotViet FnB</span><span class="pill">KiotViet Salon</span>
+      <span class="pill">KiotViet Retail</span><span class="pill">KiotViet FnB</span><span class="pill">KiotViet Salon</span><span class="pill">KiotViet Hotel</span>
     </div>
     <div class="stats">
       <div class="stat stat-o"><span class="num">300.000+</span><span class="lbl">nhà kinh doanh sử dụng</span></div>
@@ -147,7 +170,7 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
     </div>
     <div class="toc">
       <div><span class="k">PHẦN 1</span><b>Các ngành hàng phổ biến tại KiotViet</b><span>4 nhóm giải pháp cho hơn 20 ngành nghề</span></div>
-      <div><span class="k">PHẦN 2</span><b>Bảng báo giá tháng 12</b><span>Retail · FnB · Salon, kỳ hạn 1–5&nbsp;năm</span></div>
+      <div><span class="k">PHẦN 2</span><b>Bảng báo giá tháng 12</b><span>Retail · FnB · Salon · Hotel, kỳ hạn 1–5&nbsp;năm</span></div>
     </div>
     <div class="foot"><span>Nguồn số liệu: kiotviet.vn</span><span>Tư vấn: Hưng (KiotViet) · 0327 012 877</span></div>
   </div>
@@ -187,10 +210,10 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
         <span class="chip">Hair Salon</span><span class="chip">Nail &amp; Mi</span><span class="chip">Spa &amp; Massage</span><span class="chip">Thẩm mỹ viện</span><span class="chip">Gym, Yoga &amp; Pilates</span><span class="chip">Phòng khám</span>
       </div>
     </div>
-    <div class="grp">
-      <div class="grp-top" style="background:#8A97AB"></div>
+    <div class="grp on">
+      <div class="grp-top" style="background:var(--sky)"></div>
       <h3>Khách sạn, nhà nghỉ</h3>
-      <span class="tag" style="background:var(--panel);color:var(--muted)">KiotViet Hotel · báo giá riêng</span>
+      <span class="tag" style="background:#E6F0FE;color:#0052B4">KiotViet Hotel · có trong báo giá</span>
       <p class="d">Đặt lịch dễ dàng, tiết kiệm 200% thời gian lễ tân, tích hợp Agoda, Booking...</p>
       <div class="chips">
         <span class="chip">Khách sạn</span><span class="chip">Homestay</span><span class="chip">Nhà nghỉ</span><span class="chip">Nhà trọ</span><span class="chip">Villa</span><span class="chip">Resort</span><span class="chip">Camping/Glamping</span>
@@ -211,7 +234,7 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
 
 <!-- ============ TRANG 3: PHẦN 2 – BẢNG GIÁ ============ -->
 <section class="page">
-  <p class="eyebrow">Phần 2</p>
+  <p class="eyebrow">Phần 2 · Retail, FnB, Salon</p>
   <div class="title-row" style="margin-top:2mm"><div class="bar"></div><h2 class="title">Bảng báo giá tháng 12</h2></div>
   <div class="apply"><span class="lbl">Áp dụng chung cho:</span><span class="ind">KiotViet Retail</span><span class="ind">KiotViet FnB</span><span class="ind">KiotViet Salon</span></div>
 
@@ -254,24 +277,40 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
   <div class="foot"><img src="assets/logo.png" alt="KiotViet"><span>Báo giá KiotViet · Tháng 12/2026 · Trang 3</span></div>
 </section>
 
-<!-- ============ TRANG 4: QUÀ TẶNG THIẾT BỊ & LIÊN HỆ ============ -->
+
+<!-- ============ TRANG 4: PHẦN 2 – BẢNG GIÁ HOTEL ============ -->
+<section class="page">
+  <p class="eyebrow">Phần 2 · Lưu trú</p>
+  <div class="title-row" style="margin-top:2mm"><div class="bar"></div><h2 class="title">Bảng báo giá KiotViet Hotel</h2></div>
+  <div class="apply"><span class="lbl">Áp dụng cho:</span><span class="ind">KiotViet Hotel</span><span class="pill">Khách sạn · Homestay · Nhà nghỉ · Nhà trọ · Villa · Resort · Camping/Glamping</span></div>
+
+  <div class="hblock"><div class="hhead"><p class="n">Gói hỗ trợ</p><span class="o">Tặng 10.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">2.640.000đ</td><td class="km">−500.000đ</td><td class="fin">2.140.000đ</td><td class="g" rowspan="4">Tặng QR KV66</td></tr><tr><td class="t">2 năm</td><td class="old">5.280.000đ</td><td class="km">−500.000đ</td><td class="fin">4.780.000đ</td></tr><tr><td class="t">3 năm</td><td class="old">7.920.000đ</td><td class="km">−500.000đ</td><td class="fin">7.420.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">11.000.000đ</td><td class="km">−1.000.000đ</td><td class="fin">10.000.000đ</td></tr></table></div>
+  <div class="hblock hot"><div class="hhead"><p class="n">Gói chuyên nghiệp</p><span class="o">Tặng 30.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">5.880.000đ</td><td class="km">−1.000.000đ</td><td class="fin">4.880.000đ</td><td class="g" rowspan="1">Tặng QR KV66</td></tr><tr><td class="t">2 năm</td><td class="old">11.760.000đ</td><td class="km">−1.500.000đ</td><td class="fin">10.260.000đ</td><td class="g" rowspan="3">01 máy in KV804 + 01 máy quét đa tia Kpos XL‑2302 + 01 máy QR KV66 <span class="or">HOẶC</span> ½&nbsp;thùng giấy in nhiệt</td></tr><tr><td class="t">3 năm</td><td class="old">17.640.000đ</td><td class="km">−1.500.000đ</td><td class="fin">16.140.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">25.200.000đ</td><td class="km">−2.000.000đ</td><td class="fin">23.200.000đ</td></tr></table></div>
+  <div class="hblock"><div class="hhead"><p class="n">Gói cao cấp</p><span class="o">Tặng 60.000 HĐĐT/năm, chữ&nbsp;ký&nbsp;số, phần mềm kế&nbsp;toán</span></div><table class="htab"><tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th class="g">Tặng thiết bị</th></tr><tr><td class="t">1 năm</td><td class="old">11.880.000đ</td><td class="km">−1.500.000đ</td><td class="fin">10.380.000đ</td><td class="g" rowspan="1">01 máy in KV804 <span class="or">HOẶC</span> 01 máy quét đa tia Kpos XL‑2302</td></tr><tr><td class="t">2 năm</td><td class="old">23.760.000đ</td><td class="km">−2.000.000đ</td><td class="fin">21.760.000đ</td><td class="g" rowspan="3">01 máy in KV804 + 01 máy quét đa tia Kpos XL‑2302 + 01 máy QR KV66 <span class="or">HOẶC</span> ½&nbsp;thùng giấy in nhiệt</td></tr><tr><td class="t">3 năm</td><td class="old">35.640.000đ</td><td class="km">−2.000.000đ</td><td class="fin">33.640.000đ</td></tr><tr><td class="t">5 năm</td><td class="old">50.900.000đ</td><td class="km">−3.000.000đ</td><td class="fin">47.900.000đ</td></tr></table></div>
+
+  <p class="note">HĐĐT = hóa đơn điện tử. “Giá sau khuyến mãi” là số tiền khách thanh toán cho cả kỳ hạn. Thiết bị tặng: KV804 là máy in hóa đơn, Kpos XL‑2302 là máy quét mã vạch đa tia.</p>
+  <div class="foot"><img src="assets/logo.png" alt="KiotViet"><span>Báo giá KiotViet · Tháng 12/2026 · Trang 4</span></div>
+</section>
+
+<!-- ============ TRANG 5: QUÀ TẶNG THIẾT BỊ & LIÊN HỆ ============ -->
 <section class="page">
   <p class="eyebrow">Phần 2 · Quà tặng</p>
   <div class="title-row" style="margin-top:2mm"><div class="bar"></div><h2 class="title">Thiết bị &amp; quà tặng đi kèm</h2></div>
-  <p class="lead">Thiết bị đồng bộ với phần mềm KiotViet, dùng cho cửa hàng bán lẻ, quán ăn uống và salon.</p>
+  <p class="lead">Thiết bị đồng bộ với phần mềm KiotViet, dùng cho bán lẻ, ăn uống, salon và lưu trú.</p>
 
   <div class="gift">
     <img class="gift-photo" src="assets/may-in-hoa-don.jpg" alt="Máy in hóa đơn KiotViet đang in hóa đơn">
     <div class="gift-list">
-      <div class="gcard"><h3>Máy in hóa đơn</h3><p>In hóa đơn bán hàng ngay tại quầy, kết nối trực tiếp với phần mềm.</p><p class="when">Tặng: gói Chuyên nghiệp &amp; Cao cấp, kỳ hạn 2, 3, 5 năm</p></div>
-      <div class="gcard"><h3>Máy quét mã vạch</h3><p>Quét mã sản phẩm nhanh, giảm sai sót khi thanh toán và kiểm kho.</p><p class="when">Tặng: gói Chuyên nghiệp &amp; Cao cấp, kỳ hạn 2, 3, 5 năm</p></div>
-      <div class="gcard"><h3>Hóa đơn điện tử &amp; chữ ký số</h3><p>10.000 / 30.000 / 60.000 HĐĐT theo gói Hỗ trợ / Chuyên nghiệp / Cao cấp, kèm chữ ký số.</p><p class="when">Tặng: tất cả gói, mọi kỳ hạn</p></div>
+      <div class="gcard"><h3>Máy in hóa đơn</h3><p>In hóa đơn bán hàng ngay tại quầy, kết nối trực tiếp với phần mềm.</p><p class="when">Gói Chuyên nghiệp &amp; Cao cấp (điều kiện theo trang 3, 4)</p></div>
+      <div class="gcard"><h3>Máy quét mã vạch</h3><p>Quét mã sản phẩm nhanh, giảm sai sót khi thanh toán và kiểm kho.</p><p class="when">Gói Chuyên nghiệp &amp; Cao cấp (điều kiện theo trang 3, 4)</p></div>
+      <div class="gcard"><h3>QR KV66 (KiotViet Hotel)</h3><p>Tặng kèm gói Hotel Hỗ trợ (mọi kỳ hạn) và Chuyên nghiệp 1 năm; nằm trong combo thiết bị gói Chuyên nghiệp &amp; Cao cấp từ 2 năm.</p></div>
+      <div class="gcard"><h3>Hóa đơn điện tử &amp; chữ ký số</h3><p>10.000 / 30.000 / 60.000 HĐĐT theo gói Hỗ trợ / Chuyên nghiệp / Cao cấp, kèm chữ ký số (Hotel: tính theo năm).</p><p class="when">Tặng: tất cả gói, mọi kỳ hạn</p></div>
       <div class="gcard"><h3>Phần mềm kế toán hộ kinh doanh</h3><p>Giúp hộ kinh doanh tuân thủ quy định kế toán &amp; thuế.</p><p class="when">Tặng: tất cả gói, mọi kỳ hạn</p></div>
     </div>
   </div>
 
   <div class="photos">
-    <figure><img src="assets/pos-fnb.jpg" alt="Máy bán hàng KiotViet tại quầy bar"><figcaption>Hình minh họa thiết bị tại quầy (máy POS không thuộc quà tặng).</figcaption></figure>
+    <figure><img src="assets/pos-fnb.jpg" alt="Máy bán hàng KiotViet tại quầy bar"><figcaption>Hình minh họa thiết bị tại quầy (máy POS không thuộc quà).</figcaption></figure>
     <figure><img src="assets/pos-menu.jpg" alt="Màn hình order trên máy bán hàng KiotViet"><figcaption>Hình minh họa giao diện order (không thuộc quà tặng).</figcaption></figure>
   </div>
 
@@ -289,7 +328,7 @@ body { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--text); fon
     <li>Báo giá có hiệu lực trong tháng 12/2026; chương trình ưu đãi có thể kết thúc sớm hơn theo thông báo của KiotViet.</li>
     <li>Mẫu máy in hóa đơn và máy quét mã vạch tặng kèm theo chính sách của KiotViet tại thời điểm triển khai.</li>
   </ul>
-  <div class="foot"><img src="assets/logo.png" alt="KiotViet"><span>Báo giá KiotViet · Tháng 12/2026 · Trang 4</span></div>
+  <div class="foot"><img src="assets/logo.png" alt="KiotViet"><span>Báo giá KiotViet · Tháng 12/2026 · Trang 5</span></div>
 </section>
 
 </body>
