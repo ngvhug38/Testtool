@@ -32,7 +32,7 @@ export const LogoBadge: React.FC<{ hideAfter?: number }> = ({ hideAfter }) => {
 };
 
 // ---------- numbered feature card (doc-park pill deal language: slide + overshoot, then rest) ----------
-export const FeatureCard: React.FC<{ n: number; title: string; sub: string; top?: number; delay?: number }> = ({ n, title, sub, top = 318, delay = 4 }) => {
+export const FeatureCard: React.FC<{ n: number; title: string; sub?: string; top?: number; delay?: number; children?: React.ReactNode }> = ({ n, title, sub, top = 318, delay = 4, children }) => {
   const f = useCurrentFrame();
   const { durationInFrames: D } = useVideoConfig();
   const inT = prog(f, delay, 16);
@@ -56,11 +56,12 @@ export const FeatureCard: React.FC<{ n: number; title: string; sub: string; top?
           boxShadow: '0 10px 24px rgba(0,111,255,0.35)',
         }}
       >
-        {String(n).padStart(2, '0')}
+        {n > 0 ? String(n).padStart(2, '0') : <Img src={staticFile('img/logo-mark.png')} style={{ height: 60, filter: 'brightness(0) invert(1)' }} />}
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: 54, lineHeight: 1.12, fontWeight: 900, color: C.navy, letterSpacing: -0.5, opacity: tT, transform: `translateY(${(1 - tT) * 18}px)` }}>{title}</div>
+        <div style={{ fontSize: 52, lineHeight: 1.12, fontWeight: 900, color: C.navy, letterSpacing: -0.5, textWrap: 'balance', opacity: tT, transform: `translateY(${(1 - tT) * 18}px)` }}>{title}</div>
         <div style={{ fontSize: 33, lineHeight: 1.38, fontWeight: 600, color: C.text, marginTop: 12, textWrap: 'balance', opacity: sT, transform: `translateY(${(1 - sT) * 14}px)` }}>{sub}</div>
+        {children}
       </div>
       {/* one soft light pass across the card as it settles */}
       <div style={{ position: 'absolute', top: 0, bottom: 0, left: `${sweep}%`, width: '22%', background: 'linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent)', transform: 'skewX(-18deg)', pointerEvents: 'none' }} />
@@ -178,7 +179,7 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string }> =
       <div style={{ position: 'absolute', left: 64, right: 64, top: 360, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
         <Img src={staticFile('img/logo-full.png')} style={{ height: 118, opacity: Math.min(1, logo * 1.4), transform: `scale(${0.7 + 0.3 * logo})` }} />
         <div style={{ marginTop: 64, fontSize: 52, fontWeight: 800, color: C.navy, opacity: head, transform: `translateY(${(1 - head) * 24}px)` }}>
-          Bộ máy bán hàng <span style={{ color: C.blue }}>Premium</span>
+          Phần mềm & thiết bị <span style={{ color: C.blue }}>bán hàng</span>
         </div>
         <div style={{ marginTop: 40, height: 6, width: 220 * rule, borderRadius: 3, background: `linear-gradient(90deg, ${C.sky}, ${C.blue})` }} />
         <div style={{ marginTop: 52, fontSize: 56, fontWeight: 800, color: C.navy, opacity: nameT, transform: `translateY(${(1 - nameT) * 24}px)` }}>{name}</div>
