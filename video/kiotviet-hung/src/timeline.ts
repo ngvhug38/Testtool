@@ -40,7 +40,7 @@ const L: Record<string, Line> = {
   menu: {
     file: 'l4', lead: 0.343,
     phrases: [
-      { text: 'Menu hiển thị song ngữ Trung – Việt.', a: 0.343, b: 2.265 },
+      { text: 'Menu hiển thị\nsong ngữ Trung – Việt.', a: 0.343, b: 2.265 },
       { text: 'Nhân viên chạm là lên món,', a: 3.179, b: 4.45 },
       { text: 'khách đọc là hiểu,', a: 4.726, b: 5.488 },
       { text: 'không còn lo\nbất đồng ngôn ngữ.', a: 5.775, b: 7.137 },

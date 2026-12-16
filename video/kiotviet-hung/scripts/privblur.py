@@ -11,6 +11,21 @@ wr = subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bg
                        "-c:v","libx264","-crf","16","-preset","medium","-g","15","-pix_fmt","yuv420p",DST], stdin=subprocess.PIPE)
 prev = None; n = 0; stats = {}; lastbx = None; lastn = -99
 RC = json.load(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "data-receipt.json")))
+# PIN-entry stretch: the phone is tilted, so a box misses the status bar and keypad — hand-keyed screen
+# quads (TL, TR, BR, BL), interpolated between keyframes
+QUAD = {1094: [(580,1060),(900,1000),(1010,1630),(730,1780)], 1100: [(590,1090),(900,1020),(1020,1660),(760,1790)],
+        1106: [(600,1120),(920,1040),(1030,1680),(760,1820)], 1112: [(570,1150),(840,1060),(1020,1720),(740,1820)],
+        1118: [(580,1150),(840,1060),(1030,1700),(760,1820)], 1124: [(550,1140),(870,1060),(1020,1720),(750,1850)],
+        1130: [(560,1140),(860,1070),(1020,1740),(740,1860)], 1138: [(560,1140),(880,1070),(1060,1720),(740,1840)],
+        1146: [(570,1130),(880,1080),(1020,1700),(750,1810)], 1152: [(570,1130),(890,1080),(1010,1700),(740,1820)]}
+QK = sorted(QUAD)
+def quad(n):
+    if n < QK[0] or n > QK[-1] + 6: return None
+    n = min(n, QK[-1])
+    a = max(k for k in QK if k <= n); b = min(k for k in QK if k >= n)
+    t = 0 if a == b else (n - a) / (b - a)
+    q = np.array(QUAD[a], float) * (1 - t) + np.array(QUAD[b], float) * t
+    c = q.mean(0); return ((q - c) * 1.1 + c).astype(np.int32)   # 10 % margin around the screen
 BOX = json.load(open(__import__("os").path.join(__import__("os").path.dirname(__file__), "..", "src", "data-phone.json")))
 def rrect(m, x0, y0, x1, y1, r=70):
     x0, y0, x1, y1 = int(max(0, x0)), int(max(0, y0)), int(min(W, x1)), int(min(H, y1))
@@ -38,7 +53,8 @@ while True:
             hm = np.zeros((H, W), np.uint8); cv2.fillConvexPoly(hm, hull, 1)
             hm = cv2.dilate(hm, K)                 # cover the dark UI parts (keypad, header) inside the screen
             cur = hm.astype(np.float32)
-        bx = BOX.get(str(n)) or (lastbx if n - lastn <= 20 else None)
+        qd = quad(n)
+        bx = None if qd is not None else (BOX.get(str(n)) or (lastbx if n - lastn <= 20 else None))
         if BOX.get(str(n)): lastbx, lastn = bx, n
         if bx:
             # the colour key follows the screen exactly while its UI is light; only when it is dark (PIN pad,
@@ -51,6 +67,9 @@ while True:
             # never spread more than ~60 px beyond the box: keeps the POS display and its sticker sharp
             lim = np.zeros((H, W), np.uint8); rrect(lim, bx[0]-60, bx[1]-(200 if dark else 60), bx[2]+60, bx[3]+80)
             cur = np.maximum(cur * lim, bm.astype(np.float32))
+        if qd is not None:
+            qm = np.zeros((H, W), np.uint8); cv2.fillConvexPoly(qm, qd, 1)
+            cur = np.maximum(cur, qm.astype(np.float32))
         # temporal: hold & decay over detection misses / motion blur, follow quickly when found
         mask = cur if prev is None else np.maximum(cur, prev * 0.6)
         prev = mask
@@ -67,14 +86,18 @@ while True:
     if str(n) in RC:
         _, x, y, w, h, sc, ang = RC[str(n)]
         cx, cy = x + w / 2, y + h / 2
-        a = np.deg2rad(ang); dy = 0.98 * h
-        c = (cx + dy * np.sin(a), cy + dy * np.cos(a))
-        pts = cv2.boxPoints((c, (w + 100 * sc, 0.95 * h), -ang)).astype(np.int32)
-        rm = np.zeros((H, W), np.uint8); cv2.fillConvexPoly(rm, pts, 1)
+        a = np.deg2rad(ang)
+        rm = np.zeros((H, W), np.uint8)
+        # (dx, dy, width, height) in the title's own rotated frame: the ĐC + ĐT lines just under the title,
+        # plus the end of the address ("…Ninh Bình"), which rises to the right of the title
+        for dx, dy, bw, bh in ((0, 0.76 * h, w + 150 * sc, 0.84 * h), (w / 2 + 45 * sc, 0.42 * h, 120 * sc, 0.75 * h)):
+            c = (cx + dx * np.cos(a) + dy * np.sin(a), cy - dx * np.sin(a) + dy * np.cos(a))
+            pts = cv2.boxPoints((c, (bw, bh), -ang)).astype(np.int32)
+            cv2.fillConvexPoly(rm, pts, 1)
     elif 1462 <= n <= 1472:
         rm = np.zeros((H, W), np.uint8); rrect(rm, 220, 690, 760, 900, r=40)
     if rm is not None:
-        soft = cv2.GaussianBlur(rm.astype(np.float32), (0, 0), 7)[..., None]
+        soft = cv2.GaussianBlur(rm.astype(np.float32), (0, 0), 4)[..., None]
         bl = cv2.GaussianBlur(fr, (0, 0), 9)
         fr = (fr * (1 - soft) + bl * soft).astype(np.uint8)
     wr.stdin.write(fr.tobytes()); n += 1

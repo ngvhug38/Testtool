@@ -98,8 +98,16 @@ export const IrisRing: React.FC = () => {
   const o = interpolate(f, [0, 12, 34], [1, 1, 0], cl);
   if (o <= 0) return null;
   const r = interpolate(f, [0, 34], [70, 190], { ...cl, easing: Easing.out(Easing.cubic) });
+  const disc = interpolate(f, [0, 12, 22], [1, 1, 0], cl); // badge carries over until the end-card logo lands
   return (
-    <div style={{ position: 'absolute', left: IRIS.cx - r, top: IRIS.cy - r, width: 2 * r, height: 2 * r, borderRadius: '50%', border: `8px solid ${C.sky}`, opacity: o }} />
+    <>
+      <div style={{ position: 'absolute', left: IRIS.cx - r, top: IRIS.cy - r, width: 2 * r, height: 2 * r, borderRadius: '50%', border: `8px solid ${C.sky}`, opacity: o }} />
+      {disc > 0 ? (
+        <div style={{ position: 'absolute', left: IRIS.cx - 70, top: IRIS.cy - 70, width: 140, height: 140, borderRadius: '50%', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: disc, boxShadow: '0 12px 40px rgba(0,0,0,0.18)' }}>
+          <Img src={staticFile('img/logo-mark.png')} style={{ height: 74 }} />
+        </div>
+      ) : null}
+    </>
   );
 };
 
