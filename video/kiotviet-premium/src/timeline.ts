@@ -65,7 +65,7 @@ const L: Record<string, Line> = {
     ],
   },
   cta: {
-    file: 'l7', lead: 0.259, tail: 2.6,
+    file: 'l7', lead: 0.259, tail: 3.4,
     phrases: [
       { text: 'Anh chị cần tư vấn,', a: 0.259, b: 1.133 },
       { text: 'liên hệ ngay em Hưng KiotViet:', a: 1.365, b: 3.099 },

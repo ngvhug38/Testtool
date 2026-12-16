@@ -172,20 +172,22 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string }> =
   const phoneT = prog(f, 40, 18, BACK);
   const pulse = 1 + 0.025 * Math.sin(Math.max(0, f - 60) * 0.16) * (f > 60 ? 1 : 0);
   const sweep = interpolate(f, [58, 84], [-40, 140], cl);
+  const qrT = prog(f, 58, 18, BACK);
+  const nudge = f > 80 ? Math.sin((f - 80) * 0.3) * 8 : 0;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <AbsoluteFill style={{ backdropFilter: `blur(${veil * 16}px)`, background: `rgba(240,242,246,${veil * 0.82})` }} />
       <AbsoluteFill style={{ background: `radial-gradient(900px 700px at 50% 42%, rgba(0,178,255,${veil * 0.16}), transparent 70%)` }} />
-      <div style={{ position: 'absolute', left: 64, right: 64, top: 360, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-        <Img src={staticFile('img/logo-full.png')} style={{ height: 118, opacity: Math.min(1, logo * 1.4), transform: `scale(${0.7 + 0.3 * logo})` }} />
-        <div style={{ marginTop: 64, fontSize: 52, fontWeight: 800, color: C.navy, opacity: head, transform: `translateY(${(1 - head) * 24}px)` }}>
+      <div style={{ position: 'absolute', left: 64, right: 64, top: 250, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+        <Img src={staticFile('img/logo-full.png')} style={{ height: 100, opacity: Math.min(1, logo * 1.4), transform: `scale(${0.7 + 0.3 * logo})` }} />
+        <div style={{ marginTop: 40, fontSize: 52, fontWeight: 800, color: C.navy, opacity: head, transform: `translateY(${(1 - head) * 24}px)` }}>
           Phần mềm & thiết bị <span style={{ color: C.blue }}>bán hàng</span>
         </div>
-        <div style={{ marginTop: 40, height: 6, width: 220 * rule, borderRadius: 3, background: `linear-gradient(90deg, ${C.sky}, ${C.blue})` }} />
-        <div style={{ marginTop: 52, fontSize: 56, fontWeight: 800, color: C.navy, opacity: nameT, transform: `translateY(${(1 - nameT) * 24}px)` }}>{name}</div>
+        <div style={{ marginTop: 28, height: 6, width: 220 * rule, borderRadius: 3, background: `linear-gradient(90deg, ${C.sky}, ${C.blue})` }} />
+        <div style={{ marginTop: 34, fontSize: 56, fontWeight: 800, color: C.navy, opacity: nameT, transform: `translateY(${(1 - nameT) * 24}px)` }}>{name}</div>
         <div
           style={{
-            position: 'relative', overflow: 'hidden', marginTop: 40, display: 'flex', alignItems: 'center', gap: 26, padding: '26px 54px 26px 30px', borderRadius: 999,
+            position: 'relative', overflow: 'hidden', marginTop: 28, display: 'flex', alignItems: 'center', gap: 26, padding: '26px 54px 26px 30px', borderRadius: 999,
             background: `linear-gradient(135deg, ${C.sky}, ${C.blue})`, boxShadow: '0 22px 50px rgba(0,111,255,0.40)',
             opacity: Math.min(1, phoneT * 1.5), transform: `scale(${(0.7 + 0.3 * phoneT) * pulse})`,
           }}
@@ -196,7 +198,23 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string }> =
           <div style={{ fontSize: 88, fontWeight: 900, color: '#fff', letterSpacing: 1, fontVariantNumeric: 'tabular-nums' }}>{phone}</div>
           <div style={{ position: 'absolute', top: 0, bottom: 0, left: `${sweep}%`, width: '18%', background: 'linear-gradient(100deg, transparent, rgba(255,255,255,0.45), transparent)', transform: 'skewX(-18deg)' }} />
         </div>
-        <div style={{ marginTop: 36, fontSize: 34, fontWeight: 600, color: C.text, opacity: prog(f, 52, 14) }}>Gọi ngay để được tư vấn</div>
+        {/* Zalo QR (supplied by the user) — kept sharp and large enough to scan off a phone screen */}
+        <div
+          style={{
+            marginTop: 40, display: 'flex', alignItems: 'center', gap: 34, padding: 22, paddingRight: 40, borderRadius: 36, background: '#fff',
+            boxShadow: '0 18px 48px rgba(12,45,94,0.18)', opacity: Math.min(1, qrT * 1.5), transform: `translateY(${(1 - qrT) * 50}px) scale(${0.85 + 0.15 * qrT})`,
+          }}
+        >
+          <Img src={staticFile('img/zalo-qr.jpg')} style={{ width: 300, height: 300, display: 'block', borderRadius: 12 }} />
+          <div style={{ textAlign: 'left' }}>
+            <div style={{ fontSize: 48, fontWeight: 900, color: C.navy, lineHeight: 1.15 }}>Quét mã QR</div>
+            <div style={{ fontSize: 48, fontWeight: 900, color: C.orange, lineHeight: 1.15 }}>nhận ưu đãi</div>
+            <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 10, fontSize: 30, fontWeight: 700, color: C.blue, transform: `translateX(${nudge}px)` }}>
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke={C.blue} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+              Mở camera để quét
+            </div>
+          </div>
+        </div>
       </div>
     </AbsoluteFill>
   );
