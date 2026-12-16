@@ -1,11 +1,11 @@
 {
-  "name": "kiotviet-premium",
+  "name": "kiotviet-hung",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts KiotVietPremium out/premium.mp4",
-    "still": "remotion still src/index.ts KiotVietPremium"
+    "render": "remotion render src/index.ts KiotVietHung out/hung.mp4",
+    "still": "remotion still src/index.ts KiotVietHung"
   },
   "dependencies": {
     "@remotion/cli": "4.0.484",

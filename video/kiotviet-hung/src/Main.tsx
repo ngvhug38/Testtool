@@ -14,12 +14,17 @@ const PHONE_BOX = PHONE as unknown as Record<string, [number, number, number, nu
 const PhoneBlur: React.FC<{ srcFrame: number }> = ({ srcFrame }) => {
   const b = PHONE_BOX[String(srcFrame)];
   if (!b) return null;
-  const [x0, y0, x1, y1] = b;
+  // backdrop blur fades out at frame edges, so a translucent patch lets text ghost through:
+  // overrun the frame where the phone touches an edge and make the frosting nearly opaque.
+  // the track is smoothed over ±6 frames, so it lags fast moves: pad generously, most on top
+  const x0 = b[0] - 50, y0 = b[1] - 150, x1r = b[2] + 40, y1r = b[3] + 60;
+  const x1 = x1r >= 1040 ? 1200 : x1r;
+  const y1 = y1r >= 1880 ? 2100 : y1r;
   return (
     <div
       style={{
         position: 'absolute', left: x0, top: y0, width: x1 - x0, height: y1 - y0, borderRadius: 48,
-        backdropFilter: 'blur(26px) saturate(0.9)', background: 'rgba(236,232,248,0.35)',
+        backdropFilter: 'blur(30px) saturate(0.9)', background: 'rgba(232,228,244,0.9)',
       }}
     />
   );

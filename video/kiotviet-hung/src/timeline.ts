@@ -23,8 +23,8 @@ const L: Record<string, Line> = {
     phrases: [
       { text: 'Xin chào cả nhà, em là Hưng,', a: 0.245, b: 1.783 },
       { text: 'phần mềm bán hàng KiotViet đây.', a: 2.082, b: 3.584 },
-      { text: 'Hôm nay em lắp đặt trọn bộ phần mềm và thiết bị', a: 4.483, b: 6.25 },
-      { text: 'cho một nhà hàng Trung Quốc.', a: 6.25, b: 7.618 },
+      { text: 'Hôm nay em lắp đặt\ntrọn bộ phần mềm và thiết bị', a: 4.483, b: 6.66 },
+      { text: 'cho một nhà hàng Trung Quốc.', a: 6.66, b: 7.618 },
     ],
   },
   devices: {
@@ -80,8 +80,8 @@ const CUTS: Record<string, { at: number; src: number }[]> = {
   hook: [{ at: 0, src: 11.0 }, { at: 1.4, src: 26.9 }, { at: 2.8, src: 40.3 }, { at: 4.15, src: 48.2 }],
   intro: [{ at: 0, src: 0.2 }, { at: 4.39, src: 4.0 }],
   devices: [{ at: 0, src: 52.6 }, { at: 3.39, src: 24.9 }],
-  menu: [{ at: 0, src: 9.4 }],
-  pay: [{ at: 0, src: 31.0 }, { at: 4.75, src: 40.0 }],
+  menu: [{ at: 0, src: 9.7 }],
+  pay: [{ at: 0, src: 32.6 }, { at: 4.75, src: 40.0 }],
   invoice: [{ at: 0, src: 46.3 }],
   cta: [{ at: 0, src: 52.0 }],
 };

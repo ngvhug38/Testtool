@@ -1,11 +1,10 @@
-// Brand overlays for the KiotViet Premium set video (1080×1920).
+// Brand overlays for em Hưng's KiotViet POS-set video (1080×1920).
 // Visual system reused from video/kiotviet-promo (approved): Be Vietnam Pro 500–900,
 // blue #006FFF / sky #00B2FF / navy #0C2D5E / green #12A02A, white cards r 28–40, soft navy shadow.
 // Safe zone for Reels/TikTok UI: key content inside x 64–956, y 210–1440.
 import React from 'react';
 import { AbsoluteFill, Img, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, FONT } from './theme';
-import { DigitRoll } from './lib/DigitRoll';
 
 const cl = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 const OUT = Easing.bezier(0.16, 1, 0.3, 1); // expo-out: fast arrive, long settle
@@ -60,65 +59,12 @@ export const FeatureCard: React.FC<{ n: number; title: string; sub?: string; top
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 52, lineHeight: 1.12, fontWeight: 900, color: C.navy, letterSpacing: -0.5, textWrap: 'balance', opacity: tT, transform: `translateY(${(1 - tT) * 18}px)` }}>{title}</div>
-        <div style={{ fontSize: 33, lineHeight: 1.38, fontWeight: 600, color: C.text, marginTop: 12, textWrap: 'balance', opacity: sT, transform: `translateY(${(1 - sT) * 14}px)` }}>{sub}</div>
+        <div style={{ fontSize: 36, lineHeight: 1.34, fontWeight: 600, color: C.text, marginTop: 12, textWrap: 'balance', opacity: sT, transform: `translateY(${(1 - sT) * 14}px)` }}>{sub}</div>
         {children}
       </div>
       {/* one soft light pass across the card as it settles */}
       <div style={{ position: 'absolute', top: 0, bottom: 0, left: `${sweep}%`, width: '22%', background: 'linear-gradient(100deg, transparent, rgba(255,255,255,0.65), transparent)', transform: 'skewX(-18deg)', pointerEvents: 'none' }} />
     </div>
-  );
-};
-
-// ---------- hook: logo + "Bộ máy bán hàng PREMIUM" + device chips ----------
-const CHIPS = ['Máy POS 2 màn hình', 'Màn hình QR thanh toán', 'Máy in hóa đơn'];
-export const Hook: React.FC = () => {
-  const f = useCurrentFrame();
-  const { durationInFrames: D } = useVideoConfig();
-  const logo = prog(f, 2, 18, BACK);
-  const l1 = prog(f, 12, 16);
-  const l2 = prog(f, 18, 20);
-  const shimmer = interpolate(f, [34, 62], [-60, 160], cl);
-  const outT = prog(f, D - 8, 8, Easing.in(Easing.cubic));
-  return (
-    <AbsoluteFill style={{ fontFamily: FONT, opacity: 1 - outT }}>
-      <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,26,51,0.86) 0%, rgba(10,26,51,0.55) 34%, rgba(10,26,51,0) 52%, rgba(10,26,51,0) 62%, rgba(10,26,51,0.55) 100%)' }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <div style={{ background: '#fff', borderRadius: 999, padding: '20px 40px', boxShadow: SHADOW, transform: `scale(${0.6 + 0.4 * logo})`, opacity: Math.min(1, logo * 1.5) }}>
-          <Img src={staticFile('img/logo-full.png')} style={{ height: 62, display: 'block' }} />
-        </div>
-        <div style={{ marginTop: 44, fontSize: 64, fontWeight: 800, color: '#fff', letterSpacing: 1, opacity: l1, transform: `translateY(${(1 - l1) * 30}px)`, textShadow: '0 4px 18px rgba(0,0,0,0.35)' }}>
-          BỘ MÁY BÁN HÀNG
-        </div>
-        <div style={{ position: 'relative', marginTop: 2, opacity: l2, transform: `translateY(${(1 - l2) * 40}px) scale(${0.9 + 0.1 * l2})` }}>
-          <div
-            style={{
-              fontSize: 168, lineHeight: 1.05, fontWeight: 900, letterSpacing: -3,
-              backgroundImage: `linear-gradient(100deg, ${C.sky} 0%, #7FD3FF ${shimmer - 12}%, #FFFFFF ${shimmer}%, #7FD3FF ${shimmer + 12}%, ${C.sky} 100%)`,
-              WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 6px 22px rgba(0,111,255,0.55))',
-            }}
-          >
-            PREMIUM
-          </div>
-        </div>
-      </div>
-      <div style={{ position: 'absolute', left: 64, right: 64, top: 1150, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
-        {CHIPS.map((c, i) => {
-          const t = prog(f, 40 + i * 9, 14, BACK);
-          return (
-            <div
-              key={c}
-              style={{
-                display: 'flex', alignItems: 'center', gap: 16, background: 'rgba(255,255,255,0.95)', borderRadius: 999, padding: '16px 34px 16px 18px',
-                fontSize: 38, fontWeight: 800, color: C.navy, boxShadow: SHADOW, opacity: Math.min(1, t * 1.5), transform: `translateY(${(1 - t) * 50}px) scale(${0.85 + 0.15 * t})`,
-              }}
-            >
-              <span style={{ width: 44, height: 44, borderRadius: 999, background: C.green, color: '#fff', fontSize: 28, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>
-              {c}
-            </div>
-          );
-        })}
-      </div>
-    </AbsoluteFill>
   );
 };
 
@@ -131,7 +77,7 @@ export const PaidBurst: React.FC<{ at: number }> = ({ at }) => {
   const outT = prog(f, D - 9, 9, Easing.in(Easing.cubic));
   if (f < at) return null;
   return (
-    <div style={{ position: 'absolute', left: 64, right: 124, top: 1130, display: 'flex', justifyContent: 'center', opacity: 1 - outT, fontFamily: FONT }}>
+    <div style={{ position: 'absolute', left: 64, right: 124, top: 1060, display: 'flex', justifyContent: 'center', opacity: 1 - outT, fontFamily: FONT }}>
       <div
         style={{
           position: 'relative', display: 'flex', alignItems: 'center', gap: 24, background: '#fff', borderRadius: 40, padding: '24px 40px 24px 24px',
@@ -145,7 +91,7 @@ export const PaidBurst: React.FC<{ at: number }> = ({ at }) => {
         <div>
           <div style={{ fontSize: 30, fontWeight: 700, color: C.muted }}>Đã nhận thanh toán</div>
           <div style={{ display: 'flex', alignItems: 'baseline', fontWeight: 900, color: C.green, fontSize: 72, letterSpacing: -1 }}>
-            +<DigitRoll value="125.000" delay={at + 4} fontSize={72} color={C.green} />
+            +125.000
             <span style={{ fontSize: 52, marginLeft: 6 }}>đ</span>
           </div>
         </div>
@@ -201,7 +147,7 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string }> =
         {/* Zalo QR (supplied by the user) — kept sharp and large enough to scan off a phone screen */}
         <div
           style={{
-            marginTop: 40, display: 'flex', alignItems: 'center', gap: 34, padding: 22, paddingRight: 40, borderRadius: 36, background: '#fff',
+            marginTop: 90, display: 'flex', alignItems: 'center', gap: 34, padding: 22, paddingRight: 40, borderRadius: 36, background: '#fff',
             boxShadow: '0 18px 48px rgba(12,45,94,0.18)', opacity: Math.min(1, qrT * 1.5), transform: `translateY(${(1 - qrT) * 50}px) scale(${0.85 + 0.15 * qrT})`,
           }}
         >
@@ -209,7 +155,7 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string }> =
           <div style={{ textAlign: 'left' }}>
             <div style={{ fontSize: 48, fontWeight: 900, color: C.navy, lineHeight: 1.15 }}>Quét mã QR</div>
             <div style={{ fontSize: 48, fontWeight: 900, color: C.orange, lineHeight: 1.15 }}>nhận ưu đãi</div>
-            <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 10, fontSize: 30, fontWeight: 700, color: C.blue, transform: `translateX(${nudge}px)` }}>
+            <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 10, fontSize: 32, fontWeight: 700, color: C.blue, transform: `translateX(${nudge}px)` }}>
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke={C.blue} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
               Mở camera để quét
             </div>

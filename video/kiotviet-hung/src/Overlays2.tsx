@@ -14,7 +14,7 @@ const SHADOW = '0 18px 48px rgba(12,45,94,0.22), 0 4px 12px rgba(12,45,94,0.10)'
 export const HookV2: React.FC<{ cues: number[]; dur: number }> = ({ cues, dur }) => {
   const f = useCurrentFrame();
   const [c0, c1, c2, c3] = cues;
-  const a = prog(f, c0, 12);
+  const a = interpolate(f, [0, 4], [0.7, 1], cl);
   const b = prog(f, c1, 14, BACK);
   const c = prog(f, c2, 14, BACK);
   const strike = prog(f, c3 - 4, 10, Easing.inOut(Easing.cubic)); // problems get crossed out as the turn comes
@@ -31,7 +31,7 @@ export const HookV2: React.FC<{ cues: number[]; dur: number }> = ({ cues, dur })
     <AbsoluteFill style={{ fontFamily: FONT, opacity: 1 - outT }}>
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,26,51,0.88) 0%, rgba(10,26,51,0.70) 38%, rgba(10,26,51,0.15) 62%, rgba(10,26,51,0.45) 100%)' }} />
       <div style={{ position: 'absolute', left: 64, right: 124, top: 260, display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-        <div style={{ fontSize: 58, fontWeight: 800, color: '#fff', opacity: a, transform: `translateY(${(1 - a) * 24}px)`, textShadow: '0 4px 18px rgba(0,0,0,0.4)' }}>
+        <div style={{ fontSize: 60, fontWeight: 900, color: '#fff', whiteSpace: 'nowrap', opacity: a, transform: `translateY(${(1 - a) * 24}px)`, textShadow: '0 4px 18px rgba(0,0,0,0.4)' }}>
           Quán có khách nước ngoài…
         </div>
         {[
@@ -99,7 +99,7 @@ export const Captions: React.FC<{ items: { text: string; from: number; to: numbe
       <div
         style={{
           maxWidth: '100%', textAlign: 'center', textWrap: 'balance', padding: '14px 28px 18px', borderRadius: 24, background: 'rgba(10,26,51,0.78)',
-          color: '#fff', fontSize: 42, lineHeight: 1.3, fontWeight: 700, boxShadow: SHADOW, opacity: t, transform: `translateY(${(1 - t) * 10}px)`,
+          color: '#fff', fontSize: 52, lineHeight: 1.28, fontWeight: 800, whiteSpace: 'pre-line', boxShadow: SHADOW, opacity: t, transform: `translateY(${(1 - t) * 10}px)`,
         }}
       >
         {cur.text}
