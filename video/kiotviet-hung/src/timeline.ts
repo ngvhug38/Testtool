@@ -22,7 +22,7 @@ const L: Record<string, Line> = {
     file: 'l2', lead: 0.245,
     phrases: [
       { text: 'Xin chào cả nhà, em là Hưng,', a: 0.245, b: 1.783 },
-      { text: 'phần mềm bán hàng KiotViet đây.', a: 2.082, b: 3.584 },
+      { text: 'phần mềm bán hàng\nKiotViet đây.', a: 2.082, b: 3.584 },
       { text: 'Hôm nay em lắp đặt\ntrọn bộ phần mềm và thiết bị', a: 4.483, b: 6.66 },
       { text: 'cho một nhà hàng Trung Quốc.', a: 6.66, b: 7.618 },
     ],
@@ -43,7 +43,7 @@ const L: Record<string, Line> = {
       { text: 'Menu hiển thị song ngữ Trung – Việt.', a: 0.343, b: 2.265 },
       { text: 'Nhân viên chạm là lên món,', a: 3.179, b: 4.45 },
       { text: 'khách đọc là hiểu,', a: 4.726, b: 5.488 },
-      { text: 'không còn lo bất đồng ngôn ngữ.', a: 5.775, b: 7.137 },
+      { text: 'không còn lo\nbất đồng ngôn ngữ.', a: 5.775, b: 7.137 },
     ],
   },
   pay: {
@@ -78,7 +78,7 @@ const L: Record<string, Line> = {
 // (cuts land on phrase starts), `src` = source-clip second.
 const CUTS: Record<string, { at: number; src: number }[]> = {
   hook: [{ at: 0, src: 11.0 }, { at: 1.4, src: 26.9 }, { at: 2.8, src: 40.3 }, { at: 4.15, src: 48.2 }],
-  intro: [{ at: 0, src: 0.2 }, { at: 4.39, src: 4.0 }],
+  intro: [{ at: 0, src: 0.2 }, { at: 3.05, src: 3.6 }] /* skips the source's own zoom-blur at src 3.27–3.57 */,
   devices: [{ at: 0, src: 52.6 }, { at: 3.39, src: 24.9 }],
   menu: [{ at: 0, src: 9.7 }],
   pay: [{ at: 0, src: 32.6 }, { at: 4.75, src: 40.0 }],

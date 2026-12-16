@@ -59,7 +59,7 @@ export const FeatureCard: React.FC<{ n: number; title: string; sub?: string; top
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 52, lineHeight: 1.12, fontWeight: 900, color: C.navy, letterSpacing: -0.5, textWrap: 'balance', opacity: tT, transform: `translateY(${(1 - tT) * 18}px)` }}>{title}</div>
-        <div style={{ fontSize: 36, lineHeight: 1.34, fontWeight: 600, color: C.text, marginTop: 12, textWrap: 'balance', opacity: sT, transform: `translateY(${(1 - sT) * 14}px)` }}>{sub}</div>
+        <div style={{ fontSize: 36, lineHeight: 1.34, fontWeight: 600, color: C.text, marginTop: 12, textWrap: 'balance', whiteSpace: 'pre-line', opacity: sT, transform: `translateY(${(1 - sT) * 14}px)` }}>{sub}</div>
         {children}
       </div>
       {/* one soft light pass across the card as it settles */}
@@ -107,10 +107,12 @@ const PhoneIcon: React.FC<{ s: number }> = ({ s }) => (
   </svg>
 );
 
-export const Outro: React.FC<{ start: number; name?: string; phone?: string }> = ({ start, name = 'Liên hệ em Hưng KiotViet', phone = '0327 012 877' }) => {
-  const f = useCurrentFrame() - start;
-  if (f < 0) return null;
-  const veil = prog(f, 0, 22, Easing.bezier(0.4, 0, 0.2, 1));
+export const Outro: React.FC<{ start: number; name?: string; phone?: string; veilFrom0?: boolean }> = ({ start, name = 'Liên hệ em Hưng KiotViet', phone = '0327 012 877', veilFrom0 }) => {
+  const f0 = useCurrentFrame();
+  const f = f0 - start;
+  // entered through the iris: the light end-card veil is already up, so the circle reveals the card itself
+  const veil = veilFrom0 ? 1 : prog(f, 0, 22, Easing.bezier(0.4, 0, 0.2, 1));
+  if (f < 0 && !veilFrom0) return null;
   const logo = prog(f, 8, 18, BACK);
   const head = prog(f, 18, 16);
   const rule = prog(f, 26, 14);

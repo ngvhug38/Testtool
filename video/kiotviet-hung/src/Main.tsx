@@ -54,14 +54,14 @@ const Overlay: React.FC<{ k: string }> = ({ k }) => {
     case 'pay':
       return (
         <>
-          <FeatureCard n={3} title="Quét QR, báo tiền ngay" sub="Màn hình phụ hiện đơn hàng, số tiền và mã QR" />
+          <FeatureCard n={3} title="Quét QR, báo tiền ngay" sub={"Màn hình phụ hiện\nđơn hàng, số tiền và mã QR"} />
           <PaidBurst at={P(k, 3)} />
         </>
       );
     case 'invoice':
       return <FeatureCard n={4} title="Thanh toán tự ra hóa đơn" sub="Giảm thiểu sai sót khi tính tiền" />;
     case 'cta':
-      return <Outro start={6} />;
+      return <Outro start={6} veilFrom0 />;
     default:
       return null;
   }
@@ -91,12 +91,12 @@ const SegBody: React.FC<{ k: string; dur: number }> = ({ k, dur }) => {
           <Footage src={c.src} zoomTo={k === 'cta' ? 1.07 : 1.05} />
         </Sequence>
       ))}
-      <AbsoluteFill style={{ opacity: outFx === 'iris' ? interpolate(f, [dur - IRIS.pulse - 8, dur - IRIS.pulse], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1 }}>
+      <AbsoluteFill style={{ opacity: outFx === 'iris' ? interpolate(f, [dur - IRIS.pulse - 8, dur - IRIS.pulse], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : outFx === 'focus' ? interpolate(f, [dur - 2, dur + 3], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1 }}>
         <Overlay k={k} />
       </AbsoluteFill>
       {k !== 'hook' && k !== 'cta' ? <Captions items={s.captions} /> : null}
       {outFx === 'iris' ? (
-        <Sequence from={dur - IRIS.pulse} name="iris-anchor">
+        <Sequence from={dur - IRIS.pulse} durationInFrames={IRIS.pulse} name="iris-anchor">
           <IrisAnchor />
         </Sequence>
       ) : null}

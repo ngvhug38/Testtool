@@ -89,7 +89,7 @@ export const DeviceChips: React.FC<{ items: { label: string; at: number }[] }> =
 };
 
 // ---------- burned-in captions (phrase level, above the platform UI zone) ----------
-export const Captions: React.FC<{ items: { text: string; from: number; to: number }[]; top?: number }> = ({ items, top = 1290 }) => {
+export const Captions: React.FC<{ items: { text: string; from: number; to: number }[]; top?: number }> = ({ items, top = 1270 }) => {
   const f = useCurrentFrame();
   const cur = items.find((c) => f >= c.from && f < c.to);
   if (!cur) return null;

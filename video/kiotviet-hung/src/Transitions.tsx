@@ -15,7 +15,7 @@ import { C } from './theme';
 const cl = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 export type Fx = 'none' | 'whipL' | 'whipR' | 'focus' | 'iris';
 export const FOCUS_OVERLAP = 14;
-export const IRIS = { pulse: 30, grow: 45, cx: 540, cy: 300, r0: 22, r1: 2100 };
+export const IRIS = { pulse: 30, grow: 45, cx: 540, cy: 300, r0: 75, r1: 2100 };
 export const WHIP = 8; // swing length, frames (card E: 8f)
 const W = 1080; // panels sit side by side, so the swing never shows a gap
 // streak strength over the swing: peaks mid-swing where the speed is highest
@@ -110,7 +110,7 @@ const stepVal = (frame: number, steps: Array<[number, number]>) => {
   return v;
 };
 /** Local frame 0 = STEP_A.lead frames before the seam; full cover from the seam; cut away at STEP_A.end. */
-export const STEP_A = { lead: 18, end: 40, steps: [0, 6, 12, 18], badge: [21, 25, 29] };
+export const STEP_A = { lead: 18, end: 34, steps: [0, 6, 12, 18], badge: [21, 25, 29] };
 export const BlockWipeA: React.FC = () => {
   const f = useCurrentFrame();
   if (f >= STEP_A.end) return null;
