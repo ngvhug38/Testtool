@@ -66,13 +66,22 @@ export const HookV2: React.FC<{ cues: number[]; dur: number }> = ({ cues, dur })
 export const DeviceChips: React.FC<{ items: { label: string; at: number }[] }> = ({ items }) => {
   const f = useCurrentFrame();
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 14, marginTop: 20 }}>
-      {items.map((it) => {
+    // the card grows with each chip (row height opens as the chip lands), so it never shows an empty block
+    <div style={{ display: 'flex', flexDirection: 'column' }}>
+      {items.map((it, i) => {
         const t = prog(f, it.at, 14, BACK);
-        const lit = interpolate(f, [it.at, it.at + 6, it.at + 22], [0, 1, 0], cl);
+        const open = prog(f, it.at - 2, 10);
         return (
+          <div key={it.label} style={{ height: 72 * open, marginTop: (i === 0 ? 20 : 14) * open }}>
+            {chip(it, t, interpolate(f, [it.at, it.at + 6, it.at + 22], [0, 1, 0], cl))}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+const chip = (it: { label: string }, t: number, lit: number) => (
           <div
-            key={it.label}
             style={{
               display: 'flex', alignItems: 'center', gap: 16, padding: '12px 22px 12px 14px', borderRadius: 999, background: '#EEF5FF',
               border: `2px solid rgba(0,111,255,${0.15 + lit * 0.6})`, fontSize: 36, fontWeight: 800, color: C.navy,
@@ -82,11 +91,7 @@ export const DeviceChips: React.FC<{ items: { label: string; at: number }[] }> =
             <span style={{ width: 44, height: 44, flex: '0 0 auto', borderRadius: 999, background: C.green, color: '#fff', fontSize: 28, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✓</span>
             {it.label}
           </div>
-        );
-      })}
-    </div>
-  );
-};
+);
 
 // ---------- burned-in captions (phrase level, above the platform UI zone) ----------
 export const Captions: React.FC<{ items: { text: string; from: number; to: number }[]; top?: number }> = ({ items, top = 1270 }) => {

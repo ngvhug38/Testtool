@@ -35,9 +35,9 @@ export const FeatureCard: React.FC<{ n: number; title: string; sub?: string; top
   const f = useCurrentFrame();
   const { durationInFrames: D } = useVideoConfig();
   const inT = prog(f, delay, 16);
-  const chip = prog(f, delay + 4, 14, BACK);
-  const tT = prog(f, delay + 8, 14);
-  const sT = prog(f, delay + 13, 14);
+  const chip = prog(f, delay + 2, 14, BACK);
+  const tT = prog(f, delay + 3, 14); // title rides in with the box: no empty white card
+  const sT = prog(f, delay + 8, 14);
   const outT = prog(f, D - 9, 9, Easing.in(Easing.cubic));
   const sweep = interpolate(f, [delay + 14, delay + 34], [-40, 140], cl);
   return (

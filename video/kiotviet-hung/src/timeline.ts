@@ -79,10 +79,10 @@ const L: Record<string, Line> = {
 const CUTS: Record<string, { at: number; src: number }[]> = {
   hook: [{ at: 0, src: 11.0 }, { at: 1.4, src: 26.9 }, { at: 2.8, src: 40.3 }, { at: 4.15, src: 48.2 }],
   intro: [{ at: 0, src: 0.2 }, { at: 3.05, src: 3.6 }] /* skips the source's own zoom-blur at src 3.27–3.57 */,
-  devices: [{ at: 0, src: 52.6 }, { at: 3.39, src: 24.9 }],
+  devices: [{ at: 0, src: 52.6 }, { at: 3.39, src: 24.4333 }] /* source's own cut (src 27.03) lands on the seam */,
   menu: [{ at: 0, src: 9.7 }],
-  pay: [{ at: 0, src: 32.6 }, { at: 4.75, src: 40.0 }],
-  invoice: [{ at: 0, src: 46.3 }],
+  pay: [{ at: 0, src: 32.6 }, { at: 4.75, src: 40.12 }] /* source cut (src 40.8) lands on 'phần mềm báo…' */,
+  invoice: [{ at: 0, src: 46.4 }] /* source cut (src 48.7) lands on 'giảm thiểu sai sót' */,
   cta: [{ at: 0, src: 52.0 }],
 };
 
