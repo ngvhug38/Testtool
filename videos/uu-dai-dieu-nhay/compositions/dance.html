@@ -1,0 +1,78 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Baloo 2";
+      src: url("assets/fonts/baloo2-800.ttf");
+      font-weight: 800;
+    }
+    @font-face {
+      font-family: "Noto Color Emoji";
+      src: url("assets/fonts/NotoColorEmoji.ttf");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Baloo 2", "Noto Color Emoji", sans-serif;
+      font-weight: 800;
+    }
+    #dance-badge {
+      position: absolute;
+      top: 320px;
+      left: 120px;
+      width: 768px;
+      display: flex;
+      justify-content: center;
+    }
+    #dance-badge-inner {
+      padding: 22px 44px 14px;
+      border-radius: 28px;
+      background: var(--accent, #e0165a);
+      color: #fff;
+      font-size: 56px;
+      line-height: 1.1;
+      text-align: center;
+      box-shadow: 0 12px 0 #8f0c3a, 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    #dance-sub {
+      display: block;
+      font-size: 36px;
+      color: #fff;
+    }
+    #dance-end {
+      position: absolute;
+      top: 1040px;
+      left: 120px;
+      width: 660px;
+      display: flex;
+      justify-content: center;
+    }
+    #dance-end-inner {
+      padding: 20px 38px 12px;
+      border-radius: 999px;
+      background: #fff;
+      color: #1b1b1f;
+      font-size: 52px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+  <div id="root" data-composition-id="dance" data-width="1080" data-height="1920">
+    <div id="dance-badge" class="clip" data-start="0" data-duration="7.2">
+      <div id="dance-badge-wob">
+        <div id="dance-badge-inner">
+          <span data-var-text="badge">🎁 ƯU ĐÃI ĐẶC BIỆT 🎁</span>
+          <span id="dance-sub" data-var-text="badgeSub">100% miễn phí, không cần mã 😆</span>
+        </div>
+      </div>
+    </div>
+    <div id="dance-end" class="clip" data-start="4.6" data-duration="2.6">
+      <div id="dance-end-inner"><span data-var-text="endLine">Chị ưng chưa ạ? 😂</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dance-badge-inner", { scale: 0, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(2.2)" }, 0.1);
+    tl.fromTo("#dance-badge-wob", { rotation: 0 }, { rotation: 3, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0.7);
+    tl.fromTo("#dance-end-inner", { scale: 0, y: 40 }, { scale: 1, y: 0, duration: 0.45, ease: "back.out(2)" }, 4.65);
+    window.__timelines["dance"] = tl;
+  </script>
+</template>
