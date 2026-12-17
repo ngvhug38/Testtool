@@ -30,3 +30,13 @@ for f in ['ph-1799-brochure.jpg', 'ph-1813-handshake2.jpg', 'ph-1815-handshake.j
 PY
 # team photo at the backdrop (IMG_9395)
 python3 -I -c "import sys;from PIL import Image,ImageOps;ImageOps.exif_transpose(Image.open(sys.argv[1])).convert('RGB').save(sys.argv[2],quality=92)" "$U/ec51546a-image.jpg" "$D/img/ph-9395-team.jpg"
+# v3: event hall + other booths (IMG_9396–9407) and em Hưng's avatar (face crop of IMG_1824)
+python3 -I - "$D/img" "$U" <<'PY'
+import sys, os
+from PIL import Image, ImageOps
+d, u = sys.argv[1], sys.argv[2]
+for src, dst in [('3472c0c4', 'ev-hall'), ('198e481b', 'bo-fully'), ('5175baba', 'bo-lau'), ('7d8fc20b', 'bo-kewpie'), ('24871f51', 'bo-eurobeer'),
+                 ('d1881286', 'bo-kalite'), ('2f5a4bd8', 'bo-unie'), ('93b8c765', 'bo-korea'), ('99794862', 'bo-merci')]:
+    ImageOps.exif_transpose(Image.open(os.path.join(u, src + '-image.jpg'))).convert('RGB').save(os.path.join(d, dst + '.jpg'), quality=92)
+im = Image.open(os.path.join(d, 'ph-1824-setup.jpg')); im.crop((925, 760, 1505, 1340)).resize((400, 400), Image.LANCZOS).save(os.path.join(d, 'hung-avatar.jpg'), quality=94)
+PY

@@ -1,6 +1,6 @@
 // SFX pinned to PICTURE action frames (global), shifted by each file's measured peak lag (frames from file start to
 // the loudest 1-frame RMS window) and one extra frame for the AAC encoder delay (~1.28f measured on the kit renders).
-import { beatF } from './timeline';
+import { beatF, boothIn, SWALLOW } from './timeline';
 import { IRIS, STEP_A, WHIP } from './Transitions';
 import { LEAK } from './Fx';
 

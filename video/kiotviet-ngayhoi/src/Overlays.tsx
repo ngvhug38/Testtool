@@ -107,7 +107,7 @@ const PhoneIcon: React.FC<{ s: number }> = ({ s }) => (
   </svg>
 );
 
-export const Outro: React.FC<{ start: number; name?: string; phone?: string; veilFrom0?: boolean; pulses?: number[] }> = ({ start, name = 'Liên hệ em Hưng KiotViet', phone = '0327 012 877', veilFrom0, pulses = [] }) => {
+export const Outro: React.FC<{ start: number; name?: string; phone?: string; veilFrom0?: boolean; pulses?: number[]; avatar?: string }> = ({ start, name = 'Liên hệ em Hưng KiotViet', phone = '0327 012 877', veilFrom0, pulses = [], avatar }) => {
   const f0 = useCurrentFrame();
   const f = f0 - start;
   // entered through the iris: the light end-card veil is already up, so the circle reveals the card itself
@@ -134,7 +134,18 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string; vei
           Phần mềm & thiết bị <span style={{ color: C.blue }}>bán hàng</span>
         </div>
         <div style={{ marginTop: 28, height: 6, width: 220 * rule, borderRadius: 3, background: `linear-gradient(90deg, ${C.sky}, ${C.blue})` }} />
-        <div style={{ marginTop: 34, fontSize: 56, fontWeight: 800, color: C.navy, opacity: nameT, transform: `translateY(${(1 - nameT) * 24}px)` }}>{name}</div>
+        {avatar ? (
+          // the face viewers have just watched consulting the chefs: the call goes to someone they have already seen
+          <div style={{ marginTop: 30, display: 'flex', alignItems: 'center', gap: 26, opacity: nameT, transform: `translateY(${(1 - nameT) * 24}px)` }}>
+            <Img src={staticFile(avatar)} style={{ width: 150, height: 150, borderRadius: 999, border: `6px solid ${C.sky}`, boxShadow: '0 12px 30px rgba(0,111,255,0.3)', transform: `scale(${0.8 + 0.2 * nameT})` }} />
+            <div style={{ textAlign: 'left' }}>
+              <div style={{ fontSize: 54, fontWeight: 900, color: C.navy, lineHeight: 1.1 }}>{name}</div>
+              <div style={{ marginTop: 8, fontSize: 36, fontWeight: 700, color: C.blue, lineHeight: 1.15 }}>người tư vấn cho các bếp trưởng</div>
+            </div>
+          </div>
+        ) : (
+          <div style={{ marginTop: 34, fontSize: 56, fontWeight: 800, color: C.navy, opacity: nameT, transform: `translateY(${(1 - nameT) * 24}px)` }}>{name}</div>
+        )}
         <div
           style={{
             position: 'relative', overflow: 'hidden', marginTop: 28, display: 'flex', alignItems: 'center', gap: 26, padding: '26px 54px 26px 30px', borderRadius: 999,
@@ -151,7 +162,7 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string; vei
         {/* Zalo QR (supplied by the user) — kept sharp and large enough to scan off a phone screen */}
         <div
           style={{
-            marginTop: 110, display: 'flex', alignItems: 'center', gap: 28, padding: 20, paddingRight: 34, borderRadius: 36, background: '#fff',
+            marginTop: avatar ? 70 : 110, display: 'flex', alignItems: 'center', gap: 28, padding: 20, paddingRight: 34, borderRadius: 36, background: '#fff',
             boxShadow: '0 18px 48px rgba(12,45,94,0.18)', opacity: Math.min(1, qrT * 1.5), transform: `translateY(${(1 - qrT) * 50}px) scale(${(0.85 + 0.15 * qrT) * (1 + 0.025 * bump)})`,
           }}
         >

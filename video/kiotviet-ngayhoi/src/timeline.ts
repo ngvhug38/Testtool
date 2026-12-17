@@ -21,15 +21,15 @@ const I = (name: string) => `img/${name}.jpg`;
 export const SHOT_LIST: Shot[] = [
   // hook opens on the chefs already at the POS screen (retention review: first frame must show the subject)
   { key: 'hook', beats: [0, 8], cuts: [{ src: V('IMG_1551'), at: 0, from: 2.6 }] },
-  // chapter 01 cut from 16 to 10 beats: the posters were the weakest stretch
-  { key: 'program', beats: [8, 12], cuts: [{ src: I('poster-speakers'), at: 8, still: true }] },
-  { key: 'sponsor', beats: [12, 18], cuts: [{ src: I('poster-sponsors'), at: 12, still: true }] },
+  // chapter 01 (v3): the hall itself, then a 3×3 wall of the other booths whose centre cell is the KiotViet team
+  { key: 'program', beats: [8, 12], cuts: [{ src: I('ev-hall'), at: 8, still: true }] },
+  { key: 'booths', beats: [12, 20], cuts: [{ src: I('ph-9395-team'), at: 12, still: true }] },
   {
     key: 'setup',
-    beats: [18, 32],
+    beats: [20, 32],
     cuts: [
-      { src: I('ph-9395-team'), at: 18, still: true, caption: 'Đội KiotViet có mặt từ sớm' },
-      { src: V('IMG_1313'), at: 22, from: 5.6 },
+      { src: I('ph-9395-team'), at: 20, still: true, caption: 'Đội KiotViet có mặt từ sớm' },
+      { src: V('IMG_1313'), at: 23, from: 5.6 },
       { src: I('ph-9392-counter'), at: 25, still: true },
       { src: I('ph-9393-set'), at: 27, still: true },
       { src: I('ph-9394-drawer'), at: 30, still: true },
@@ -39,15 +39,15 @@ export const SHOT_LIST: Shot[] = [
     key: 'visit',
     beats: [32, 64],
     cuts: [
-      { src: V('IMG_1787'), at: 32, from: 2.0, caption: 'Bếp trưởng HPC dừng chân\nở quầy KiotViet' },
-      { src: V('IMG_1787'), at: 36, from: 13.0 },
+      { src: V('IMG_1787'), at: 32, from: 1.0, caption: 'Hội trường kín người,\nbếp trưởng HPC vẫn dừng\nở quầy KiotViet' },
+      { src: V('IMG_1787'), at: 36, from: 13.0, caption: 'Đọc kỹ từng trang\ngiới thiệu' },
       { src: V('IMG_1803'), at: 40, from: 3.0, caption: 'Trò chuyện về mở quán,\nvận hành và thanh toán\nxuyên biên giới' },
-      { src: V('IMG_1723'), at: 46, from: 5.0, caption: 'Tự tay bấm thử máy POS D68' },
+      { src: V('IMG_1723'), at: 46, from: 5.0, caption: 'Khách quốc tế cũng\ntự tay bấm thử POS D68' },
       { src: V('IMG_1764'), at: 50, from: 1.0, caption: 'Vài chạm: order xong,\nthanh toán xong' },
       { src: V('IMG_1774'), at: 53, from: 6.0, caption: 'Bấm là in:\nhoá đơn, phiếu bếp' },
-      { src: V('IMG_1581'), at: 56, from: 2.0, caption: 'Tư vấn cho từng chủ quán' },
-      // payoff of the hook: the chef leans in and laughs at the POS screen
-      { src: V('IMG_1551'), at: 60, from: 13.0 },
+      { src: V('IMG_1581'), at: 56, from: 2.0, caption: 'Em Hưng tư vấn\ncho từng chủ quán' },
+      // payoff of the hook: the chef's thumbs-up at the POS (13.5–15 s); ends before the other brand's flyer (~15.5 s)
+      { src: V('IMG_1551'), at: 60, from: 13.35 },
     ],
   },
   {
@@ -82,3 +82,8 @@ export const SHOTS: Record<string, ShotT> = Object.fromEntries(
 export const TOTAL = beatF(96);
 /** shot-local frame of a beat */
 export const local = (key: string, beat: number) => beatF(beat) - SHOTS[key].from;
+
+// booth wall (Main.tsx BoothWall): cells hard-in on half-beats in a scattered order, the KiotViet centre (cell 4) on beat 16
+const ORDER = [0, 8, 2, 6, 1, 7, 3, 5];
+export const boothIn = (cell: number) => (cell === 4 ? beatF(16) : beatF(12 + 0.5 * ORDER.indexOf(cell))) - beatF(12);
+export const SWALLOW = 14;

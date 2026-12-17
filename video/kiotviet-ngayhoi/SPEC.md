@@ -141,3 +141,19 @@ Rà soát độc lập chỉ ra: 7,7s poster tĩnh ngay sau hook (đúng đoạn
 | 80–96 | 38,7–46,5s | Màn kết | SĐT và QR nảy theo phách 84/88/92; QR hiện ~5,6s |
 
 Tổng 96 phách = 46,6s. Âm lượng: −14 LUFS, limiter đỉnh −1,2 dBFS.
+
+## 9. v3 — the event around the booth (user brief: more of the event and other booths, not longer)
+Same 96 beats (46.6 s), the beat-32 drop untouched.
+
+| beats | v2 | v3 |
+|---|---|---|
+| 8–12 | speaker poster spotlight | **ev-hall** (IMG_9402, CTM Palace hall) + program info + theme line "công nghệ quản lý bếp – nhà hàng" |
+| 12–20 | sponsor reticle lock + whip | **booth wall** — video-shotcraft `panel-grid-moves` A (grid-flash-mosaic): 8 other booths hard-in on half-beats with category tags, KiotViet team lands in the centre on beat 16 ("…và một quầy không bán món nào: KiotViet mang quầy thu ngân"), centre swallows the frame (×3.06) into chapter 02 |
+| 20–32 | setup (14 beats) | setup (12 beats), card 23–27 |
+| 32–40 | 1787 @2 / @13 | 1787 @1 "Hội trường kín người…" / @13 "Đọc kỹ từng trang giới thiệu" |
+| 46 | "Tự tay bấm thử máy POS D68" | "Khách quốc tế cũng tự tay bấm thử POS D68" |
+| 51 | — | synthesized "ting ting" payment SFX (the Ting Ting prop) |
+| 56 | "Tư vấn cho từng chủ quán" | "Em Hưng tư vấn cho từng chủ quán" |
+| 60 | payoff 1551 @13.0 | @13.35: the chef's thumbs-up; ends before the other brand's "GIẢM 20%" flyer |
+| 71–80 | "Bếp trưởng thử rồi…" | "Mở quán? Chọn KiotViet." (the standee slogan closes the hook loop) |
+| CTA | name line | em Hưng's face (crop of IMG_1824) + "người tư vấn cho các bếp trưởng" |
