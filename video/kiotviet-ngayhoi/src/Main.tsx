@@ -19,8 +19,8 @@ const prog = (f: number, a: number, d: number, e = OUT) => interpolate(f, [a, a 
 
 // ---------- pieces ----------
 type Piece = { key: string; i: number; src: string; still?: boolean; srcFrom: number; from: number; dur: number; inFx: Fx; outFx: Fx };
-const SEAM_IN: Record<string, Fx> = { 'setup:0': 'whipL', 'visit:1': 'focus', 'visit:5': 'focus', 'cta:0': 'iris' };
-const SEAM_OUT: Record<string, Fx> = { 'sponsor:0': 'whipL', 'visit:0': 'focus', 'visit:4': 'focus', 'thanks:0': 'iris' };
+const SEAM_IN: Record<string, Fx> = { 'setup:0': 'whipL', 'visit:2': 'focus', 'visit:6': 'focus', 'cta:0': 'iris' };
+const SEAM_OUT: Record<string, Fx> = { 'sponsor:0': 'whipL', 'visit:1': 'focus', 'visit:5': 'focus', 'thanks:0': 'iris' };
 const EXTRA: Record<Fx, number> = { none: 0, whipL: WHIP, whipR: WHIP, focus: FOCUS_OVERLAP, iris: IRIS.grow };
 const PIECES: Piece[] = SHOT_LIST.flatMap((s) =>
   SHOTS[s.key].cutsF.map((c, i) => ({
@@ -53,13 +53,14 @@ const SponsorWall: React.FC = () => {
     <AbsoluteFill style={{ background: C.navyDeep, overflow: 'hidden' }}>
       <Img src={staticFile('img/poster-sponsors.jpg')} style={{ position: 'absolute', inset: -80, width: 1240, height: 2080, objectFit: 'cover', filter: 'blur(40px) brightness(0.55)' }} />
       <AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: `${cx}px ${cy}px` }}>
-        <Img src={staticFile('img/poster-sponsors.jpg')} style={{ position: 'absolute', left: 0, top: SPONSOR.top, width: 1080, height: 1080, boxShadow: '0 30px 80px rgba(0,0,0,0.5)' }} />
+        <Img src={staticFile('img/poster-sponsors.jpg')} style={{ position: 'absolute', left: 0, top: SPONSOR.top, width: 1080, height: 1080, boxShadow: '0 30px 80px rgba(0,0,0,0.5)', filter: 'brightness(0.86) sepia(0.08)' }} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
 };
 
 const PROGRAM = { top: 330, w: 1147, h: 860 };
+const SPONSOR_LOCK = 38; // shot-local: fly-in from 6, bite at 38, label holds ~1.6 s to the whip
 const PieceBody: React.FC<{ p: Piece; music: boolean }> = ({ p, music }) => {
   const f = useCurrentFrame();
   switch (p.key) {
@@ -75,7 +76,7 @@ const PieceBody: React.FC<{ p: Piece; music: boolean }> = ({ p, music }) => {
       return (
         <>
           <SponsorWall />
-          <ReticleLock {...SPONSOR.logo} flyIn={local('sponsor', 20) - 32} lock={local('sponsor', 20)} label="Nhà tài trợ đồng hành" />
+          <ReticleLock {...SPONSOR.logo} flyIn={SPONSOR_LOCK - 32} lock={SPONSOR_LOCK} label="Nhà tài trợ đồng hành" />
         </>
       );
     case 'rush':
@@ -87,17 +88,24 @@ const PieceBody: React.FC<{ p: Piece; music: boolean }> = ({ p, music }) => {
         </AbsoluteFill>
       );
     case 'thanks':
-      return <FreezeAnnotate src={p.src} ex={601} ey={809} rx={200} ry={160} text={'Cảm ơn các bếp trưởng\nđã ghé KiotViet!'} fadeAt={p.dur - IRIS.pulse - 8} />;
+      return <FreezeAnnotate src={p.src} ex={601} ey={809} rx={200} ry={160} text={'Bếp trưởng thử rồi.\nĐến lượt quán của bạn ↓'} sub="Cảm ơn các bếp trưởng HPC đã ghé!" fadeAt={p.dur - 6} />;
     case 'cta':
       return (
         <>
           <AbsoluteFill style={{ filter: 'blur(16px)' }}>
             <Still src={p.src} zoomTo={1.06} />
           </AbsoluteFill>
-          <Outro start={6} veilFrom0 />
+          <Outro start={6} veilFrom0 pulses={[84, 88, 92].map((b) => g(b) - g(80))} />
           <IrisRing />
         </>
       );
+    case 'setup':
+      return p.src.includes('9393') ? (
+        <>
+          <Still src={p.src} />
+          <StandeeRing />
+        </>
+      ) : p.still ? <Still src={p.src} /> : <Clip p={p} music={music} />;
     default:
       return p.still ? <Still src={p.src} /> : <Clip p={p} music={music} />;
   }
@@ -113,14 +121,54 @@ const PieceWrap: React.FC<{ p: Piece; music: boolean }> = ({ p, music }) => {
 };
 
 // ---------- overlays ----------
+// ring on the "Thanh toán xuyên biên giới" standee in the set photo: it plants what the chefs talk about later
+const StandeeRing: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = prog(f, 4, 12, BACK);
+  const beat = (x: number) => Math.max(0, 1 - Math.abs(x) / 6);
+  const pulse = beat(f - (g(28) - g(27))) + beat(f - (g(29) - g(27)));
+  return (
+    <div
+      style={{
+        position: 'absolute', left: 196, top: 700, width: 420, height: 370, borderRadius: 48, border: `8px solid ${C.sky}`,
+        boxShadow: `0 0 ${24 + 30 * pulse}px rgba(0,178,255,${0.5 + 0.4 * pulse}), inset 0 0 24px rgba(0,178,255,0.35)`,
+        opacity: Math.min(1, t * 1.5), transform: `scale(${(0.85 + 0.15 * t) * (1 + 0.03 * pulse)})`,
+      }}
+    />
+  );
+};
+
+// payoff of the hook: the chef laughing at the POS screen
+const Payoff: React.FC = () => {
+  const f = useCurrentFrame();
+  const { durationInFrames: D } = useVideoConfig();
+  const t = prog(f, 3, 12, BACK);
+  const o = 1 - prog(f, D - 5, 5);
+  return (
+    <div style={{ position: 'absolute', left: 64, right: 124, top: 1230, display: 'flex', justifyContent: 'center', fontFamily: FONT, opacity: o }}>
+      <div
+        style={{
+          textAlign: 'center', padding: '16px 34px 22px', borderRadius: 28, background: `linear-gradient(135deg, ${C.sky}, ${C.blue})`, color: '#fff', fontSize: 60,
+          lineHeight: 1.15, fontWeight: 900, whiteSpace: 'nowrap', transform: `scale(${0.75 + 0.25 * t})`, opacity: Math.min(1, t * 1.5), boxShadow: '0 22px 50px rgba(0,111,255,0.45)',
+        }}
+      >
+        Đây là thứ các bếp trưởng
+        <br />
+        đã thử!
+      </div>
+    </div>
+  );
+};
+
 const HookText: React.FC = () => {
   const f = useCurrentFrame();
   const { durationInFrames: D } = useVideoConfig();
-  const a = prog(f, 4, 14);
-  const b = prog(f, beatF(2), 14, BACK);
-  const c = prog(f, beatF(4), 16);
-  const shake = f >= beatF(2) && f < beatF(2) + 8 ? Math.sin((f - beatF(2)) * 2.6) * (8 - (f - beatF(2))) * 1.6 : 0;
-  const bob = f > beatF(4) + 16 ? Math.sin((f - beatF(4) - 16) * 0.35) * 8 : 0;
+  const CHIP = 6, SUB = 22;
+  const a = prog(f, 0, 6);
+  const b = prog(f, CHIP, 12, BACK);
+  const c = prog(f, SUB, 12);
+  const shake = f >= CHIP && f < CHIP + 8 ? Math.sin((f - CHIP) * 2.6) * (8 - (f - CHIP)) * 1.6 : 0;
+  const bob = f > SUB + 16 ? Math.sin((f - SUB - 16) * 0.35) * 8 : 0;
   const outT = prog(f, D - 24, 8, Easing.in(Easing.cubic));
   return (
     <AbsoluteFill style={{ fontFamily: FONT, opacity: 1 - outT }}>
@@ -134,7 +182,7 @@ const HookText: React.FC = () => {
             opacity: Math.min(1, b * 1.6), transform: `translateX(${shake}px) scale(${0.7 + 0.3 * b}) rotate(${(1 - b) * -4}deg)`, transformOrigin: 'left center',
           }}
         >
-          Đừng mở quán mới
+          đừng mở quán mới
         </div>
         <div style={{ marginTop: 22, fontSize: 60, lineHeight: 1.2, fontWeight: 900, color: '#fff', opacity: c, transform: `translateY(${(1 - c) * 24 + bob}px)`, textShadow: '0 4px 18px rgba(0,0,0,0.45)' }}>
           khi chưa xem các bếp trưởng
@@ -149,9 +197,8 @@ const HookText: React.FC = () => {
 const ProgramInfo: React.FC = () => {
   const f = useCurrentFrame();
   const { durationInFrames: D } = useVideoConfig();
-  const t = prog(f, 0, 16);
-  const d = prog(f, 6, 14);
-  const chip = prog(f, 12, 14, BACK);
+  const t = prog(f, 0, 10);
+  const d = prog(f, 3, 10);
   const outT = prog(f, D - 8, 8, Easing.in(Easing.cubic));
   return (
     <div style={{ position: 'absolute', left: 64, right: 40, top: PROGRAM.top + PROGRAM.h + 26, fontFamily: FONT, opacity: 1 - outT }}>
@@ -159,14 +206,6 @@ const ProgramInfo: React.FC = () => {
         Ngày hội Đầu bếp Hà Nội <span style={{ color: C.sky }}>lần 4</span>
       </div>
       <div style={{ marginTop: 10, fontSize: 48, fontWeight: 700, color: 'rgba(255,255,255,0.9)', opacity: d, transform: `translateY(${(1 - d) * 16}px)` }}>17/12/2026 · CTM Palace, Hà Nội</div>
-      <div
-        style={{
-          display: 'inline-block', marginTop: 16, padding: '8px 22px 12px', borderRadius: 999, background: `linear-gradient(135deg, ${C.sky}, ${C.blue})`, color: '#fff',
-          fontSize: 40, fontWeight: 800, opacity: Math.min(1, chip * 1.5), transform: `scale(${0.8 + 0.2 * chip})`, transformOrigin: 'left center',
-        }}
-      >
-        Công nghệ quản lý bếp – nhà hàng
-      </div>
     </div>
   );
 };
@@ -178,15 +217,26 @@ const RushCaption: React.FC = () => {
   const o = 1 - prog(f, D - 4, 4);
   return (
     <div style={{ position: 'absolute', left: 64, right: 124, top: 1270, display: 'flex', justifyContent: 'center', fontFamily: FONT, opacity: o }}>
-      <div style={{ padding: '14px 30px 18px', borderRadius: 24, background: C.orange, color: '#fff', fontSize: 60, fontWeight: 900, transform: `scale(${0.8 + 0.2 * t})`, opacity: Math.min(1, t * 1.5), boxShadow: '0 14px 36px rgba(255,138,0,0.4)' }}>
-        Gian hàng luôn kín khách
+      <div style={{ padding: '14px 30px 18px', borderRadius: 24, background: C.orange, color: '#fff', fontSize: 60, lineHeight: 1.2, fontWeight: 900, textAlign: 'center', whiteSpace: 'pre-line', transform: `scale(${0.8 + 0.2 * t})`, opacity: Math.min(1, t * 1.5), boxShadow: '0 14px 36px rgba(255,138,0,0.4)' }}>
+        {'Người ghé, người hỏi,\nngười thử'}
       </div>
     </div>
   );
 };
 
 const g = (beat: number) => beatF(beat);
-const visitCaptions = SHOTS.visit.cutsF.map((c, i) => ({ text: c.caption ?? '', from: c.f + (i === 0 ? 40 : 6), to: c.f + c.d - 2 }));
+// a caption runs until the next captioned cut (IMG_1787 spans two cuts under one line)
+const vc = SHOTS.visit.cutsF;
+const visitCaptions = vc
+  .map((c, i) => ({ c, i }))
+  .filter(({ c }) => c.caption)
+  .map(({ c, i }) => {
+    let j = i + 1;
+    while (j < vc.length && !vc[j].caption && vc[j].src === c.src) j++;
+    const end = j < vc.length ? vc[j].f : SHOTS.visit.dur;
+    return { text: c.caption ?? '', from: c.f + (i === 0 ? 34 : 6), to: end - 2 };
+  });
+const PAYOFF = vc[vc.length - 1];
 
 // ---------- main ----------
 export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true, music = true }) => {
@@ -205,17 +255,21 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
         <Sequence from={0} durationInFrames={g(8)} name="hook-text">
           <HookText />
         </Sequence>
-        <Sequence from={g(8) + 48} durationInFrames={g(16) - g(8) - 48} name="program-info">
+        <Sequence from={g(8) + 22} durationInFrames={g(12) - g(8) - 22} name="program-info">
           <ProgramInfo />
         </Sequence>
-        <Sequence from={g(24) + 36} durationInFrames={g(32) - g(24) - 38} name="setup-card">
-          <FeatureCard n={2} title="Từ sáng sớm, quầy đã sẵn sàng" top={318} delay={0}>
+        <Sequence from={g(18) + WHIP + 4} durationInFrames={g(22) - g(18) - WHIP - 6} name="team-caption">
+          <Captions items={[{ text: SHOTS.setup.cutsF[0].caption ?? '', from: 0, to: 999 }]} />
+        </Sequence>
+        {/* the card lives over IMG_1313 + the counter photo and clears before the set photo, whose standee gets the ring */}
+        <Sequence from={g(22)} durationInFrames={g(27) - g(22)} name="setup-card">
+          <FeatureCard n={2} title={'Một quầy thu ngân thật,\nchờ bếp trưởng thử'} top={318} delay={0}>
             <DeviceChips
               items={[
-                { label: 'Máy POS D68', at: g(27) - g(24) - 36 },
-                { label: 'Máy in hoá đơn KV804', at: g(28) - g(24) - 36 },
-                { label: 'Màn hình QR & VietQR', at: g(29) - g(24) - 36 },
-                { label: 'Két tiền', at: g(30) - g(24) - 36 },
+                { label: 'Máy POS D68', at: 8 },
+                { label: 'Máy in hoá đơn KV804', at: 14 },
+                { label: 'Màn hình QR & VietQR', at: 20 },
+                { label: 'Két tiền', at: 26 },
               ]}
             />
           </FeatureCard>
@@ -223,17 +277,20 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
         <Sequence from={SHOTS.visit.from} durationInFrames={SHOTS.visit.dur} name="visit-captions">
           <Captions items={visitCaptions} />
         </Sequence>
+        <Sequence from={SHOTS.visit.from + PAYOFF.f} durationInFrames={PAYOFF.d} name="payoff">
+          <Payoff />
+        </Sequence>
         <Sequence from={SHOTS.rush.from + 4} durationInFrames={SHOTS.rush.dur - 4} name="rush-caption">
           <RushCaption />
         </Sequence>
-        <Sequence from={g(8)} durationInFrames={g(24) + WHIP - g(8)} name="ch01">
-          <ChapterLabel n="01" title="Chương trình" reveal={STEP_A.end - STEP_A.lead - 2} demote={42} />
+        <Sequence from={g(8)} durationInFrames={g(18) + WHIP - g(8)} name="ch01">
+          <ChapterLabel n="01" title="Chương trình" reveal={STEP_A.end - STEP_A.lead - 2} demote={30} />
         </Sequence>
-        <Sequence from={g(24)} durationInFrames={g(32) - g(24)} name="ch02">
-          <ChapterLabel n="02" title="Chuẩn bị" reveal={WHIP} demote={WHIP + 14} />
+        <Sequence from={g(18)} durationInFrames={g(32) - g(18)} name="ch02">
+          <ChapterLabel n="02" title="Chuẩn bị" reveal={WHIP} demote={WHIP + 16} cy={470} />
         </Sequence>
-        <Sequence from={g(32)} durationInFrames={g(64) - g(32)} name="ch03">
-          <ChapterLabel n="03" title="Khách ghé thăm" reveal={6} demote={30} />
+        <Sequence from={g(32)} durationInFrames={g(60) - g(32)} name="ch03">
+          <ChapterLabel n="03" title="Khách ghé thăm" reveal={6} demote={28} cy={1090} />
         </Sequence>
         <Sequence from={g(80) - IRIS.pulse} durationInFrames={IRIS.pulse} name="iris-anchor">
           <IrisAnchor />

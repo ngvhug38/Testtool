@@ -19,16 +19,19 @@ const V = (name: string) => `footage/${name}.mp4`;
 const I = (name: string) => `img/${name}.jpg`;
 
 export const SHOT_LIST: Shot[] = [
-  { key: 'hook', beats: [0, 8], cuts: [{ src: V('IMG_1551'), at: 0, from: 0.3 }] },
-  { key: 'program', beats: [8, 16], cuts: [{ src: I('poster-speakers'), at: 8, still: true }] },
-  { key: 'sponsor', beats: [16, 24], cuts: [{ src: I('poster-sponsors'), at: 16, still: true }] },
+  // hook opens on the chefs already at the POS screen (retention review: first frame must show the subject)
+  { key: 'hook', beats: [0, 8], cuts: [{ src: V('IMG_1551'), at: 0, from: 2.6 }] },
+  // chapter 01 cut from 16 to 10 beats: the posters were the weakest stretch
+  { key: 'program', beats: [8, 12], cuts: [{ src: I('poster-speakers'), at: 8, still: true }] },
+  { key: 'sponsor', beats: [12, 18], cuts: [{ src: I('poster-sponsors'), at: 12, still: true }] },
   {
     key: 'setup',
-    beats: [24, 32],
+    beats: [18, 32],
     cuts: [
-      { src: V('IMG_1313'), at: 24, from: 5.6 },
-      { src: I('ph-9392-counter'), at: 26, still: true },
-      { src: I('ph-9393-set'), at: 28, still: true },
+      { src: I('ph-9395-team'), at: 18, still: true, caption: 'Đội KiotViet có mặt từ sớm' },
+      { src: V('IMG_1313'), at: 22, from: 5.6 },
+      { src: I('ph-9392-counter'), at: 25, still: true },
+      { src: I('ph-9393-set'), at: 27, still: true },
       { src: I('ph-9394-drawer'), at: 30, still: true },
     ],
   },
@@ -36,28 +39,31 @@ export const SHOT_LIST: Shot[] = [
     key: 'visit',
     beats: [32, 64],
     cuts: [
-      { src: V('IMG_1787'), at: 32, from: 2.0, caption: 'Các bếp trưởng IIPC ghé thăm' },
-      { src: V('IMG_1803'), at: 40, from: 3.0, caption: 'Trò chuyện về mở quán,\nvận hành bếp' },
-      { src: V('IMG_1723'), at: 46, from: 5.0, caption: 'Trải nghiệm tận tay\nmáy bán hàng KiotViet' },
-      { src: V('IMG_1764'), at: 52, from: 1.0, caption: 'Order, thanh toán\nvài chạm' },
-      { src: V('IMG_1774'), at: 56, from: 6.0, caption: 'Hoá đơn, phiếu bếp in ngay' },
-      { src: V('IMG_1581'), at: 60, from: 2.0, caption: 'Tư vấn cho từng chủ quán' },
+      { src: V('IMG_1787'), at: 32, from: 2.0, caption: 'Bếp trưởng HPC dừng chân\nở quầy KiotViet' },
+      { src: V('IMG_1787'), at: 36, from: 13.0 },
+      { src: V('IMG_1803'), at: 40, from: 3.0, caption: 'Trò chuyện về mở quán,\nvận hành và thanh toán\nxuyên biên giới' },
+      { src: V('IMG_1723'), at: 46, from: 5.0, caption: 'Tự tay bấm thử máy POS D68' },
+      { src: V('IMG_1764'), at: 50, from: 1.0, caption: 'Vài chạm: order xong,\nthanh toán xong' },
+      { src: V('IMG_1774'), at: 53, from: 6.0, caption: 'Bấm là in:\nhoá đơn, phiếu bếp' },
+      { src: V('IMG_1581'), at: 56, from: 2.0, caption: 'Tư vấn cho từng chủ quán' },
+      // payoff of the hook: the chef leans in and laughs at the POS screen
+      { src: V('IMG_1551'), at: 60, from: 13.0 },
     ],
   },
   {
-    // beat-cut-accelerando: intervals shrink 3 → 2 → 1 → ½ → ½ beats, then the final cut lands on the payoff
+    // beat-cut-accelerando: intervals shrink 3 → 2 → 1 → ½ → ½ beats, then the final cut lands on the payoff photo
     key: 'rush',
     beats: [64, 71],
     cuts: [
       { src: V('IMG_1732'), at: 64, from: 2.2 },
-      { src: V('IMG_1787'), at: 67, from: 18.0 },
+      { src: V('IMG_1774'), at: 67, from: 1.0 },
       { src: I('ph-1799-brochure'), at: 69, still: true },
       { src: V('IMG_1581'), at: 70, from: 7.0 },
       { src: V('IMG_1803'), at: 70.5, from: 10.0 },
     ],
   },
   { key: 'thanks', beats: [71, 80], cuts: [{ src: I('ph-1813-handshake2'), at: 71, still: true }] },
-  { key: 'cta', beats: [80, 100], cuts: [{ src: I('ph-1824-setup'), at: 80, still: true }] },
+  { key: 'cta', beats: [80, 96], cuts: [{ src: I('ph-1824-setup'), at: 80, still: true }] },
 ];
 
 export type ShotT = Shot & { from: number; dur: number; cutsF: (Cut & { f: number; d: number })[] };
@@ -73,6 +79,6 @@ export const SHOTS: Record<string, ShotT> = Object.fromEntries(
     return [s.key, { ...s, from, dur: to - from, cutsF }];
   }),
 );
-export const TOTAL = beatF(100);
+export const TOTAL = beatF(96);
 /** shot-local frame of a beat */
 export const local = (key: string, beat: number) => beatF(beat) - SHOTS[key].from;

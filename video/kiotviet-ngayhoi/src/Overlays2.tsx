@@ -94,13 +94,14 @@ const chip = (it: { label: string }, t: number, lit: number) => (
 );
 
 // ---------- burned-in captions (phrase level, above the platform UI zone) ----------
-export const Captions: React.FC<{ items: { text: string; from: number; to: number }[]; top?: number }> = ({ items, top = 1270 }) => {
+// bottom-anchored at y 1420 so 3-line captions stay inside the safe zone
+export const Captions: React.FC<{ items: { text: string; from: number; to: number }[]; bottom?: number }> = ({ items, bottom = 1420 }) => {
   const f = useCurrentFrame();
   const cur = items.find((c) => f >= c.from && f < c.to);
   if (!cur) return null;
   const t = prog(f, cur.from, 6);
   return (
-    <div style={{ position: 'absolute', left: 64, right: 124, top, display: 'flex', justifyContent: 'center', fontFamily: FONT }}>
+    <div style={{ position: 'absolute', left: 64, right: 124, bottom: 1920 - bottom, display: 'flex', justifyContent: 'center', fontFamily: FONT }}>
       <div
         style={{
           maxWidth: '100%', textAlign: 'center', textWrap: 'balance', padding: '14px 28px 18px', borderRadius: 24, background: 'rgba(10,26,51,0.78)',

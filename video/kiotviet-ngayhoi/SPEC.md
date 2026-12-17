@@ -13,7 +13,7 @@ Chế độ video-shotcraft: Cùng sáng tạo (người dùng chọn). Nhạc n
 | Mục | Đề xuất của Agent | Căn cứ |
 |---|---|---|
 | Định vị | KiotViet: phần mềm và thiết bị quản lý bán hàng, **nhà tài trợ** Ngày hội Đầu bếp Hà Nội lần 4 | Poster nhà tài trợ (IMG_9390) có logo KiotViet; áo, tờ rơi "Mở quán – chọn KiotViet" |
-| Chương trình | Ngày hội Đầu bếp Hà Nội lần 4 · 17/12/2026 · CTM Palace, 131 Nguyễn Phong Sắc · chủ đề "Cầu nối nguồn nhân lực đầu bếp và giải pháp công nghệ quản lý bếp – nhà hàng" · IIPC & HANTA tổ chức | Poster IMG_9390, IMG_9391 |
+| Chương trình | Ngày hội Đầu bếp Hà Nội lần 4 · 17/12/2026 · CTM Palace, 131 Nguyễn Phong Sắc · chủ đề "Cầu nối nguồn nhân lực đầu bếp và giải pháp công nghệ quản lý bếp – nhà hàng" · HPC & HANTA tổ chức | Poster IMG_9390, IMG_9391 |
 | Người xem | Chủ quán, bếp trưởng, quản lý nhà hàng (F&B) ở Hà Nội | Chủ đề sự kiện và khách ghé gian hàng |
 | Mục đích video | Recap kể chuyện trên Reels/TikTok/Shorts: KiotViet có mặt, sẵn sàng, được giới đầu bếp quan tâm → liên hệ | Yêu cầu người dùng |
 | Mạch truyện (đã chốt) | Thông tin chương trình → Set up thiết bị → Khách/đầu bếp ghé thăm → CTA | Yêu cầu người dùng |
@@ -30,7 +30,7 @@ Chế độ video-shotcraft: Cùng sáng tạo (người dùng chọn). Nhạc n
 | Recap kể chuyện, 4 chương | Người dùng | Thứ tự cảnh, chữ | Mỗi chương mở bằng 1 nhãn chương nhỏ (01 Chương trình · 02 Chuẩn bị · 03 Khách ghé thăm) để người xem thấy mạch truyện | — |
 | Thông tin chương trình | 2 poster | Cảnh mở | Pan/zoom trên poster diễn giả → tường nhà tài trợ, khoá vào logo KiotViet | — |
 | Set up thiết bị | IMG_1313, IMG_1824 | Chương 2 | Cảnh nhân viên xếp máy + các chip thiết bị lần lượt hiện | — |
-| Khách / đầu bếp ghé thăm | 9 clip + 3 ảnh | Chương 3 (dài nhất) | Theo thứ tự: bắt tay → bếp trưởng IIPC → demo tận tay → in hoá đơn → tư vấn | — |
+| Khách / đầu bếp ghé thăm | 9 clip + 3 ảnh | Chương 3 (dài nhất) | Theo thứ tự: bắt tay → bếp trưởng HPC → demo tận tay → in hoá đơn → tư vấn | — |
 | CTA ở dưới video | Người dùng | Màn kết | **Cần làm rõ** (câu hỏi 2) | ✔ |
 | Bộ chữ, logo KiotViet | Bộ kit đã tìm thấy | Mọi lớp chữ | Dùng nguyên bộ kit, **bỏ qua vòng styleframe** (skill cho phép khi đã có quy chuẩn thương hiệu) | ✔ |
 | Chuyển cảnh mượt | video-shotcraft | Ranh giới cảnh | Chọn ở vòng 2 (ghép cảnh – hiệu ứng) từ Gallery | vòng 2 |
@@ -54,7 +54,7 @@ Chỗ yếu chung mà bộ chấm chỉ ra: thiếu "cái giá phải trả" (st
 | Hook | 0–3s | IMG_1551: bếp trưởng bắt tay dưới backdrop "Ngày hội Đầu bếp Hà Nội" | Hook A hoặc B |
 | 01 Chương trình | 3–9s | Poster diễn giả (IMG_9391) zoom chậm → tường nhà tài trợ (IMG_9390), khoá vào logo KiotViet | "Ngày hội Đầu bếp Hà Nội lần 4" · "17/12 · CTM Palace" · chip chủ đề "Công nghệ quản lý bếp – nhà hàng" · "KiotViet – nhà tài trợ đồng hành" |
 | 02 Chuẩn bị | 9–15s | IMG_1313 (xếp máy) → ảnh IMG_1824 (quầy đã dựng xong) | "Từ sáng sớm, quầy đã sẵn sàng" + chip: Máy POS D68 · Máy in hoá đơn · Màn hình QR · Loa báo thanh toán KV66 |
-| 03 Ghé thăm (a) | 15–22s | IMG_1787 (bếp trưởng IIPC) → IMG_1803 (bếp trưởng TBV) | "Các bếp trưởng ghé thăm" · "Trò chuyện chuyện mở quán, vận hành bếp" |
+| 03 Ghé thăm (a) | 15–22s | IMG_1787 (bếp trưởng HPC) → IMG_1803 (bếp trưởng TBV) | "Các bếp trưởng ghé thăm" · "Trò chuyện chuyện mở quán, vận hành bếp" |
 | 03 Ghé thăm (b) | 22–31s | IMG_1723 → IMG_1764 → IMG_1774 | "Trải nghiệm tận tay" · "Order, thanh toán vài chạm" · "Hoá đơn, phiếu bếp in ngay" |
 | 03 Ghé thăm (c) | 31–35s | IMG_1581 → ảnh IMG_1799 | "Tư vấn cho từng chủ quán" |
 | Payoff | 35–37s | Ảnh IMG_1813 (bắt tay) | "Cảm ơn các bếp trưởng đã ghé KiotViet!" |
@@ -95,7 +95,7 @@ Nhạc: `bgm-tech-house.mp3`, phát từ giây 0. Lưới nhịp: 124 BPM, 1 ph�
 | 5 | 6 | 11,6s | — | whip-pan + nhãn **02 · Chuẩn bị** | — | whoosh |
 | 6 | 6–8 | 11,6–15,5s | IMG_1313 (xếp máy) → ảnh IMG_1824 (quầy xong, ô 7) | list-reveal | "Từ sáng sớm, quầy đã sẵn sàng" + chip ✓ Máy POS D68 · ✓ Máy in hoá đơn · ✓ Màn hình QR · ✓ Loa báo thanh toán KV66 | pop mỗi chip |
 | 7 | 8 | **15,5s DROP** | — | light-leak-burn + nhãn **03 · Khách ghé thăm** | — | impact |
-| 8 | 8–10 | 15,5–19,4s | IMG_1787 (bếp trưởng IIPC) | beat-cut (2 cắt) | "Các bếp trưởng IIPC ghé thăm" | — |
+| 8 | 8–10 | 15,5–19,4s | IMG_1787 (bếp trưởng HPC) | beat-cut (2 cắt) | "Các bếp trưởng HPC ghé thăm" | — |
 | 9 | 10–11,5 | 19,4–22,3s | IMG_1803 (bếp trưởng TBV) | focus-handoff vào | "Trò chuyện chuyện mở quán, vận hành bếp" | swoosh |
 | 10 | 11,5–13 | 22,3–25,2s | IMG_1723 (đầu bếp nước ngoài thử máy) | beat-cut | "Trải nghiệm tận tay máy bán hàng" | — |
 | 11 | 13–14 | 25,2–27,1s | IMG_1764 (chạm màn hình) | beat-cut | "Order, thanh toán vài chạm" | tick |
@@ -119,3 +119,25 @@ Tiếng hiện trường giữ ở mức nền thấp (−18 dB dưới nhạc),
 - Nhạc: BGM âm lượng 0,34, tắt dần 1,5s cuối; tiếng hiện trường 0,55 ở hook, 0,12 sau đó. Bản không nhạc: tiếng hiện trường ×2 + SFX.
 - Tổng: 100 phách = 1452f = 48,4s.
 - Sau rà soát độc lập: sửa nhãn "Nhà tài trợ đồng hành" bị lệch khỏi khung; bỏ backdrop-filter ở màn kết (gây khung đen 1 frame khi mở iris); huy hiệu iris trùng tâm logo màn kết; đoạn cắt nhanh dùng cảnh đông khách (IMG_1787, 1581, 1803) thay ảnh trùng; chữ phụ ≥40px, chip 44px; QR 400px; chuẩn hoá âm lượng −14 LUFS, đỉnh −1,1 dBFS.
+
+
+## 8. Bản 2 — sau góp ý của người dùng và rà soát giữ chân người xem (độc lập)
+Người dùng: nhóm đầu bếp là **HPC** (không phải IIPC); câu "Trò chuyện về mở quán, vận hành và thanh toán xuyên biên giới"; gửi thêm ảnh team trước backdrop (IMG_9395).
+Rà soát độc lập chỉ ra: 7,7s poster tĩnh ngay sau hook (đúng đoạn nhạc nhẹ nhất), hook không được trả lời, đoạn cuối phẳng. Đã sửa (giữ nguyên thứ tự 4 chương và drop nhạc ở phách 32):
+
+| Phách | Thời gian | Cảnh | Thay đổi |
+|---|---|---|---|
+| 0–8 | 0–3,9s | IMG_1551 từ giây 2,6 (bếp trưởng đã đứng trước POS) | Chữ hook hiện đủ trong ~1s |
+| 8–12 | 3,9–5,8s | Poster diễn giả | Rút từ 8 xuống 4 phách |
+| 12–18 | 5,8–8,7s | Tường nhà tài trợ | Khoá logo ở frame 38, giữ ~1,6s |
+| 18–22 | 8,7–10,7s | **Ảnh team IMG_9395** | Mở chương 02, "Đội KiotViet có mặt từ sớm" |
+| 22–27 | 10,7–13,1s | IMG_1313 → ảnh quầy | Thẻ "Một quầy thu ngân thật, chờ bếp trưởng thử" + 4 chip |
+| 27–30 | 13,1–14,5s | Ảnh set | Vòng sáng quanh standee "Thanh toán xuyên biên giới" (gài trước cho câu trò chuyện ở phách 40) |
+| 32–40 | 15,5–19,4s | IMG_1787 (2 cắt) | "Bếp trưởng HPC dừng chân ở quầy KiotViet" |
+| 46–60 | | 1723 · 1764 · 1774 · 1581 | Chữ mới: "Tự tay bấm thử máy POS D68" · "Vài chạm: order xong, thanh toán xong" · "Bấm là in: hoá đơn, phiếu bếp" |
+| 60–64 | 29–31s | **IMG_1551 giây 13** (bếp trưởng cười trước màn hình POS) | Trả lời hook: "Đây là thứ các bếp trưởng đã thử!" |
+| 64–71 | | Cắt nhanh dần (1732 · 1774 · ảnh 1799 · 1581 · 1803) | "Người ghé, người hỏi, người thử" (bỏ câu "luôn kín khách" vì không chứng minh được) |
+| 71–80 | 34,4–38,7s | Ảnh bắt tay, **ảnh vẫn đẩy chậm** (không đứng hình) | Câu cầu nối "Bếp trưởng thử rồi. Đến lượt quán của bạn ↓" + "Cảm ơn các bếp trưởng HPC đã ghé!" |
+| 80–96 | 38,7–46,5s | Màn kết | SĐT và QR nảy theo phách 84/88/92; QR hiện ~5,6s |
+
+Tổng 96 phách = 46,6s. Âm lượng: −14 LUFS, limiter đỉnh −1,2 dBFS.

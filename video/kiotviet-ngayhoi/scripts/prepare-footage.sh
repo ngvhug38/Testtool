@@ -28,3 +28,5 @@ for f in ['ph-1799-brochure.jpg', 'ph-1813-handshake2.jpg', 'ph-1815-handshake.j
     out = p.rsplit('.', 1)[0] + '.jpg'; im.save(out, quality=92)
     if out != p: os.remove(p)
 PY
+# team photo at the backdrop (IMG_9395)
+python3 -I -c "import sys;from PIL import Image,ImageOps;ImageOps.exif_transpose(Image.open(sys.argv[1])).convert('RGB').save(sys.argv[2],quality=92)" "$U/ec51546a-image.jpg" "$D/img/ph-9395-team.jpg"

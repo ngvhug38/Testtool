@@ -28,7 +28,7 @@ export const SlowPushIn: React.FC<{ children: React.ReactNode; dur: number }> = 
 // transform-origin left. Adapted: two-line chapter title (number + name) in Be Vietnam Pro; a navy scrim behind the
 // big title (it sits on footage, not on a blank page) that clears as the title demotes; the label settles into a
 // white pill so it stays readable on any shot. Final effective size: title 100×0.36 = 36px (≥32px, Q11).
-export const ChapterLabel: React.FC<{ n: string; title: string; reveal?: number; demote?: number }> = ({ n, title, reveal = 0, demote = 32 }) => {
+export const ChapterLabel: React.FC<{ n: string; title: string; reveal?: number; demote?: number; cy?: number }> = ({ n, title, reveal = 0, demote = 32, cy = 900 }) => {
   const f = useCurrentFrame();
   const { durationInFrames: D } = useVideoConfig();
   const out = interpolate(f, [D - 8, D], [1, 0], cl);
@@ -39,7 +39,7 @@ export const ChapterLabel: React.FC<{ n: string; title: string; reveal?: number;
   // big block is ~ 760×250; centre it at (540, 900), land its top-left at (64, 214)
   const BW = Math.max(title.length * 58, 300) + 88, BH = 250;
   const x = interpolate(dem, [0, 1], [540 - BW / 2, 64]);
-  const y = interpolate(dem, [0, 1], [900 - BH / 2, 214]);
+  const y = interpolate(dem, [0, 1], [cy - BH / 2, 214]);
   const pill = interpolate(dem, [0.55, 1], [0, 1], cl);
   const txt = interpolateColors(pill, [0, 1], ['#FFFFFF', C.navy]);
   return (
@@ -215,20 +215,23 @@ export const CutShutter: React.FC = () => {
 // ───────────────────────── speed-ramp-freeze · freeze-annotate ─────────────────────────
 // demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx — kept: motion → full stop (slope 0) → hand-drawn marker
 // ellipse 8f + arrow 6f with feTurbulence(0.02, 2 octaves, seed 7) + displacement 7, per-instance filter id (useId
-// sanitised), annotation fades over 8f. Adapted: the source is a still photo, so "flow" is the accelerando's final
-// push 1→1.06 (out(cubic), 20f) and the freeze is that push stopping dead; marker in brand orange; a caption pill
-// carries the line. No unfreeze: the shot hands over to the iris instead (≤2 freezes per film — this is the only one).
-export const FreezeAnnotate: React.FC<{ src: string; ex: number; ey: number; rx: number; ry: number; text: string; fadeAt: number }> = ({ src, ex, ey, rx, ry, text, fadeAt }) => {
+// sanitised), annotation fades over 8f. Adapted (v2, after the retention review: a dead-still frame before the CTA
+// read as the film running out of energy): the photo keeps a slow linear push 1→1.08 under the annotation instead
+// of freezing, so this is the card's annotation layer on a moving shot. Marker in brand orange; the caption is the
+// bridge line into the CTA with the thank-you as a subline. Hands over to the iris.
+export const FreezeAnnotate: React.FC<{ src: string; ex: number; ey: number; rx: number; ry: number; text: string; sub?: string; fadeAt: number }> = ({ src, ex, ey, rx, ry, text, sub, fadeAt }) => {
   const f = useCurrentFrame();
+  const { durationInFrames: D } = useVideoConfig();
   const rough = `rough-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-  const push = interpolate(f, [0, 20], [1, 1.06], { ...cl, easing: Easing.out(Easing.cubic) });
-  const draw = interpolate(f, [24, 32], [0, 1], cl);
-  const arrow = interpolate(f, [32, 38], [0, 1], cl);
-  const txt = interpolate(f, [34, 48], [0, 1], { ...cl, easing: Easing.bezier(0.34, 1.45, 0.5, 1) });
+  const push = interpolate(f, [0, D], [1, 1.08], cl);
+  const draw = interpolate(f, [8, 16], [0, 1], cl);
+  const arrow = interpolate(f, [16, 22], [0, 1], cl);
+  const txt = interpolate(f, [16, 30], [0, 1], { ...cl, easing: Easing.bezier(0.34, 1.45, 0.5, 1) });
+  const subT = interpolate(f, [26, 38], [0, 1], cl);
   const fade = interpolate(f, [fadeAt, fadeAt + 8], [1, 0], cl);
   const Cc = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
   // arrow from the caption (below) up to the ellipse
-  const ax0 = ex + 40, ay0 = 1190, ax1 = ex + rx * 0.35, ay1 = ey + ry + 18;
+  const ax0 = ex + 40, ay0 = 1130, ax1 = ex + rx * 0.35, ay1 = ey + ry + 18;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: `${ex}px ${ey}px` }}>
@@ -244,7 +247,7 @@ export const FreezeAnnotate: React.FC<{ src: string; ex: number; ey: number; rx:
         <ellipse cx={ex} cy={ey} rx={rx} ry={ry} fill="none" stroke={C.orange} strokeWidth={10} strokeLinecap="round" strokeDasharray={Cc} strokeDashoffset={Cc * (1 - draw)} transform={`rotate(-6 ${ex} ${ey})`} filter={`url(#${rough})`} />
         <path d={`M ${ax0} ${ay0} Q ${ax0 + 70} ${(ay0 + ay1) / 2} ${ax1} ${ay1}`} fill="none" stroke={C.orange} strokeWidth={10} strokeLinecap="round" strokeDasharray={520} strokeDashoffset={520 * (1 - arrow)} filter={`url(#${rough})`} />
       </svg>
-      <div style={{ position: 'absolute', left: 64, right: 124, top: 1210, display: 'flex', justifyContent: 'center', opacity: Math.min(1, txt * 1.5) * fade }}>
+      <div style={{ position: 'absolute', left: 64, right: 124, top: 1150, display: 'flex', justifyContent: 'center', opacity: Math.min(1, txt * 1.5) * fade }}>
         <div
           style={{
             textAlign: 'center', whiteSpace: 'pre-line', padding: '18px 36px 24px', borderRadius: 32, background: 'rgba(10,26,51,0.86)', color: '#fff',
@@ -252,6 +255,7 @@ export const FreezeAnnotate: React.FC<{ src: string; ex: number; ey: number; rx:
           }}
         >
           {text}
+          {sub ? <div style={{ marginTop: 10, fontSize: 40, fontWeight: 700, whiteSpace: 'nowrap', color: 'rgba(255,255,255,0.85)', opacity: subT }}>{sub}</div> : null}
         </div>
       </div>
     </AbsoluteFill>

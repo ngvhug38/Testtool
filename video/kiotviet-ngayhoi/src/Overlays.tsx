@@ -107,7 +107,7 @@ const PhoneIcon: React.FC<{ s: number }> = ({ s }) => (
   </svg>
 );
 
-export const Outro: React.FC<{ start: number; name?: string; phone?: string; veilFrom0?: boolean }> = ({ start, name = 'Liên hệ em Hưng KiotViet', phone = '0327 012 877', veilFrom0 }) => {
+export const Outro: React.FC<{ start: number; name?: string; phone?: string; veilFrom0?: boolean; pulses?: number[] }> = ({ start, name = 'Liên hệ em Hưng KiotViet', phone = '0327 012 877', veilFrom0, pulses = [] }) => {
   const f0 = useCurrentFrame();
   const f = f0 - start;
   // entered through the iris: the light end-card veil is already up, so the circle reveals the card itself
@@ -122,6 +122,8 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string; vei
   const sweep = interpolate(f, [58, 84], [-40, 140], cl);
   const qrT = prog(f, 58, 18, BACK);
   const nudge = f > 80 ? Math.sin((f - 80) * 0.3) * 8 : 0;
+  // beat bumps on the phone pill and the QR card (shot-local frames of bar downbeats): the end card keeps breathing with the music
+  const bump = pulses.reduce((m, p) => Math.max(m, interpolate(f0 - p, [0, 2, 12], [0, 1, 0], cl)), 0);
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <AbsoluteFill style={{ ...(veilFrom0 ? {} : { backdropFilter: `blur(${veil * 16}px)` }), background: `rgba(240,242,246,${veil * 0.82})` }} />
@@ -137,7 +139,7 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string; vei
           style={{
             position: 'relative', overflow: 'hidden', marginTop: 28, display: 'flex', alignItems: 'center', gap: 26, padding: '26px 54px 26px 30px', borderRadius: 999,
             background: `linear-gradient(135deg, ${C.sky}, ${C.blue})`, boxShadow: '0 22px 50px rgba(0,111,255,0.40)',
-            opacity: Math.min(1, phoneT * 1.5), transform: `scale(${(0.7 + 0.3 * phoneT) * pulse})`,
+            opacity: Math.min(1, phoneT * 1.5), transform: `scale(${(0.7 + 0.3 * phoneT) * pulse * (1 + 0.05 * bump)})`,
           }}
         >
           <div style={{ width: 92, height: 92, borderRadius: 999, background: 'rgba(255,255,255,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -149,11 +151,11 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string; vei
         {/* Zalo QR (supplied by the user) — kept sharp and large enough to scan off a phone screen */}
         <div
           style={{
-            marginTop: 110, display: 'flex', alignItems: 'center', gap: 34, padding: 22, paddingRight: 40, borderRadius: 36, background: '#fff',
-            boxShadow: '0 18px 48px rgba(12,45,94,0.18)', opacity: Math.min(1, qrT * 1.5), transform: `translateY(${(1 - qrT) * 50}px) scale(${0.85 + 0.15 * qrT})`,
+            marginTop: 110, display: 'flex', alignItems: 'center', gap: 28, padding: 20, paddingRight: 34, borderRadius: 36, background: '#fff',
+            boxShadow: '0 18px 48px rgba(12,45,94,0.18)', opacity: Math.min(1, qrT * 1.5), transform: `translateY(${(1 - qrT) * 50}px) scale(${(0.85 + 0.15 * qrT) * (1 + 0.025 * bump)})`,
           }}
         >
-          <Img src={staticFile('img/zalo-qr.jpg')} style={{ width: 400, height: 400, display: 'block', borderRadius: 12 }} />
+          <Img src={staticFile('img/zalo-qr.jpg')} style={{ width: 360, height: 360, display: 'block', borderRadius: 12 }} />
           <div style={{ textAlign: 'left' }}>
             <div style={{ fontSize: 52, fontWeight: 900, color: C.navy, lineHeight: 1.15 }}>Quét mã QR</div>
             <div style={{ fontSize: 52, fontWeight: 900, color: C.orange, lineHeight: 1.15 }}>nhận ưu đãi</div>
