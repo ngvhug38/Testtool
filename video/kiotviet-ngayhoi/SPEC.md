@@ -1,6 +1,6 @@
 # KiotViet × Ngày hội Đầu bếp Hà Nội lần 4 — Reel recap (Cùng sáng tạo)
 
-Trạng thái: **Vòng 2 — chờ duyệt bảng ghép cảnh–hiệu ứng (§5) và storyboard theo nhịp (§6).** Vòng 1 đã duyệt (xem §0).
+Trạng thái: **Đã duyệt vòng 2 → đang dựng (Remotion, `src/`).** Vòng 1 đã duyệt (xem §0).
 
 ## 0. Đã chốt ở vòng 1
 - Hook **A**: "Chủ quán ơi, đừng mở quán mới khi chưa xem các bếp trưởng thử gì ở đây".
@@ -107,3 +107,14 @@ Nhạc: `bgm-tech-house.mp3`, phát từ giây 0. Lưới nhịp: 124 BPM, 1 ph�
 
 Tổng thời lượng **khoảng 48 giây** (dài hơn bản nháp 42 giây vì màn kết có QR cần giữ lâu để kịp quét). Xuất 2 bản: có BGM và chỉ SFX + tiếng hiện trường.
 Tiếng hiện trường giữ ở mức nền thấp (−18 dB dưới nhạc), riêng đoạn hook nhạc còn nhẹ thì cho tiếng hiện trường to hơn.
+
+
+## 7. Thay đổi khi dựng (sau khi duyệt)
+- Người dùng gửi thêm 3 ảnh set up (IMG_9392 quầy, IMG_9393 trọn bộ máy, IMG_9394 két tiền). Chương 02 thành 4 cắt cứng, mỗi cắt 2 phách: IMG_1313 → 9392 → 9393 → 9394. Chip thiết bị: Máy POS D68 · Máy in hoá đơn KV804 · Màn hình QR & VietQR · Két tiền (bỏ loa KV66 vì không có ảnh rõ).
+- IMG_1824 chuyển sang đoạn cắt nhanh dần (phách 67) và làm nền màn kết.
+- Đoạn cắt nhanh dần: IMG_1732 → ảnh 1824 → ảnh 1799 → ảnh 1815 → IMG_1551 (giây 10,5, khác đoạn dùng ở hook) → ảnh 1813.
+- freeze-annotate làm trên **ảnh tĩnh**: ảnh đẩy nhẹ 1→1,06 trong 20f rồi dừng hẳn (thay cho "đóng băng video"), vẽ vòng marker cam quanh cái bắt tay, mũi tên xuống dòng chữ cảm ơn.
+- Không dùng LogoBadge của kit ở góc trái trên: vị trí đó dành cho nhãn chương (title-demote). Logo xuất hiện ở step-wipe, khung ngắm nhà tài trợ, huy hiệu iris và màn kết.
+- Chỗ nối phách 16 (poster diễn giả → tường nhà tài trợ) là cắt cứng đúng phách.
+- Nhạc: BGM âm lượng 0,34, tắt dần 1,5s cuối; tiếng hiện trường 0,55 ở hook, 0,12 sau đó. Bản không nhạc: tiếng hiện trường ×2 + SFX.
+- Tổng: 100 phách = 1452f = 48,4s.
