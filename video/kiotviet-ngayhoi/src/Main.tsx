@@ -77,7 +77,7 @@ const PieceBody: React.FC<{ p: Piece; music: boolean }> = ({ p, music }) => {
           <AbsoluteFill style={{ filter: 'blur(16px)' }}>
             <Still src={p.src} zoomTo={1.06} />
           </AbsoluteFill>
-          <Outro start={6} veilFrom0 avatar="img/hung-avatar.jpg" pulses={[84, 88, 92].map((b) => g(b) - g(80))} />
+          <Outro start={6} veilFrom0 avatar="img/hung-avatar.jpg" pulses={[84, 88].map((b) => g(b) - g(80))} />
           <IrisRing />
         </>
       );
@@ -125,7 +125,7 @@ const BoothWall: React.FC<{ dur: number }> = ({ dur }) => {
   const capO = 1 - prog(f, boothIn(4) - 6, 6);
   const kvT = prog(f, boothIn(4) + 4, 10, BACK);
   const kvO = 1 - prog(f, dur - SWALLOW - 6, 6);
-  const beatPulse = [17, 18].reduce((m, b) => Math.max(m, interpolate(f - (beatF(b) - beatF(12)), [0, 2, 10], [0, 1, 0], cl)), 0);
+  const beatPulse = [16, 17, 18].reduce((m, b) => Math.max(m, interpolate(f - (beatF(b) - beatF(12)), [0, 2, 10], [0, 1, 0], cl)), 0);
   return (
     <AbsoluteFill style={{ background: C.navyDeep, fontFamily: FONT, transform: `scale(${breathe})` }}>
       {BOOTHS.map((b, i) => {
@@ -156,7 +156,7 @@ const BoothWall: React.FC<{ dur: number }> = ({ dur }) => {
         );
       })}
       {/* what the wall is */}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 560, display: 'flex', justifyContent: 'center', zIndex: 3, opacity: capO }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 690, display: 'flex', justifyContent: 'center', zIndex: 3, opacity: capO }}>
         <div style={{ padding: '14px 30px 18px', borderRadius: 24, background: '#fff', color: C.navy, fontSize: 52, fontWeight: 900, textAlign: 'center', lineHeight: 1.15, whiteSpace: 'pre-line', transform: `scale(${0.8 + 0.2 * capT})`, opacity: Math.min(1, capT * 1.5), boxShadow: '0 18px 44px rgba(0,0,0,0.45)' }}>
           {'Hàng loạt gian hàng\nẩm thực & thiết bị bếp…'}
         </div>
@@ -342,7 +342,7 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
           <ChapterLabel n="01" title="Ngày hội" reveal={STEP_A.end - STEP_A.lead - 2} demote={30} />
         </Sequence>
         <Sequence from={g(20)} durationInFrames={g(32) - g(20)} name="ch02">
-          <ChapterLabel n="02" title="Chuẩn bị" reveal={2} demote={20} cy={470} />
+          <ChapterLabel n="02" title="Chuẩn bị" reveal={2} demote={20} cy={1090} />
         </Sequence>
         <Sequence from={g(32)} durationInFrames={g(60) - g(32)} name="ch03">
           <ChapterLabel n="03" title="Khách ghé thăm" reveal={6} demote={28} cy={1090} />

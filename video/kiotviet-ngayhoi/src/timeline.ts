@@ -63,7 +63,7 @@ export const SHOT_LIST: Shot[] = [
     ],
   },
   { key: 'thanks', beats: [71, 80], cuts: [{ src: I('ph-1813-handshake2'), at: 71, still: true }] },
-  { key: 'cta', beats: [80, 96], cuts: [{ src: I('ph-1824-setup'), at: 80, still: true }] },
+  { key: 'cta', beats: [80, 92], cuts: [{ src: I('ph-1824-setup'), at: 80, still: true }] },
 ];
 
 export type ShotT = Shot & { from: number; dur: number; cutsF: (Cut & { f: number; d: number })[] };
@@ -79,11 +79,11 @@ export const SHOTS: Record<string, ShotT> = Object.fromEntries(
     return [s.key, { ...s, from, dur: to - from, cutsF }];
   }),
 );
-export const TOTAL = beatF(96);
+export const TOTAL = beatF(92);
 /** shot-local frame of a beat */
 export const local = (key: string, beat: number) => beatF(beat) - SHOTS[key].from;
 
 // booth wall (Main.tsx BoothWall): cells hard-in on half-beats in a scattered order, the KiotViet centre (cell 4) on beat 16
 const ORDER = [0, 8, 2, 6, 1, 7, 3, 5];
-export const boothIn = (cell: number) => (cell === 4 ? beatF(16) : beatF(12 + 0.5 * ORDER.indexOf(cell))) - beatF(12);
+export const boothIn = (cell: number) => (cell === 4 ? beatF(15) : beatF(12 + ORDER.indexOf(cell) / 3)) - beatF(12);
 export const SWALLOW = 14;

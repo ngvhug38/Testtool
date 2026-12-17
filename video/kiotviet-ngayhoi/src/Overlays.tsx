@@ -137,7 +137,7 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string; vei
         {avatar ? (
           // the face viewers have just watched consulting the chefs: the call goes to someone they have already seen
           <div style={{ marginTop: 30, display: 'flex', alignItems: 'center', gap: 26, opacity: nameT, transform: `translateY(${(1 - nameT) * 24}px)` }}>
-            <Img src={staticFile(avatar)} style={{ width: 150, height: 150, borderRadius: 999, border: `6px solid ${C.sky}`, boxShadow: '0 12px 30px rgba(0,111,255,0.3)', transform: `scale(${0.8 + 0.2 * nameT})` }} />
+            <Img src={staticFile(avatar)} style={{ width: 210, height: 210, borderRadius: 999, border: `6px solid ${C.sky}`, boxShadow: '0 12px 30px rgba(0,111,255,0.3)', transform: `scale(${0.8 + 0.2 * nameT})` }} />
             <div style={{ textAlign: 'left' }}>
               <div style={{ fontSize: 54, fontWeight: 900, color: C.navy, lineHeight: 1.1 }}>{name}</div>
               <div style={{ marginTop: 8, fontSize: 36, fontWeight: 700, color: C.blue, lineHeight: 1.15 }}>người tư vấn cho các bếp trưởng</div>
