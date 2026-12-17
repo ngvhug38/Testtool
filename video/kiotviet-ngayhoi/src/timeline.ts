@@ -5,8 +5,27 @@
 export const FPS = 30;
 export const T = 0.4838904794548185;
 const T0 = 0.01;
-/** frame of beat n (fractional beats allowed) */
-export const beatF = (n: number) => Math.round((T0 + n * T) * FPS);
+/** frame of MUSIC beat n on the raw grid (fractional beats allowed) */
+export const rawBeatF = (n: number) => Math.round((T0 + n * T) * FPS);
+// v4 pacing (client: "hơi nhanh"; reviewer: captions had < half their reading time). The edit is still written in the
+// v3 beat numbers below; SLOW maps each v3 beat to a later beat on the real grid (piecewise linear between knots, every
+// cut boundary a knot, so cuts stay on beats). Sections get +2 hook, +2 program, +4 booths, +2 setup, +12 visit = 114 beats.
+const SLOW: [number, number][] = [
+  [0, 0], [8, 10], [12, 16], [12 + 7 / 3, 18 + 1 / 3], [15, 21], [16, 22], [17, 23], [18, 24], [20, 28],
+  [23, 31], [25, 33], [27, 35], [28, 36], [29, 37], [30, 39], [32, 42],
+  [36, 48], [40, 53], [46, 61], [50, 67], [53, 72], [56, 77], [60, 82], [64, 86], [92, 114],
+];
+export const slowBeat = (n: number) => {
+  for (let i = 1; i < SLOW.length; i++) {
+    const [a0, b0] = SLOW[i - 1], [a1, b1] = SLOW[i];
+    if (n <= a1 || i === SLOW.length - 1) return b0 + ((n - a0) * (b1 - b0)) / (a1 - a0);
+  }
+  return n;
+};
+/** frame of (v3-numbered) beat n */
+export const beatF = (n: number) => rawBeatF(slowBeat(n));
+/** the music starts here so its beat-32 drop still lands on the first visit cut (v3 beat 32 → beat 42) */
+export const MUSIC_IN = rawBeatF(slowBeat(32) - 32);
 
 export type Cut = { src: string; at: number; from?: number; still?: boolean; caption?: string };
 export type Shot = {

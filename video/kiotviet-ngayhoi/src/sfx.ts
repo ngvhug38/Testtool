@@ -34,7 +34,7 @@ export const SFX: Sfx[] = [
   at(g(20) - SWALLOW / 2, 'whoosh-fast.mp3', 0.42, 18, 'centre swallows the screen'),
   // 02: card, chips, photo cuts, standee ring
   at(g(23) + 4, 'swoosh-quick.mp3', 0.22, 12, 'setup card'),
-  ...[8, 14, 20, 26].map((x, i) => at(g(23) + x + 4, 'pop.mp3', 0.4, 12, `device chip ${i + 1}`)),
+  ...[10, 20, 30, 40].map((x, i) => at(g(23) + x + 4, 'pop.mp3', 0.4, 12, `device chip ${i + 1}`)),
   ...[25, 27, 30].map((b) => at(g(b), 'click-camera.mp3', 0.3, 8, `setup photo cut b${b}`)),
   at(g(27) + 8, 'chime-crystal.mp3', 0.3, 30, 'standee ring'),
   // 02 → 03 light-leak on the drop
@@ -63,7 +63,7 @@ export const SFX: Sfx[] = [
 ];
 
 // story cut: same timeline from beat 8 on; the cold open gets its own cues (Main.tsx FREEZE = 20, REWIND = 78 + 2f per image)
-const FREEZE = 20, REWIND = 78;
+const FREEZE = 20, REWIND = 104;
 export const STORY_SFX: Sfx[] = [
   at(12, 'hit-weak.mp3', 0.5, 14, 'chip "quầy duy nhất không bán món"'),
   at(FREEZE, 'camera-shutter-hard.mp3', 0.5, 12, 'freeze frame'),

@@ -3,7 +3,7 @@
 // cards, captions) live on top, on the global timeline, so the seam effects never drag the text with them.
 import React from 'react';
 import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { SHOTS, SHOT_LIST, TOTAL, FPS, beatF, local, boothIn, SWALLOW } from './timeline';
+import { SHOTS, SHOT_LIST, TOTAL, FPS, beatF, local, boothIn, SWALLOW, MUSIC_IN } from './timeline';
 import { C, FONT, ensureFonts } from './theme';
 import { SFX, STORY_SFX } from './sfx';
 import { FeatureCard, Outro } from './Overlays';
@@ -170,7 +170,7 @@ const BoothWall: React.FC<{ dur: number }> = ({ dur }) => {
       {/* the twist: one booth sells no dish */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 1296, display: 'flex', justifyContent: 'center', zIndex: 3, opacity: kvO }}>
         <div style={{ padding: '14px 30px 18px', borderRadius: 24, background: `linear-gradient(135deg, ${C.sky}, ${C.blue})`, color: '#fff', fontSize: 52, fontWeight: 900, textAlign: 'center', lineHeight: 1.15, whiteSpace: 'pre-line', transform: `scale(${0.75 + 0.25 * kvT})`, opacity: Math.min(1, kvT * 1.5), boxShadow: '0 18px 44px rgba(0,111,255,0.5)' }}>
-          {story ? '…riêng 5 người KiotViet\nmang theo một quầy thu ngân' : '…và một quầy không bán món nào:\nKiotViet mang quầy thu ngân'}
+          {story ? '…riêng KiotViet mang\nmột quầy thu ngân' : '…và một quầy không bán món nào:\nKiotViet mang quầy thu ngân'}
         </div>
       </div>
     </AbsoluteFill>
@@ -210,7 +210,7 @@ const Payoff: React.FC = () => {
           lineHeight: 1.15, fontWeight: 900, whiteSpace: 'nowrap', transform: `scale(${0.75 + 0.25 * t})`, opacity: Math.min(1, t * 1.5), boxShadow: '0 22px 50px rgba(0,111,255,0.45)',
         }}
       >
-        {story ? 'Và đây là khoảnh khắc' : 'Đây là thứ các bếp trưởng'}
+        {story ? 'Khoảnh khắc' : 'Đây là thứ các bếp trưởng'}
         <br />
         {story ? 'ở đầu video!' : 'đã thử!'}
       </div>
@@ -222,7 +222,7 @@ const Payoff: React.FC = () => {
 // 0–20f: the climax plays (thumbs-up rising) → freeze on 14.0 s (same frame as the extracted still) with a desaturated punch-in
 // → "Vì sao?" → a 2-frame-per-image rewind through the day (VHS skew + scanlines + ⏪ badge) → step wipe to the hall at beat 8.
 export const FREEZE = 20;
-export const REWIND = { from: 78, step: 2 };
+export const REWIND = { from: 104, step: 2 };
 const RW = ['img/ph-1551-thumb.jpg', 'img/rw/r0.jpg', 'img/rw/r1.jpg', 'img/rw/r2.jpg', 'img/rw/r3.jpg', 'img/rw/r4.jpg', 'img/rw/r5.jpg', 'img/ph-9393-set.jpg', 'img/ph-9392-counter.jpg', 'img/rw/r6.jpg', 'img/ph-9395-team.jpg', 'img/bo-lau.jpg', 'img/ev-hall.jpg'];
 const StoryHookPicture: React.FC<{ dur: number; music: boolean }> = ({ dur, music }) => {
   const f = useCurrentFrame();
@@ -257,10 +257,10 @@ const StoryHookPicture: React.FC<{ dur: number; music: boolean }> = ({ dur, musi
 
 const StoryHookText: React.FC = () => {
   const f = useCurrentFrame();
-  const a = prog(f, 4, 8);
-  const b = prog(f, 12, 12, BACK);
-  const c = prog(f, 26, 10);
-  const why = prog(f, 42, 10, BACK);
+  const a = prog(f, 2, 8);
+  const b = prog(f, 8, 12, BACK);
+  const c = prog(f, 20, 10);
+  const why = prog(f, 36, 10, BACK);
   const rw = f >= REWIND.from;
   const outT = rw ? 1 : 0;
   const shake = f >= 12 && f < 20 ? Math.sin((f - 12) * 2.6) * (8 - (f - 12)) * 1.6 : 0;
@@ -335,7 +335,7 @@ const ProgramInfo: React.FC = () => {
   return (
     <div style={{ position: 'absolute', left: 64, right: 40, top: PROGRAM.top, fontFamily: FONT, opacity: 1 - outT }}>
       <div style={{ fontSize: 58, lineHeight: 1.12, fontWeight: 900, color: "#fff", whiteSpace: "nowrap", opacity: t, transform: `translateY(${(1 - t) * 20}px)` }}>
-        Ngày hội Đầu bếp Hà Nội <span style={{ color: C.sky }}>lần 4</span>
+        Ngày hội Đầu bếp Hà Nội <span style={{ color: C.orange }}>lần 4</span>
       </div>
       <div style={{ marginTop: 10, fontSize: 48, fontWeight: 700, color: 'rgba(255,255,255,0.9)', opacity: d, transform: `translateY(${(1 - d) * 16}px)` }}>17/12/2026 · CTM Palace, Hà Nội</div>
       <div style={{ marginTop: 18, display: 'inline-block', padding: '8px 22px 12px', borderRadius: 16, background: 'rgba(0,178,255,0.22)', border: `2px solid ${C.sky}`, fontSize: 40, fontWeight: 800, color: '#fff', opacity: e, transform: `translateY(${(1 - e) * 16}px)` }}>
@@ -369,7 +369,7 @@ const visitCaptions = vc
     let j = i + 1;
     while (j < vc.length && !vc[j].caption && vc[j].src === c.src) j++;
     const end = j < vc.length ? vc[j].f : SHOTS.visit.dur;
-    return { text: c.caption ?? '', from: c.f + (i === 0 ? 34 : 6), to: end - 2 };
+    return { text: c.caption ?? '', from: c.f + (i === 0 ? 20 : 4), to: end - 2 };
   });
 const PAYOFF = vc[vc.length - 1];
 
@@ -396,7 +396,7 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean; variant?: 'recap' 
         <Sequence from={g(8) + 12} durationInFrames={g(12) - g(8) - 12} name="program-info">
           <ProgramInfo />
         </Sequence>
-        <Sequence from={g(20) + 4} durationInFrames={g(23) - g(20) - 6} name="team-caption">
+        <Sequence from={g(20) + 26} durationInFrames={g(23) - g(20) - 28} name="team-caption">
           <Captions items={[{ text: SHOTS.setup.cutsF[0].caption ?? '', from: 0, to: 999 }]} />
         </Sequence>
         {/* the card lives over IMG_1313 + the counter photo and clears before the set photo, whose standee gets the ring */}
@@ -404,16 +404,16 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean; variant?: 'recap' 
           <FeatureCard n={2} title={story ? 'Câu hỏi: liệu có\nbếp trưởng nào ghé?' : 'Một quầy thu ngân thật,\nchờ bếp trưởng thử'} top={318} delay={0}>
             <DeviceChips
               items={[
-                { label: 'Máy POS D68', at: 8 },
-                { label: 'Máy in hoá đơn KV804', at: 14 },
-                { label: 'Màn hình QR & VietQR', at: 20 },
-                { label: 'Két tiền', at: 26 },
+                { label: 'Máy POS D68', at: 10 },
+                { label: 'Máy in hoá đơn KV804', at: 20 },
+                { label: 'Màn hình QR & VietQR', at: 30 },
+                { label: 'Két tiền', at: 40 },
               ]}
             />
           </FeatureCard>
         </Sequence>
         <Sequence from={SHOTS.visit.from} durationInFrames={SHOTS.visit.dur} name="visit-captions">
-          <Captions items={story ? visitCaptions.map((c, i) => (i === 0 ? { ...c, text: 'Câu trả lời: có.\nHội trường kín người,\nbếp trưởng HPC vẫn dừng lại' } : c)) : visitCaptions} />
+          <Captions items={story ? visitCaptions.map((c, i) => (i === 0 ? { ...c, text: 'Câu trả lời: có.\nHội trường kín người,\nbếp trưởng vẫn dừng lại' } : c)) : visitCaptions} />
         </Sequence>
         <Sequence from={SHOTS.visit.from + PAYOFF.f} durationInFrames={PAYOFF.d} name="payoff">
           <Payoff />
@@ -422,7 +422,7 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean; variant?: 'recap' 
           <RushCaption />
         </Sequence>
         <Sequence from={g(8)} durationInFrames={g(20) - g(8)} name="ch01">
-          <ChapterLabel n={story ? "Sáng 17/12" : "01"} title={story ? "Ngày hội đầu bếp" : "Ngày hội"} reveal={STEP_A.end - STEP_A.lead - 2} demote={30} />
+          <ChapterLabel n={story ? "Sáng 17/12" : "01"} title={story ? "Ngày hội đầu bếp" : "Ngày hội"} reveal={STEP_A.end - STEP_A.lead - 2} demote={16} />
         </Sequence>
         <Sequence from={g(20)} durationInFrames={g(32) - g(20)} name="ch02">
           <ChapterLabel n={story ? "Trước giờ mở cửa" : "02"} title={story ? "Quầy không bán món" : "Chuẩn bị"} reveal={2} demote={20} cy={1090} />
@@ -441,10 +441,12 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean; variant?: 'recap' 
         <BlockWipeA />
       </Sequence>
       {music ? (
-        <Audio
-          src={staticFile('audio/bgm.mp3')}
-          volume={(x) => interpolate(x, [0, 6, TOTAL - 45, TOTAL - 1], [0, 0.34, 0.34, 0], cl)}
-        />
+        <Sequence from={MUSIC_IN} name="bgm">
+          <Audio
+            src={staticFile('audio/bgm.mp3')}
+            volume={(x) => interpolate(x, [0, 6, TOTAL - MUSIC_IN - 45, TOTAL - MUSIC_IN - 1], [0, 0.34, 0.34, 0], cl)}
+          />
+        </Sequence>
       ) : null}
       {sfx
         ? cues.map((x, i) => (

@@ -178,3 +178,11 @@ On screen: "Sắp mở quán? Xem trước đã:" / chip "quầy duy nhất khô
 | 32–64 | "Rồi khách tới · Bếp trưởng ghé" | the drop answers it: "Câu trả lời: có. Hội trường kín người, bếp trưởng HPC vẫn dừng lại" … |
 | 60 | loop closes | the same thumbs-up, now in colour: "Và đây là khoảnh khắc ở đầu video!" |
 | 71–92 | moral + CTA | "Mở quán? Chọn KiotViet." → em Hưng CTA |
+
+## 11. v4 pacing (client: "tốc độ hơi nhanh"; independent reviewer: most captions had < half their reading time)
+The edit stays written in v3 beat numbers; `slowBeat()` in timeline.ts maps them onto the grid with extra beats:
+hook 8→10, program 4→6, booths 8→12 (KiotViet centre lands 1 beat later), setup 12→14, visit 32→44 (every visit cut +1–2 beats,
+first caption starts 0.7 s after the drop instead of 1.1 s), rush/thanks/CTA unchanged → 114 beats = 55.3 s. The music now starts at
+beat 10 (end of the field-sound cold open), so its drop still lands on the first visit cut. Also: rewind at f104, hook text faster
+in, shorter booth/payoff copy, chapter-01 title demotes sooner, team caption waits for the 02 label, setup chips spaced 10 f apart.
+This applies to both compositions (NgayHoi and NgayHoiStory); only NgayHoiStory was re-rendered.
