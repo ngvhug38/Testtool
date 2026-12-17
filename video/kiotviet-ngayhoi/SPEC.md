@@ -1,6 +1,11 @@
 # KiotViet × Ngày hội Đầu bếp Hà Nội lần 4 — Reel recap (Cùng sáng tạo)
 
-Trạng thái: **Vòng 1 — chờ duyệt tóm tắt sản phẩm, bảng quyết định và kịch bản nháp.**
+Trạng thái: **Vòng 2 — chờ duyệt bảng ghép cảnh–hiệu ứng (§5) và storyboard theo nhịp (§6).** Vòng 1 đã duyệt (xem §0).
+
+## 0. Đã chốt ở vòng 1
+- Hook **A**: "Chủ quán ơi, đừng mở quán mới khi chưa xem các bếp trưởng thử gì ở đây".
+- CTA ở **cuối video**, theo mẫu Outro của kit: "Liên hệ em Hưng KiotViet" · 0327 012 877 · "Quét mã QR nhận ưu đãi" + `img/zalo-qr.jpg` (QR Zalo người dùng đã gửi ở repo trước).
+- Dùng bộ nhận diện KiotViet trong `video/_kit-hung`, **bỏ qua vòng styleframe** (đã có quy chuẩn thương hiệu được duyệt ở 2 video trước). Người dùng trả lời câu này bằng "-l"; Agent hiểu là đồng ý.
 Chế độ video-shotcraft: Cùng sáng tạo (người dùng chọn). Nhạc nền: BGM có sẵn của skill (người dùng chọn).
 
 ## 1. Tóm tắt (Agent điền, chờ duyệt)
@@ -56,3 +61,49 @@ Chỗ yếu chung mà bộ chấm chỉ ra: thiếu "cái giá phải trả" (st
 | CTA | 37–42s | Màn kết (theo câu hỏi 2) | "Mở quán – chọn KiotViet" · hotline/website |
 
 Không dùng: IMG_1551 bản trùng; IMG_1733 (giây cuối nghiêng máy, nội dung trùng IMG_1723); IMG_1732 (trùng IMG_1723, giữ làm dự phòng).
+
+## 5. Ghép nội dung – hiệu ứng (vòng 2, chờ duyệt)
+
+Mỗi cảnh chỉ có **một** hiệu ứng chính; mỗi kiểu chuyển cảnh chỉ dùng một lần. Cột "Có sẵn trong kit" là phần đã cài sẵn trong video KiotViet Hưng, giữ nguyên thông số đã tinh chỉnh.
+
+| Nội dung | Hiệu ứng chính (card · style) | Phương án dự phòng | Ý nghĩa trên màn hình | Có sẵn trong kit |
+|---|---|---|---|---|
+| Hook (IMG_1551 bắt tay) | tension-camera-moves · slow-push-in | crash-zoom-punch | Máy đẩy chậm vào cái bắt tay; chữ hook bật lên kiểu chip cam của kit | chữ: HookV2 |
+| Nhãn chương 01/02/03 | title-demote-to-label | — | Tiêu đề chương hiện to giữa màn hình rồi thu nhỏ thành nhãn ở góc | — |
+| Hook → Chương 1 | color-block-step-wipe | — | Khối xanh KiotViet phủ màn hình theo bậc, huy hiệu logo bật lên | ✔ BlockWipeA |
+| Poster diễn giả | spotlight-sweep-moves · slide-spotlight-pan | slow-push-in | Đèn quét ngang poster, chữ tên chương trình/ngày/địa điểm | — |
+| Tường nhà tài trợ | fui-hud-moves · reticle-lock-on | scan-bracket-sweep | Khung ngắm tìm và **khoá vào logo KiotViet**: "Nhà tài trợ đồng hành" | — |
+| Chương 1 → Chương 2 | shot-transitions · whip-pan | — | Lia máy nhanh có vệt mờ | ✔ whip |
+| Set up thiết bị | list-reveal (chip thiết bị) | floating-glossy-label-pills | Chip thiết bị hiện lần lượt, có dấu ✓ xanh | ✔ DeviceChips |
+| Chương 2 → Chương 3 (**drop nhạc**) | transition-hidden-cut · light-leak-burn | shot-transitions · flash-cut | Vệt sáng ấm "cháy" qua khung hình đúng lúc drop, vào không khí sự kiện | flash-cut có sẵn |
+| Montage ghé thăm | beat-cut-moves · beat-cut-accelerando | trailer-grammar-moves · card-footage-cadence | Các clip cắt đúng phách, càng về sau càng nhanh dần | — |
+| Một vài chỗ nối trong montage | shot-transitions · focus-handoff | — | Cảnh trước mờ dần, cảnh sau nét dần (2 lần) | ✔ focus |
+| Cảm ơn (IMG_1813) | speed-ramp-freeze · freeze-annotate | — | Ảnh bắt tay "đóng băng", vẽ chú thích "Cảm ơn các bếp trưởng!" | — |
+| Cảm ơn → CTA | circle-match-iris | — | Huy hiệu logo tròn nhấp nháy rồi mở vòng tròn ra màn kết | ✔ iris |
+| CTA | Outro (kit) | — | Logo · "Liên hệ em Hưng KiotViet" · 0327 012 877 · QR Zalo nhận ưu đãi | ✔ Outro |
+
+## 6. Storyboard theo nhịp (vòng 2, chờ duyệt)
+
+Nhạc: `bgm-tech-house.mp3`, phát từ giây 0. Lưới nhịp: 124 BPM, 1 phách 0,484s, 1 ô nhịp (4 phách) = 1,935s ≈ 58f, đo ở phiên trước với độ khớp kick 98,5%. Cường độ nhạc đo lại: 0–7,7s nhẹ (−18,6 dB) → 7,7s dâng → **15,5s drop (−10,6 dB)**. Mọi chuyển cảnh rơi vào phách 1 của ô nhịp.
+
+| # | Ô nhịp | Thời gian | Cảnh / nguồn | Hiệu ứng | Chữ trên màn hình | SFX |
+|---|---|---|---|---|---|---|
+| 1 | 0–2 | 0,0–3,9s | IMG_1551 (bắt tay dưới backdrop) | slow-push-in | "Chủ quán ơi," → chip cam **"đừng mở quán mới"** → "khi chưa xem các bếp trưởng thử gì ở đây ↓" | hit nhẹ khi chip bật |
+| 2 | 2 | 3,9s | — | color-block-step-wipe + nhãn **01 · Chương trình** | — | pop ×3 + snap |
+| 3 | 2–4 | 3,9–7,7s | Poster diễn giả IMG_9391 | slide-spotlight-pan | **Ngày hội Đầu bếp Hà Nội lần 4** · 17/12/2026 · CTM Palace · chip "Cầu nối nhân lực đầu bếp & công nghệ quản lý bếp – nhà hàng" | shimmer khi đèn quét |
+| 4 | 4–6 | 7,7–11,6s (nhạc dâng) | Tường nhà tài trợ IMG_9390 | reticle-lock-on → khoá logo KiotViet, hold ≥1s | "KiotViet – **nhà tài trợ đồng hành**" | lock click |
+| 5 | 6 | 11,6s | — | whip-pan + nhãn **02 · Chuẩn bị** | — | whoosh |
+| 6 | 6–8 | 11,6–15,5s | IMG_1313 (xếp máy) → ảnh IMG_1824 (quầy xong, ô 7) | list-reveal | "Từ sáng sớm, quầy đã sẵn sàng" + chip ✓ Máy POS D68 · ✓ Máy in hoá đơn · ✓ Màn hình QR · ✓ Loa báo thanh toán KV66 | pop mỗi chip |
+| 7 | 8 | **15,5s DROP** | — | light-leak-burn + nhãn **03 · Khách ghé thăm** | — | impact |
+| 8 | 8–10 | 15,5–19,4s | IMG_1787 (bếp trưởng IIPC) | beat-cut (2 cắt) | "Các bếp trưởng IIPC ghé thăm" | — |
+| 9 | 10–11,5 | 19,4–22,3s | IMG_1803 (bếp trưởng TBV) | focus-handoff vào | "Trò chuyện chuyện mở quán, vận hành bếp" | swoosh |
+| 10 | 11,5–13 | 22,3–25,2s | IMG_1723 (đầu bếp nước ngoài thử máy) | beat-cut | "Trải nghiệm tận tay máy bán hàng" | — |
+| 11 | 13–14 | 25,2–27,1s | IMG_1764 (chạm màn hình) | beat-cut | "Order, thanh toán vài chạm" | tick |
+| 12 | 14–15 | 27,1–29,0s | IMG_1774 (máy in) | beat-cut | "Hoá đơn, phiếu bếp in ngay" | click |
+| 13 | 15–16 | 29,0–31,0s | IMG_1581 (tư vấn) | focus-handoff vào | "Tư vấn cho từng chủ quán" | — |
+| 14 | 16–18 | 31,0–34,8s | 4 cắt nhanh dần (accelerando): IMG_1732 · IMG_1313 · ảnh IMG_1799 · ảnh IMG_1815 | beat-cut-accelerando | "Gian hàng luôn kín khách" | tick theo phách |
+| 15 | 18–20 | 34,8–38,7s | Ảnh IMG_1813 (bắt tay bếp trưởng) | freeze-annotate, hold ≥1s; 1 ô nhịp cuối là nhịp tim huy hiệu iris | "Cảm ơn các bếp trưởng đã ghé KiotViet!" | sparkle |
+| 16 | 20–25 | 38,7–48,4s | Màn kết | circle-match-iris → Outro | Logo · "Phần mềm & thiết bị bán hàng" · **Liên hệ em Hưng KiotViet** · **0327 012 877** · QR Zalo "Quét mã QR nhận ưu đãi" (giữ ≥5s để kịp quét) | soft whoosh → impact → sparkle |
+
+Tổng thời lượng **khoảng 48 giây** (dài hơn bản nháp 42 giây vì màn kết có QR cần giữ lâu để kịp quét). Xuất 2 bản: có BGM và chỉ SFX + tiếng hiện trường.
+Tiếng hiện trường giữ ở mức nền thấp (−18 dB dưới nhạc), riêng đoạn hook nhạc còn nhẹ thì cho tiếng hiện trường to hơn.
