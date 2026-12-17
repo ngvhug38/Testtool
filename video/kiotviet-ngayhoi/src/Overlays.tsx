@@ -124,9 +124,9 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string; vei
   const nudge = f > 80 ? Math.sin((f - 80) * 0.3) * 8 : 0;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <AbsoluteFill style={{ backdropFilter: `blur(${veil * 16}px)`, background: `rgba(240,242,246,${veil * 0.82})` }} />
+      <AbsoluteFill style={{ ...(veilFrom0 ? {} : { backdropFilter: `blur(${veil * 16}px)` }), background: `rgba(240,242,246,${veil * 0.82})` }} />
       <AbsoluteFill style={{ background: `radial-gradient(900px 700px at 50% 42%, rgba(0,178,255,${veil * 0.16}), transparent 70%)` }} />
-      <div style={{ position: 'absolute', left: 64, right: 64, top: 250, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+      <div style={{ position: 'absolute', left: 64, right: 64, top: 300, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
         <Img src={staticFile('img/logo-full.png')} style={{ height: 100, opacity: Math.min(1, logo * 1.4), transform: `scale(${0.7 + 0.3 * logo})` }} />
         <div style={{ marginTop: 40, fontSize: 52, fontWeight: 800, color: C.navy, opacity: head, transform: `translateY(${(1 - head) * 24}px)` }}>
           Phần mềm & thiết bị <span style={{ color: C.blue }}>bán hàng</span>
@@ -149,15 +149,15 @@ export const Outro: React.FC<{ start: number; name?: string; phone?: string; vei
         {/* Zalo QR (supplied by the user) — kept sharp and large enough to scan off a phone screen */}
         <div
           style={{
-            marginTop: 90, display: 'flex', alignItems: 'center', gap: 34, padding: 22, paddingRight: 40, borderRadius: 36, background: '#fff',
+            marginTop: 110, display: 'flex', alignItems: 'center', gap: 34, padding: 22, paddingRight: 40, borderRadius: 36, background: '#fff',
             boxShadow: '0 18px 48px rgba(12,45,94,0.18)', opacity: Math.min(1, qrT * 1.5), transform: `translateY(${(1 - qrT) * 50}px) scale(${0.85 + 0.15 * qrT})`,
           }}
         >
-          <Img src={staticFile('img/zalo-qr.jpg')} style={{ width: 300, height: 300, display: 'block', borderRadius: 12 }} />
+          <Img src={staticFile('img/zalo-qr.jpg')} style={{ width: 400, height: 400, display: 'block', borderRadius: 12 }} />
           <div style={{ textAlign: 'left' }}>
-            <div style={{ fontSize: 48, fontWeight: 900, color: C.navy, lineHeight: 1.15 }}>Quét mã QR</div>
-            <div style={{ fontSize: 48, fontWeight: 900, color: C.orange, lineHeight: 1.15 }}>nhận ưu đãi</div>
-            <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 10, fontSize: 32, fontWeight: 700, color: C.blue, transform: `translateX(${nudge}px)` }}>
+            <div style={{ fontSize: 52, fontWeight: 900, color: C.navy, lineHeight: 1.15 }}>Quét mã QR</div>
+            <div style={{ fontSize: 52, fontWeight: 900, color: C.orange, lineHeight: 1.15 }}>nhận ưu đãi</div>
+            <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 10, fontSize: 38, fontWeight: 700, color: C.blue, transform: `translateX(${nudge}px)` }}>
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke={C.blue} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
               Mở camera để quét
             </div>

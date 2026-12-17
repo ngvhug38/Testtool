@@ -91,7 +91,9 @@ const PieceBody: React.FC<{ p: Piece; music: boolean }> = ({ p, music }) => {
     case 'cta':
       return (
         <>
-          <Still src={p.src} zoomTo={1.06} />
+          <AbsoluteFill style={{ filter: 'blur(16px)' }}>
+            <Still src={p.src} zoomTo={1.06} />
+          </AbsoluteFill>
           <Outro start={6} veilFrom0 />
           <IrisRing />
         </>
@@ -156,11 +158,11 @@ const ProgramInfo: React.FC = () => {
       <div style={{ fontSize: 58, lineHeight: 1.12, fontWeight: 900, color: "#fff", whiteSpace: "nowrap", opacity: t, transform: `translateY(${(1 - t) * 20}px)` }}>
         Ngày hội Đầu bếp Hà Nội <span style={{ color: C.sky }}>lần 4</span>
       </div>
-      <div style={{ marginTop: 10, fontSize: 40, fontWeight: 700, color: 'rgba(255,255,255,0.88)', opacity: d, transform: `translateY(${(1 - d) * 16}px)` }}>17/12/2026 · CTM Palace, Hà Nội</div>
+      <div style={{ marginTop: 10, fontSize: 48, fontWeight: 700, color: 'rgba(255,255,255,0.9)', opacity: d, transform: `translateY(${(1 - d) * 16}px)` }}>17/12/2026 · CTM Palace, Hà Nội</div>
       <div
         style={{
           display: 'inline-block', marginTop: 16, padding: '8px 22px 12px', borderRadius: 999, background: `linear-gradient(135deg, ${C.sky}, ${C.blue})`, color: '#fff',
-          fontSize: 32, fontWeight: 800, opacity: Math.min(1, chip * 1.5), transform: `scale(${0.8 + 0.2 * chip})`, transformOrigin: 'left center',
+          fontSize: 40, fontWeight: 800, opacity: Math.min(1, chip * 1.5), transform: `scale(${0.8 + 0.2 * chip})`, transformOrigin: 'left center',
         }}
       >
         Công nghệ quản lý bếp – nhà hàng
@@ -206,14 +208,14 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
         <Sequence from={g(8) + 48} durationInFrames={g(16) - g(8) - 48} name="program-info">
           <ProgramInfo />
         </Sequence>
-        <Sequence from={g(24) + 26} durationInFrames={g(32) - g(24) - 28} name="setup-card">
+        <Sequence from={g(24) + 36} durationInFrames={g(32) - g(24) - 38} name="setup-card">
           <FeatureCard n={2} title="Từ sáng sớm, quầy đã sẵn sàng" top={318} delay={0}>
             <DeviceChips
               items={[
-                { label: 'Máy POS D68', at: g(27) - g(24) - 26 },
-                { label: 'Máy in hoá đơn KV804', at: g(28) - g(24) - 26 },
-                { label: 'Màn hình QR & VietQR', at: g(29) - g(24) - 26 },
-                { label: 'Két tiền', at: g(30) - g(24) - 26 },
+                { label: 'Máy POS D68', at: g(27) - g(24) - 36 },
+                { label: 'Máy in hoá đơn KV804', at: g(28) - g(24) - 36 },
+                { label: 'Màn hình QR & VietQR', at: g(29) - g(24) - 36 },
+                { label: 'Két tiền', at: g(30) - g(24) - 36 },
               ]}
             />
           </FeatureCard>

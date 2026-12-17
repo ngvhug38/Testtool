@@ -15,7 +15,7 @@ import { C } from './theme';
 const cl = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 export type Fx = 'none' | 'whipL' | 'whipR' | 'focus' | 'iris';
 export const FOCUS_OVERLAP = 14;
-export const IRIS = { pulse: 30, grow: 45, cx: 540, cy: 300, r0: 75, r1: 2100 };
+export const IRIS = { pulse: 30, grow: 45, cx: 540, cy: 350, r0: 75, r1: 2100 };
 export const WHIP = 8; // swing length, frames (card E: 8f)
 const W = 1080; // panels sit side by side, so the swing never shows a gap
 // streak strength over the swing: peaks mid-swing where the speed is highest
@@ -98,7 +98,7 @@ export const IrisRing: React.FC = () => {
   const o = interpolate(f, [0, 12, 34], [1, 1, 0], cl);
   if (o <= 0) return null;
   const r = interpolate(f, [0, 34], [70, 190], { ...cl, easing: Easing.out(Easing.cubic) });
-  const disc = interpolate(f, [0, 12, 22], [1, 1, 0], cl); // badge carries over until the end-card logo lands
+  const disc = interpolate(f, [0, 3, 9], [1, 1, 0], cl); // badge carries over until the end-card logo lands
   return (
     <>
       <div style={{ position: 'absolute', left: IRIS.cx - r, top: IRIS.cy - r, width: 2 * r, height: 2 * r, borderRadius: '50%', border: `8px solid ${C.sky}`, opacity: o }} />

@@ -128,7 +128,7 @@ export const ReticleLock: React.FC<{ cx: number; cy: number; w: number; h: numbe
   return (
     <AbsoluteFill style={{ pointerEvents: 'none', fontFamily: FONT }}>
       {f >= lock ? <div style={{ position: 'absolute', left: cx - w / 2 - 6, top: cy - h / 2 - 6, width: w + 12, height: h + 12, borderRadius: 12, background: '#fff', opacity: glow }} /> : null}
-      <div style={{ position: 'absolute', left: 0, top: 0, transform: `translate(${dx}px, ${dy}px)` }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translate(${dx}px, ${dy}px)` }}>
         {corners.map((c, i) => (
           <div key={i} style={{ position: 'absolute', left: c.x, top: c.y, transform: `scale(${c.sx}, ${c.sy})`, transformOrigin: '0 0', filter: 'drop-shadow(0 0 8px rgba(0,178,255,0.7))' }}>
             <div style={{ position: 'absolute', left: 0, top: 0, width: ARM, height: TH, background: C.blue, borderRadius: 2 }} />

@@ -72,7 +72,7 @@ export const DeviceChips: React.FC<{ items: { label: string; at: number }[] }> =
         const t = prog(f, it.at, 14, BACK);
         const open = prog(f, it.at - 2, 10);
         return (
-          <div key={it.label} style={{ height: 72 * open, marginTop: (i === 0 ? 20 : 14) * open }}>
+          <div key={it.label} style={{ height: 80 * open, marginTop: (i === 0 ? 20 : 14) * open }}>
             {chip(it, t, interpolate(f, [it.at, it.at + 6, it.at + 22], [0, 1, 0], cl))}
           </div>
         );
@@ -84,7 +84,7 @@ const chip = (it: { label: string }, t: number, lit: number) => (
           <div
             style={{
               display: 'flex', alignItems: 'center', gap: 16, padding: '12px 22px 12px 14px', borderRadius: 999, background: '#EEF5FF',
-              border: `2px solid rgba(0,111,255,${0.15 + lit * 0.6})`, fontSize: 36, fontWeight: 800, color: C.navy,
+              border: `2px solid rgba(0,111,255,${0.15 + lit * 0.6})`, fontSize: 44, fontWeight: 800, color: C.navy,
               opacity: Math.min(1, t * 1.6), transform: `translateX(${(1 - t) * 60}px) scale(${0.9 + 0.1 * t})`, fontFamily: FONT,
             }}
           >

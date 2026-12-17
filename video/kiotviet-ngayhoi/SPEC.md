@@ -118,3 +118,4 @@ Tiếng hiện trường giữ ở mức nền thấp (−18 dB dưới nhạc),
 - Chỗ nối phách 16 (poster diễn giả → tường nhà tài trợ) là cắt cứng đúng phách.
 - Nhạc: BGM âm lượng 0,34, tắt dần 1,5s cuối; tiếng hiện trường 0,55 ở hook, 0,12 sau đó. Bản không nhạc: tiếng hiện trường ×2 + SFX.
 - Tổng: 100 phách = 1452f = 48,4s.
+- Sau rà soát độc lập: sửa nhãn "Nhà tài trợ đồng hành" bị lệch khỏi khung; bỏ backdrop-filter ở màn kết (gây khung đen 1 frame khi mở iris); huy hiệu iris trùng tâm logo màn kết; đoạn cắt nhanh dùng cảnh đông khách (IMG_1787, 1581, 1803) thay ảnh trùng; chữ phụ ≥40px, chip 44px; QR 400px; chuẩn hoá âm lượng −14 LUFS, đỉnh −1,1 dBFS.
