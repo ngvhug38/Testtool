@@ -5,13 +5,16 @@ import React from 'react';
 import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SHOTS, SHOT_LIST, TOTAL, FPS, beatF, local, boothIn, SWALLOW } from './timeline';
 import { C, FONT, ensureFonts } from './theme';
-import { SFX } from './sfx';
+import { SFX, STORY_SFX } from './sfx';
 import { FeatureCard, Outro } from './Overlays';
 import { Captions, DeviceChips } from './Overlays2';
 import { BlockWipeA, BlurDefs, FOCUS_OVERLAP, Fx, IRIS, IrisAnchor, IrisRing, STEP_A, WHIP, fxStyle, irisClip } from './Transitions';
 import { ChapterLabel, CutShutter, FreezeAnnotate, LEAK, LightLeak, ReticleLock, SlowPushIn, SpotlightPoster, Still, leakPageFilter } from './Fx';
 
 ensureFonts();
+// 'story' variant (NgayHoiStory): a storytelling cold open — the climax first, frozen, then rewound — and narrator-style copy.
+const Story = React.createContext(false);
+const useStory = () => React.useContext(Story);
 const cl = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 const OUT = Easing.bezier(0.16, 1, 0.3, 1);
 const BACK = Easing.bezier(0.34, 1.45, 0.5, 1);
@@ -45,8 +48,10 @@ const Clip: React.FC<{ p: Piece; zoomTo?: number; music: boolean }> = ({ p, zoom
 const PROGRAM = { top: 1150 };
 const PieceBody: React.FC<{ p: Piece; music: boolean }> = ({ p, music }) => {
   const f = useCurrentFrame();
+  const story = useStory();
   switch (p.key) {
     case 'hook':
+      if (story) return <StoryHookPicture dur={p.dur} music={music} />;
       return (
         <SlowPushIn dur={p.dur}>
           <Clip p={p} zoomTo={1} music={music} />
@@ -119,6 +124,7 @@ export const BOOTHS = [
 ];
 const BoothWall: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
+  const story = useStory();
   const sw = interpolate(f, [dur - SWALLOW, dur], [0, 1], { ...cl, easing: Easing.in(Easing.cubic) });
   const breathe = interpolate(f, [boothIn(4), dur - SWALLOW], [1, 1.025], cl);
   const capT = prog(f, 4, 10, BACK);
@@ -158,13 +164,13 @@ const BoothWall: React.FC<{ dur: number }> = ({ dur }) => {
       {/* what the wall is */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 690, display: 'flex', justifyContent: 'center', zIndex: 3, opacity: capO }}>
         <div style={{ padding: '14px 30px 18px', borderRadius: 24, background: '#fff', color: C.navy, fontSize: 52, fontWeight: 900, textAlign: 'center', lineHeight: 1.15, whiteSpace: 'pre-line', transform: `scale(${0.8 + 0.2 * capT})`, opacity: Math.min(1, capT * 1.5), boxShadow: '0 18px 44px rgba(0,0,0,0.45)' }}>
-          {'Hàng loạt gian hàng\nẩm thực & thiết bị bếp…'}
+          {story ? 'Gian hàng nào cũng\nmang theo món ngon…' : 'Hàng loạt gian hàng\nẩm thực & thiết bị bếp…'}
         </div>
       </div>
       {/* the twist: one booth sells no dish */}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 1296, display: 'flex', justifyContent: 'center', zIndex: 3, opacity: kvO }}>
         <div style={{ padding: '14px 30px 18px', borderRadius: 24, background: `linear-gradient(135deg, ${C.sky}, ${C.blue})`, color: '#fff', fontSize: 52, fontWeight: 900, textAlign: 'center', lineHeight: 1.15, whiteSpace: 'pre-line', transform: `scale(${0.75 + 0.25 * kvT})`, opacity: Math.min(1, kvT * 1.5), boxShadow: '0 18px 44px rgba(0,111,255,0.5)' }}>
-          {'…và một quầy không bán món nào:\nKiotViet mang quầy thu ngân'}
+          {story ? '…riêng 5 người KiotViet\nmang theo một quầy thu ngân' : '…và một quầy không bán món nào:\nKiotViet mang quầy thu ngân'}
         </div>
       </div>
     </AbsoluteFill>
@@ -192,6 +198,7 @@ const StandeeRing: React.FC = () => {
 // payoff of the hook: the chef laughing at the POS screen
 const Payoff: React.FC = () => {
   const f = useCurrentFrame();
+  const story = useStory();
   const { durationInFrames: D } = useVideoConfig();
   const t = prog(f, 3, 12, BACK);
   const o = 1 - prog(f, D - 5, 5);
@@ -203,11 +210,84 @@ const Payoff: React.FC = () => {
           lineHeight: 1.15, fontWeight: 900, whiteSpace: 'nowrap', transform: `scale(${0.75 + 0.25 * t})`, opacity: Math.min(1, t * 1.5), boxShadow: '0 22px 50px rgba(0,111,255,0.45)',
         }}
       >
-        Đây là thứ các bếp trưởng
+        {story ? 'Và đây là khoảnh khắc' : 'Đây là thứ các bếp trưởng'}
         <br />
-        đã thử!
+        {story ? 'ở đầu video!' : 'đã thử!'}
       </div>
     </div>
+  );
+};
+
+// ---------- story cold open ----------
+// 0–20f: the climax plays (thumbs-up rising) → freeze on 14.0 s (same frame as the extracted still) with a desaturated punch-in
+// → "Vì sao?" → a 2-frame-per-image rewind through the day (VHS skew + scanlines + ⏪ badge) → step wipe to the hall at beat 8.
+export const FREEZE = 20;
+export const REWIND = { from: 78, step: 2 };
+const RW = ['img/ph-1551-thumb.jpg', 'img/rw/r0.jpg', 'img/rw/r1.jpg', 'img/rw/r2.jpg', 'img/rw/r3.jpg', 'img/rw/r4.jpg', 'img/rw/r5.jpg', 'img/ph-9393-set.jpg', 'img/ph-9392-counter.jpg', 'img/rw/r6.jpg', 'img/ph-9395-team.jpg', 'img/bo-lau.jpg', 'img/ev-hall.jpg'];
+const StoryHookPicture: React.FC<{ dur: number; music: boolean }> = ({ dur, music }) => {
+  const f = useCurrentFrame();
+  const k = Math.floor((f - REWIND.from) / REWIND.step);
+  if (f >= REWIND.from) {
+    const src = RW[Math.min(RW.length - 1, k)];
+    const skew = ((k * 37) % 11) - 5;
+    return (
+      <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
+        <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `translateX(${skew * 6}px) scale(1.06)`, filter: 'saturate(0.6) contrast(1.15) brightness(0.9)' }} />
+        <AbsoluteFill style={{ background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 3px, transparent 3px 7px)', mixBlendMode: 'multiply' }} />
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 860 + ((k * 53) % 300), height: 26, background: 'rgba(255,255,255,0.18)', transform: `translateX(${skew * 14}px)` }} />
+      </AbsoluteFill>
+    );
+  }
+  if (f < FREEZE) {
+    return (
+      <AbsoluteFill>
+        <OffthreadVideo src={staticFile('footage/IMG_1551.mp4')} startFrom={Math.round(13.35 * FPS)} volume={(x) => (music ? 0.5 : 0.9) * interpolate(x, [FREEZE - 5, FREEZE], [1, 0], cl)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </AbsoluteFill>
+    );
+  }
+  const z = interpolate(f, [FREEZE, FREEZE + 6, REWIND.from], [1.0, 1.06, 1.1], { ...cl, easing: OUT });
+  const flash = interpolate(f, [FREEZE, FREEZE + 4], [0.7, 0], cl);
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
+      <Img src={staticFile('img/ph-1551-thumb.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`, transformOrigin: '62% 38%', filter: 'saturate(0.55) contrast(1.08)' }} />
+      <AbsoluteFill style={{ background: `rgba(255,255,255,${flash})` }} />
+    </AbsoluteFill>
+  );
+};
+
+const StoryHookText: React.FC = () => {
+  const f = useCurrentFrame();
+  const a = prog(f, 4, 8);
+  const b = prog(f, 12, 12, BACK);
+  const c = prog(f, 26, 10);
+  const why = prog(f, 42, 10, BACK);
+  const rw = f >= REWIND.from;
+  const outT = rw ? 1 : 0;
+  const shake = f >= 12 && f < 20 ? Math.sin((f - 12) * 2.6) * (8 - (f - 12)) * 1.6 : 0;
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      <AbsoluteFill style={{ opacity: 1 - outT }}>
+        <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(10,26,51,${0.85 * a}) 0%, rgba(10,26,51,${0.6 * a}) 36%, rgba(10,26,51,0) 58%)` }} />
+        <div style={{ position: 'absolute', left: 64, right: 124, top: 250, display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+          <div style={{ fontSize: 54, whiteSpace: 'nowrap', fontWeight: 900, color: '#fff', opacity: a, transform: `translateY(${(1 - a) * 24}px)`, textShadow: '0 4px 18px rgba(0,0,0,0.4)' }}>Sắp mở quán? Xem trước đã:</div>
+          <div style={{ display: 'inline-block', whiteSpace: 'nowrap', fontSize: 58, lineHeight: 1.08, fontWeight: 900, color: '#fff', letterSpacing: -1, background: C.orange, borderRadius: 22, padding: '4px 24px 10px', marginTop: 18, boxShadow: '0 14px 36px rgba(255,138,0,0.45)', opacity: Math.min(1, b * 1.6), transform: `translateX(${shake}px) scale(${0.7 + 0.3 * b}) rotate(${(1 - b) * -4}deg)`, transformOrigin: 'left center' }}>
+            quầy duy nhất không bán món
+          </div>
+          <div style={{ marginTop: 22, fontSize: 58, lineHeight: 1.2, fontWeight: 900, color: '#fff', opacity: c, transform: `translateY(${(1 - c) * 24}px)`, textShadow: '0 4px 18px rgba(0,0,0,0.45)' }}>
+            lại được bếp trưởng HPC
+            <br />
+            giơ ngón cái.
+          </div>
+          <div style={{ marginTop: 26, fontSize: 92, fontWeight: 900, color: C.sky, opacity: why, transform: `scale(${0.6 + 0.4 * why})`, transformOrigin: 'left center', textShadow: '0 6px 24px rgba(0,0,0,0.5)' }}>Vì sao?</div>
+        </div>
+      </AbsoluteFill>
+      {rw ? (
+        <div style={{ position: 'absolute', left: 64, top: 260, display: 'flex', alignItems: 'center', gap: 14, padding: '10px 26px 14px', borderRadius: 16, background: 'rgba(0,0,0,0.6)', color: '#fff', fontSize: 52, fontWeight: 900, fontFamily: 'monospace, ' + FONT }}>
+          <svg width="56" height="40" viewBox="0 0 28 20"><path d="M14 2 L2 10 L14 18 Z M27 2 L15 10 L27 18 Z" fill="#fff" /></svg>
+          Tua lại sáng 17/12
+        </div>
+      ) : null}
+    </AbsoluteFill>
   );
 };
 
@@ -294,10 +374,13 @@ const visitCaptions = vc
 const PAYOFF = vc[vc.length - 1];
 
 // ---------- main ----------
-export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true, music = true }) => {
+export const Main: React.FC<{ sfx?: boolean; music?: boolean; variant?: 'recap' | 'story' }> = ({ sfx = true, music = true, variant = 'recap' }) => {
   const f = useCurrentFrame();
   const leakF = leakPageFilter(f - g(32));
+  const story = variant === 'story';
+  const cues = story ? STORY_SFX : SFX;
   return (
+    <Story.Provider value={story}>
     <AbsoluteFill style={{ background: '#000' }}>
       <BlurDefs />
       <AbsoluteFill style={{ filter: leakF }}>
@@ -308,7 +391,7 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
         ))}
         {/* overlays that belong to the picture (so the light leak burns over them too) */}
         <Sequence from={0} durationInFrames={g(8)} name="hook-text">
-          <HookText />
+          {story ? <StoryHookText /> : <HookText />}
         </Sequence>
         <Sequence from={g(8) + 12} durationInFrames={g(12) - g(8) - 12} name="program-info">
           <ProgramInfo />
@@ -318,7 +401,7 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
         </Sequence>
         {/* the card lives over IMG_1313 + the counter photo and clears before the set photo, whose standee gets the ring */}
         <Sequence from={g(23)} durationInFrames={g(27) - g(23)} name="setup-card">
-          <FeatureCard n={2} title={'Một quầy thu ngân thật,\nchờ bếp trưởng thử'} top={318} delay={0}>
+          <FeatureCard n={2} title={story ? 'Câu hỏi: liệu có\nbếp trưởng nào ghé?' : 'Một quầy thu ngân thật,\nchờ bếp trưởng thử'} top={318} delay={0}>
             <DeviceChips
               items={[
                 { label: 'Máy POS D68', at: 8 },
@@ -330,7 +413,7 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
           </FeatureCard>
         </Sequence>
         <Sequence from={SHOTS.visit.from} durationInFrames={SHOTS.visit.dur} name="visit-captions">
-          <Captions items={visitCaptions} />
+          <Captions items={story ? visitCaptions.map((c, i) => (i === 0 ? { ...c, text: 'Câu trả lời: có.\nHội trường kín người,\nbếp trưởng HPC vẫn dừng lại' } : c)) : visitCaptions} />
         </Sequence>
         <Sequence from={SHOTS.visit.from + PAYOFF.f} durationInFrames={PAYOFF.d} name="payoff">
           <Payoff />
@@ -339,13 +422,13 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
           <RushCaption />
         </Sequence>
         <Sequence from={g(8)} durationInFrames={g(20) - g(8)} name="ch01">
-          <ChapterLabel n="01" title="Ngày hội" reveal={STEP_A.end - STEP_A.lead - 2} demote={30} />
+          <ChapterLabel n={story ? "Sáng 17/12" : "01"} title={story ? "Ngày hội đầu bếp" : "Ngày hội"} reveal={STEP_A.end - STEP_A.lead - 2} demote={30} />
         </Sequence>
         <Sequence from={g(20)} durationInFrames={g(32) - g(20)} name="ch02">
-          <ChapterLabel n="02" title="Chuẩn bị" reveal={2} demote={20} cy={1090} />
+          <ChapterLabel n={story ? "Trước giờ mở cửa" : "02"} title={story ? "Quầy không bán món" : "Chuẩn bị"} reveal={2} demote={20} cy={1090} />
         </Sequence>
         <Sequence from={g(32)} durationInFrames={g(60) - g(32)} name="ch03">
-          <ChapterLabel n="03" title="Khách ghé thăm" reveal={6} demote={28} cy={1090} />
+          <ChapterLabel n={story ? "Rồi khách tới" : "03"} title={story ? "Bếp trưởng ghé" : "Khách ghé thăm"} reveal={6} demote={28} cy={1090} />
         </Sequence>
         <Sequence from={g(80) - IRIS.pulse} durationInFrames={IRIS.pulse} name="iris-anchor">
           <IrisAnchor />
@@ -364,12 +447,13 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
         />
       ) : null}
       {sfx
-        ? SFX.map((x, i) => (
+        ? cues.map((x, i) => (
             <Sequence key={i} from={x.from} durationInFrames={x.dur} name={`sfx:${x.note}`}>
               <Audio src={staticFile(`audio/sfx/${x.src}`)} volume={x.volume} />
             </Sequence>
           ))
         : null}
     </AbsoluteFill>
+    </Story.Provider>
   );
 };

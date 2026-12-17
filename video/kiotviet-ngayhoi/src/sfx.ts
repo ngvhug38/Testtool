@@ -61,3 +61,15 @@ export const SFX: Sfx[] = [
   at(g(80) + 6 + 40 + 30, 'sparkle.mp3', 0.25, 40, 'phone shine'),
   ...[84, 88].map((b) => at(g(b), 'pop.mp3', 0.3, 10, `end card bump b${b}`)),
 ];
+
+// story cut: same timeline from beat 8 on; the cold open gets its own cues (Main.tsx FREEZE = 20, REWIND = 78 + 2f per image)
+const FREEZE = 20, REWIND = 78;
+export const STORY_SFX: Sfx[] = [
+  at(12, 'hit-weak.mp3', 0.5, 14, 'chip "quầy duy nhất không bán món"'),
+  at(FREEZE, 'camera-shutter-hard.mp3', 0.5, 12, 'freeze frame'),
+  at(26, 'swoosh-quick.mp3', 0.3, 12, 'line 3'),
+  at(42, 'lock-quick.mp3', 0.5, 20, '"Vì sao?"'),
+  at(REWIND + 10, 'whoosh-swirl.mp3', 0.4, 14, 'rewind'),
+  ...[0, 4, 8, 12, 16].map((x) => at(REWIND + x, 'clock-tick-single.mp3', 0.3, 5, `rewind tick ${x}`)),
+  ...SFX.filter((x) => x.note !== 'chip "Đừng mở quán mới"' && x.note !== 'hook subline'),
+];

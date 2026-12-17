@@ -157,3 +157,24 @@ Same 96 beats (46.6 s), the beat-32 drop untouched.
 | 60 | payoff 1551 @13.0 | @13.35: the chef's thumbs-up; ends before the other brand's "GIẢM 20%" flyer |
 | 71–80 | "Bếp trưởng thử rồi…" | "Mở quán? Chọn KiotViet." (the standee slogan closes the hook loop) |
 | CTA | name line | em Hưng's face (crop of IMG_1824) + "người tư vấn cho các bếp trưởng" |
+
+## 10. Story cut (composition `NgayHoiStory`, prop `variant: 'story'`)
+Same 92-beat timeline as v3 from beat 8; only the cold open and the narrator copy change.
+
+**Hook (yt-script, hookscore.py).** Five storytelling hooks scored; kept the top two:
+- 62 WORKABLE · The Warning — "If you open a restaurant, watch this before you buy anything: on 17/12, HPC head chefs stopped at the one booth with no food."
+- 56 WORKABLE · Superlative / Impossible (**used**, it is the story one) — "If you open a restaurant, watch this first: on 17/12 the only booth with no food got a thumbs-up from HPC head chefs. Why?" (weakest: STAKES)
+
+On screen: "Sắp mở quán? Xem trước đã:" / chip "quầy duy nhất không bán món" / "lại được bếp trưởng HPC giơ ngón cái." / "Vì sao?"
+
+**Structure (flash-forward → rewind → linear story → loop closes):**
+| f / beats | beat of the story | picture |
+|---|---|---|
+| 0–20f | climax first | IMG_1551 13.35 s: the thumbs-up rises |
+| 20–78f | freeze + question | freeze on 14.0 s, desaturated punch-in, white flash, hook lines, "Vì sao?" |
+| 78–104f | rewind | "⏪ Tua lại sáng 17/12": 13 images back through the day, 2 f each, VHS skew + scanlines |
+| 8–20 | "Sáng 17/12 · Ngày hội đầu bếp" | hall → booth wall "Gian hàng nào cũng mang theo món ngon… / …riêng 5 người KiotViet mang theo một quầy thu ngân" |
+| 20–32 | "Trước giờ mở cửa · Quầy không bán món" | setup; card asks the tension question "Câu hỏi: liệu có bếp trưởng nào ghé?" |
+| 32–64 | "Rồi khách tới · Bếp trưởng ghé" | the drop answers it: "Câu trả lời: có. Hội trường kín người, bếp trưởng HPC vẫn dừng lại" … |
+| 60 | loop closes | the same thumbs-up, now in colour: "Và đây là khoảnh khắc ở đầu video!" |
+| 71–92 | moral + CTA | "Mở quán? Chọn KiotViet." → em Hưng CTA |

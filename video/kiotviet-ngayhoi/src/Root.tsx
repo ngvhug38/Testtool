@@ -4,5 +4,8 @@ import { Main } from './Main';
 import { TOTAL, FPS } from './timeline';
 
 export const Root: React.FC = () => (
+  <>
   <Composition id="NgayHoi" component={Main} durationInFrames={TOTAL} fps={FPS} width={1080} height={1920} defaultProps={{ sfx: true, music: true }} />
+  <Composition id="NgayHoiStory" component={Main} durationInFrames={TOTAL} fps={FPS} width={1080} height={1920} defaultProps={{ sfx: true, music: true, variant: 'story' as const }} />
+  </>
 );
