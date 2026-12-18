@@ -14,7 +14,8 @@ const L: Record<string, Line> = {
     { text: 'chỉ vài chạm!', a: 4.237, b: 4.876 } ] },
   intro: { file: 'l2', lead: 0.25, phrases: [
     { text: 'Xin chào cả nhà,\nem là Hưng, KiotViet đây.', a: 0.25, b: 2.81 },
-    { text: 'Hôm nay em hướng dẫn xuất hóa đơn\nđiện tử ngay trên app KiotViet.', a: 3.71, b: 6.64 } ] },
+    { text: 'Hôm nay em hướng dẫn\nxuất hóa đơn điện tử', a: 3.71, b: 5.5 },
+    { text: 'ngay trên app KiotViet.', a: 5.58, b: 6.64 } ] },
   b1: { file: 'l3', lead: 0.235, phrases: [
     { text: 'Bước 1: vào Bán hàng,', a: 0.235, b: 1.483 },
     { text: 'chọn sản phẩm lên đơn\nnhư bình thường.', a: 1.808, b: 3.393 } ] },
@@ -35,19 +36,20 @@ const L: Record<string, Line> = {
   result: { file: 'l8', lead: 0.227, tail: 0.7, phrases: [
     { text: 'Rất đơn giản!', a: 0.227, b: 0.961 },
     { text: 'Khách nhận ngay\nhóa đơn điện tử đầy đủ.', a: 1.877, b: 3.748 } ] },
-  cta: { file: 'l9', lead: 0.278, tail: 3.4, phrases: [
-    { text: 'Anh chị cần hỗ trợ,', a: 0.278, b: 1.127 },
-    { text: 'liên hệ ngay em Hưng KiotViet:', a: 1.385, b: 2.724 },
-    { text: '0327 012 877!', a: 3.098, b: 4.99 } ] },
+  cta: { file: 'l9', lead: 0.249, tail: 2.0, phrases: [
+    { text: 'Anh chị cần hỗ trợ,', a: 0.249, b: 1.199 },
+    { text: 'cứ liên hệ em nhé.', a: 1.522, b: 2.474 },
+    { text: 'Em là Hưng, KiotViet.', a: 3.412, b: 4.786 },
+    { text: 'Số điện thoại: 0327 012 877!', a: 5.752, b: 9.593 } ] },
 };
 
 // Picture: per segment, source cuts. `at` = seconds into the segment, `src` = source second (privacy-baked
 // footage/src-priv.mp4), `rate` = playback speed (retimed to fit the VO; < 0.1 = held frame with a push-in).
 type Cut = { at: number; src: number; rate?: number; zoom?: number };
 const CUTS: Record<string, Cut[]> = {
-  hook: [{ at: 0, src: 12.2 }, { at: 2.83, src: 20.6 }, { at: 4.13, src: 36.6, rate: 0.3 }],
-  intro: [{ at: 0, src: 0.0, rate: 0.317 }],
-  b1: [{ at: 0, src: 2.2, rate: 1.3 }],
+  hook: [{ at: 0, src: 12.2 }, { at: 2.83, src: 26.6 }, { at: 4.13, src: 20.6 }],
+  intro: [{ at: 0, src: 0.0, rate: 0.27 }, { at: 3.61, src: 36.35, rate: 0.3 }] /* dashboard (ends before the tap into Bán hàng), then the finished invoice as the promise */,
+  b1: [{ at: 0, src: 0.95, rate: 1.6 }],
   b2: [{ at: 0, src: 7.3, rate: 1.2, zoom: 1.1 }] /* source has a black band at the top here */,
   b3: [{ at: 0, src: 10.6, rate: 1.1 }],
   b4: [{ at: 0, src: 16.12, rate: 1.17 }],
