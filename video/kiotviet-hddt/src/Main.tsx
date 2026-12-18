@@ -93,6 +93,16 @@ const SegBody: React.FC<{ k: string; dur: number }> = ({ k, dur }) => {
   );
 };
 
+// The music drops out under the spoken name ("em là Hưng") so it is never masked by the bed.
+const NAME_AT: [string, number, number][] = [['intro', 1.32, 1.87], ['cta', 3.41, 3.99]]; // VO-file seconds
+const nameDuck = (f: number) =>
+  NAME_AT.reduce((v, [k, a, b]) => {
+    const s = SEG[k];
+    const lead = s.voFrom;
+    const x0 = lead + Math.round(a * FPS), x1 = lead + Math.round(b * FPS);
+    return v * interpolate(f, [x0 - 10, x0 - 2, x1 + 2, x1 + 10], [1, 0.08, 0.08, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  }, 1);
+
 export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true, music = true }) => (
   <AbsoluteFill style={{ background: '#000' }}>
     <BlurDefs />
@@ -122,7 +132,7 @@ export const Main: React.FC<{ sfx?: boolean; music?: boolean }> = ({ sfx = true,
       <Audio
         src={staticFile('audio/bgm.mp3')}
         startFrom={233}
-        volume={(f) => interpolate(f, [0, 10, TOTAL - 45, TOTAL - 1], [0, 0.13, 0.13, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
+        volume={(f) => interpolate(f, [0, 10, TOTAL - 45, TOTAL - 1], [0, 0.075, 0.075, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) * nameDuck(f)}
       />
     ) : null}
     {sfx
