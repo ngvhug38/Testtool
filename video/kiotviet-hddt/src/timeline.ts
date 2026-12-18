@@ -12,10 +12,9 @@ const L: Record<string, Line> = {
     { text: 'Khách cần hóa đơn điện tử ngay tại quầy?', a: 0.255, b: 2.037 },
     { text: 'Xuất ngay trên điện thoại,', a: 2.939, b: 3.961 },
     { text: 'chỉ vài chạm!', a: 4.237, b: 4.876 } ] },
-  intro: { file: 'l2', lead: 0.239, phrases: [
-    { text: 'Xin chào cả nhà, em là Hưng,', a: 0.239, b: 1.766 },
-    { text: 'phần mềm bán hàng\nKiotViet đây.', a: 2.068, b: 3.531 },
-    { text: 'Hôm nay em hướng dẫn xuất\nhóa đơn điện tử ngay trên app.', a: 4.426, b: 7.356 } ] },
+  intro: { file: 'l2', lead: 0.25, phrases: [
+    { text: 'Xin chào cả nhà,\nem là Hưng, KiotViet đây.', a: 0.25, b: 2.81 },
+    { text: 'Hôm nay em hướng dẫn xuất hóa đơn\nđiện tử ngay trên app KiotViet.', a: 3.71, b: 6.64 } ] },
   b1: { file: 'l3', lead: 0.235, phrases: [
     { text: 'Bước 1: vào Bán hàng,', a: 0.235, b: 1.483 },
     { text: 'chọn sản phẩm lên đơn\nnhư bình thường.', a: 1.808, b: 3.393 } ] },
@@ -44,12 +43,12 @@ const L: Record<string, Line> = {
 
 // Picture: per segment, source cuts. `at` = seconds into the segment, `src` = source second (privacy-baked
 // footage/src-priv.mp4), `rate` = playback speed (retimed to fit the VO; < 0.1 = held frame with a push-in).
-type Cut = { at: number; src: number; rate?: number };
+type Cut = { at: number; src: number; rate?: number; zoom?: number };
 const CUTS: Record<string, Cut[]> = {
   hook: [{ at: 0, src: 12.2 }, { at: 2.83, src: 20.6 }, { at: 4.13, src: 36.6, rate: 0.3 }],
-  intro: [{ at: 0, src: 0.45, rate: 0.03 }],
-  b1: [{ at: 0, src: 1.0, rate: 1.6 }],
-  b2: [{ at: 0, src: 7.3, rate: 1.2 }],
+  intro: [{ at: 0, src: 0.0, rate: 0.317 }],
+  b1: [{ at: 0, src: 2.2, rate: 1.3 }],
+  b2: [{ at: 0, src: 7.3, rate: 1.2, zoom: 1.1 }] /* source has a black band at the top here */,
   b3: [{ at: 0, src: 10.6, rate: 1.1 }],
   b4: [{ at: 0, src: 16.12, rate: 1.17 }],
   b5: [{ at: 0, src: 23.0, rate: 2.2 }, { at: 2.85, src: 29.95, rate: 1.48 }],
@@ -59,7 +58,7 @@ const CUTS: Record<string, Cut[]> = {
 
 export type Seg = {
   key: string; from: number; dur: number; voFrom: number; voFile: string;
-  cuts: { from: number; dur: number; src: number; rate: number }[];
+  cuts: { from: number; dur: number; src: number; rate: number; zoom: number }[];
   captions: { text: string; from: number; to: number }[]; // frames, segment-local
 };
 const ORDER = ['hook', 'intro', 'b1', 'b2', 'b3', 'b4', 'b5', 'result', 'cta'];
@@ -75,7 +74,7 @@ export const SEGS: Seg[] = ORDER.map((key) => {
   const cuts = CUTS[key].map((c, i, arr) => {
     const a = f(c.at);
     const b = i + 1 < arr.length ? f(arr[i + 1].at) : dur;
-    return { from: a, dur: b - a, src: c.src, rate: c.rate ?? 1 };
+    return { from: a, dur: b - a, src: c.src, rate: c.rate ?? 1, zoom: c.zoom ?? 1 };
   });
   const captions = l.phrases.map((p, i) => ({ text: p.text, from: local(p.a) - 2, to: i + 1 < l.phrases.length ? local(l.phrases[i + 1].a) - 2 : Math.min(dur, local(p.b) + 12) }));
   t += durS;

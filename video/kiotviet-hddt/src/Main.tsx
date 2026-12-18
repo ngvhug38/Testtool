@@ -16,10 +16,10 @@ ensureFonts();
 
 // One source cut, retimed (`rate`) to fit the VO, with a slow push-in so handheld footage reads as a camera
 // move. The clip's own audio (another person's narration) is never played: muted, and the file has no track.
-const Footage: React.FC<{ src: number; rate: number; zoomTo?: number }> = ({ src, rate, zoomTo = 1.05 }) => {
+const Footage: React.FC<{ src: number; rate: number; zoomFrom?: number; zoomTo?: number }> = ({ src, rate, zoomFrom = 1, zoomTo = 1.05 }) => {
   const f = useCurrentFrame();
   const { durationInFrames: D } = useVideoConfig();
-  const s = interpolate(f, [0, D], [1, zoomTo]);
+  const s = interpolate(f, [0, D], [zoomFrom, zoomFrom * zoomTo]);
   return (
     <AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: '50% 45%' }}>
       <OffthreadVideo src={staticFile('footage/src-priv.mp4')} startFrom={Math.round(src * FPS)} playbackRate={rate} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -76,7 +76,7 @@ const SegBody: React.FC<{ k: string; dur: number }> = ({ k, dur }) => {
     <AbsoluteFill style={{ ...fxStyle(f, dur, inFx, outFx), clipPath: inFx === 'iris' ? irisClip(f) : undefined, overflow: 'hidden' }}>
       {s.cuts.map((c, i) => (
         <Sequence key={i} from={c.from} durationInFrames={c.dur + (i === s.cuts.length - 1 ? EXTRA[outFx] : 0)} name={`cut@${c.src}s`}>
-          <Footage src={c.src} rate={c.rate} zoomTo={k === 'result' ? 1.14 : k === 'intro' || k === 'cta' ? 1.08 : 1.05} />
+          <Footage src={c.src} rate={c.rate} zoomFrom={c.zoom} zoomTo={k === 'result' ? 1.14 : k === 'cta' ? 1.08 : 1.05} />
         </Sequence>
       ))}
       <AbsoluteFill style={{ opacity: outFx === 'iris' ? interpolate(f, [dur - IRIS.pulse - 8, dur - IRIS.pulse], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : outFx === 'focus' ? interpolate(f, [dur - 2, dur + 3], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1 }}>
