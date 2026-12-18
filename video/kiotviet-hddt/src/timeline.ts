@@ -1,6 +1,7 @@
 // Single source of truth for timing — e-invoice-on-mobile tutorial, cut to a NEW voiceover in em Hưng's name.
 // The source clip's narration (another person) is never used; a music bed sits under the VO.
-// VO lines: public/audio/vo/l1..l9.mp3 (Edge TTS vi-VN-NamMinhNeural, +10%). `lead` = leading silence,
+// VO lines: public/audio/vo/l1..l9.mp3 (Edge TTS vi-VN-NamMinhNeural, +10%; l9 +5%). The brand is written
+// "Kiốt Việt" in the TTS text so it is read the Vietnamese way (Ki-ốt Việt), not as English "Kiô-vic". `lead` = leading silence,
 // phrases = measured speech spans (silencedetect −40 dB / 0.15 s), one per caption phrase.
 export const FPS = 30;
 const PRE = 0.15; // speech starts this long after its segment starts
@@ -12,10 +13,10 @@ const L: Record<string, Line> = {
     { text: 'Khách cần hóa đơn điện tử ngay tại quầy?', a: 0.255, b: 2.037 },
     { text: 'Xuất ngay trên điện thoại,', a: 2.939, b: 3.961 },
     { text: 'chỉ vài chạm!', a: 4.237, b: 4.876 } ] },
-  intro: { file: 'l2', lead: 0.25, phrases: [
-    { text: 'Xin chào cả nhà,\nem là Hưng, KiotViet đây.', a: 0.25, b: 2.81 },
-    { text: 'Hôm nay em hướng dẫn\nxuất hóa đơn điện tử', a: 3.71, b: 5.5 },
-    { text: 'ngay trên app KiotViet.', a: 5.58, b: 6.64 } ] },
+  intro: { file: 'l2', lead: 0.244, phrases: [
+    { text: 'Xin chào cả nhà,\nem là Hưng, KiotViet đây.', a: 0.244, b: 2.878 },
+    { text: 'Hôm nay em hướng dẫn\nxuất hóa đơn điện tử', a: 3.794, b: 5.58 },
+    { text: 'ngay trên app KiotViet.', a: 5.66, b: 6.77 } ] },
   b1: { file: 'l3', lead: 0.235, phrases: [
     { text: 'Bước 1: vào Bán hàng,', a: 0.235, b: 1.483 },
     { text: 'chọn sản phẩm lên đơn\nnhư bình thường.', a: 1.808, b: 3.393 } ] },
@@ -37,10 +38,10 @@ const L: Record<string, Line> = {
     { text: 'Rất đơn giản!', a: 0.227, b: 0.961 },
     { text: 'Khách nhận ngay\nhóa đơn điện tử đầy đủ.', a: 1.877, b: 3.748 } ] },
   cta: { file: 'l9', lead: 0.249, tail: 2.0, phrases: [
-    { text: 'Anh chị cần hỗ trợ,', a: 0.249, b: 1.199 },
-    { text: 'cứ liên hệ em nhé.', a: 1.522, b: 2.474 },
-    { text: 'Em là Hưng, KiotViet.', a: 3.412, b: 4.786 },
-    { text: 'Số điện thoại: 0327 012 877!', a: 5.752, b: 9.593 } ] },
+    { text: 'Anh chị cần hỗ trợ,', a: 0.249, b: 1.198 },
+    { text: 'cứ liên hệ em nhé.', a: 1.521, b: 2.47 },
+    { text: 'Em là Hưng, KiotViet.', a: 3.407, b: 4.827 },
+    { text: 'Số điện thoại: 0327 012 877!', a: 5.79, b: 9.627 } ] },
 };
 
 // Picture: per segment, source cuts. `at` = seconds into the segment, `src` = source second (privacy-baked

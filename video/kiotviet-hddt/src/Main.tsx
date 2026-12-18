@@ -94,7 +94,7 @@ const SegBody: React.FC<{ k: string; dur: number }> = ({ k, dur }) => {
 };
 
 // The music drops out under the spoken name ("em là Hưng") so it is never masked by the bed.
-const NAME_AT: [string, number, number][] = [['intro', 1.32, 1.87], ['cta', 3.41, 3.99]]; // VO-file seconds
+const NAME_AT: [string, number, number][] = [['intro', 1.3, 1.84], ['cta', 3.41, 3.99]]; // VO-file seconds
 const nameDuck = (f: number) =>
   NAME_AT.reduce((v, [k, a, b]) => {
     const s = SEG[k];
