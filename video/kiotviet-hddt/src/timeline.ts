@@ -1,7 +1,8 @@
 // Single source of truth for timing — e-invoice-on-mobile tutorial, cut to a NEW voiceover in em Hưng's name.
 // The source clip's narration (another person) is never used; a music bed sits under the VO.
 // VO lines: public/audio/vo/l1..l9.mp3 (Edge TTS vi-VN-NamMinhNeural, +10%; l9 +5%). The brand is written
-// "Kiốt Việt" in the TTS text so it is read the Vietnamese way (Ki-ốt Việt), not as English "Kiô-vic". `lead` = leading silence,
+// "Kiốt Việt" in the TTS text, and the phone number as digit words ("không ba hai bảy, không một hai, tám bảy bảy")
+// so every group is read digit by digit, so it is read the Vietnamese way (Ki-ốt Việt), not as English "Kiô-vic". `lead` = leading silence,
 // phrases = measured speech spans (silencedetect −40 dB / 0.15 s), one per caption phrase.
 export const FPS = 30;
 const PRE = 0.15; // speech starts this long after its segment starts
@@ -40,8 +41,8 @@ const L: Record<string, Line> = {
   cta: { file: 'l9', lead: 0.249, tail: 2.0, phrases: [
     { text: 'Anh chị cần hỗ trợ,', a: 0.249, b: 1.198 },
     { text: 'cứ liên hệ em nhé.', a: 1.521, b: 2.47 },
-    { text: 'Em là Hưng, KiotViet.', a: 3.407, b: 4.827 },
-    { text: 'Số điện thoại: 0327 012 877!', a: 5.79, b: 9.627 } ] },
+    { text: 'Em là Hưng, KiotViet.', a: 3.407, b: 4.836 },
+    { text: 'Số điện thoại: 0327 012 877!', a: 5.8, b: 9.33 } ] },
 };
 
 // Picture: per segment, source cuts. `at` = seconds into the segment, `src` = source second (privacy-baked
