@@ -73,6 +73,7 @@ h2 small{font-weight:500;font-size:8.5pt;color:var(--muted)}
 .mx td.rowh{background:var(--panel);border-radius:2.5mm;padding:2mm 2.5mm;vertical-align:middle}
 .rowh b{display:block;color:var(--navy);font-size:9.3pt;line-height:1.2;font-weight:800}
 .rowh span{display:block;font-size:7.3pt;color:var(--muted);line-height:1.3}
+.rowh .lp{color:var(--navy);font-weight:600;margin-top:.8mm}
 .cell{border:1.5px solid var(--line);border-radius:2.5mm;padding:2mm 2.3mm;vertical-align:top;position:relative;background:#fff}
 .cell.na{background:#FAFBFD;color:#A9B4C6;text-align:center;vertical-align:middle;font-size:8pt}
 .cell .pm{font-size:11.5pt;font-weight:800;color:var(--navy);line-height:1.15;white-space:nowrap}
@@ -136,8 +137,8 @@ h2 small{font-weight:500;font-size:8.5pt;color:var(--muted)}
 /* appendix tables */
 .at{width:100%;border-collapse:separate;border-spacing:0;font-size:7.9pt;border:1.5px solid var(--line);border-radius:2.5mm;overflow:hidden;margin-bottom:2.5mm}
 .at caption{text-align:left;font-weight:800;color:var(--navy);font-size:8.8pt;padding:0 0 1mm}
-.at th{background:var(--head);color:var(--navy);font-weight:700;padding:1.3mm 2mm;text-align:right;white-space:nowrap}
-.at td{padding:1.2mm 2mm;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.at th{background:var(--head);color:var(--navy);font-weight:700;padding:1.1mm 2mm;text-align:right;white-space:nowrap}
+.at td{padding:1mm 2mm;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 .at th:first-child,.at td:first-child{text-align:left}
 .at td:first-child{font-weight:700;color:var(--navy)}
 .at td.f{font-weight:800;color:var(--navy)}
@@ -207,7 +208,7 @@ h2 small{font-weight:500;font-size:8.5pt;color:var(--muted)}
   </div>
 
   <h2>Bảng giá cho 1 nhà thuốc <small>— số lớn là chi phí mỗi tháng</small></h2>
-  <div class="lead">Giá/tháng = tổng tiền ÷ (số tháng của gói + tháng tặng). Dòng nhỏ: tổng tiền · tổng số tháng sử dụng.</div>
+  <div class="lead">Giá/tháng = tổng tiền ÷ (số tháng của gói + tháng tặng). “Tiết kiệm” tính so với giá gốc theo tháng ghi dưới tên gói.</div>
   <table class="mx" id="mx1"></table>
   <div class="legend">
     <span><i class="sw" style="border:2px solid var(--green);background:#F6FCF5"></i>Tiết kiệm nhất trong gói</span>
@@ -281,6 +282,7 @@ h2 small{font-weight:500;font-size:8.5pt;color:var(--muted)}
       <li>Giá bao gồm phần mềm quản lý bán hàng, sổ sách kế toán, hoá đơn điện tử, chữ ký số, phần mềm kế toán hộ kinh doanh và bộ 14 sổ GPP (riêng <b>gói Cơ bản</b> không gồm hoá đơn điện tử, chữ ký số, phần mềm kế toán).</li>
       <li>Tháng tặng thêm được cộng vào thời hạn sử dụng. Chính sách gói Cơ bản chỉ áp dụng trong tháng 12/2026.</li>
       <li>Giá nhiều cửa hàng = đơn giá cửa hàng thứ nhất + (số cửa hàng thêm × đơn giá mỗi cửa hàng thêm) − khuyến mãi. Ví dụ Chuyên nghiệp 4 cửa hàng, 1 năm: 3.960.000 + 3 × 3.240.000 − 1.000.000 = 12.680.000đ.</li>
+      <li>Giá gốc mỗi tháng: Cao cấp 490.000đ (cửa hàng thứ nhất), 375.000đ (từ cửa hàng thứ 2); Chuyên nghiệp 330.000đ / 270.000đ; Hỗ trợ 270.000đ.</li>
       <li>Bộ 3 thiết bị gồm máy in hoá đơn KV804, máy quét mã vạch XL6500, màn loa thông báo QR KV66.</li>
       <li>Combo 5 cửa hàng gói Cao cấp: tặng 60.000 hoá đơn điện tử/năm cho mỗi cửa hàng, kèm chữ ký số và phần mềm kế toán; không tặng thiết bị.</li>
           </ul>
@@ -298,6 +300,8 @@ document.querySelectorAll('.d-to').forEach(e => e.textContent = fd(TO));
 
 /* ===== Dữ liệu gốc: [năm, giá sau KM, tháng tặng, thiết bị tặng] ===== */
 const B3 = 'Bộ 3 thiết bị';
+/* Giá gốc mỗi tháng: [cửa hàng thứ nhất, mỗi cửa hàng thêm] */
+const LIST = {cb:[1990000/12], ht:[270000], cn:[330000,270000], cc:[490000,375000]};
 const ONE = [
   {id:'cb', name:'Cơ bản', sub:'Không gồm HĐĐT', t:[[1,1990000,0,''],[2,3980000,0,'KV804']]},
   {id:'ht', name:'Hỗ trợ', sub:'10.000 HĐĐT/năm', t:[[1,3240000,0,''],[2,5480000,0,'KV804'],[3,9720000,6,'KV66'],[5,13500000,6,'KV66']]},
@@ -311,6 +315,8 @@ const MULTI = [
   {id:'cb5', name:'Combo Cao cấp', sub:'5 cửa hàng', n:5, t:[[1,14500000,0,''],[2,28000000,0,''],[3,42000000,0,''],[5,65000000,0,'']]},
 ];
 const YEARS = [1,2,3,5];
+ONE.forEach(g => g.list = LIST[g.id][0]);
+MULTI.forEach(g => { const L = LIST[g.id === 'cb5' ? 'cc' : g.id.slice(0,2)]; g.list = (L[0] + (g.n-1)*L[1]) / g.n; });
 const vnd = x => Math.round(x).toLocaleString('vi-VN').replace(/,/g,'.');
 const months = r => r[0]*12 + r[2];
 const pm = r => r[1] / months(r);
@@ -323,7 +329,7 @@ function matrix(el, rows, perStore){
     const unit = r => pm(r) / (perStore ? g.n : 1);
     const best = Math.min(...g.t.map(unit));
     const base = unit(g.t[0]);
-    h += `<tr><td class="rowh"><b>${g.name}</b><span>${g.sub}</span></td>`;
+    h += `<tr><td class="rowh"><b>${g.name}</b><span>${g.sub}</span>${g.id==='cb'?'':`<span class="lp">Giá gốc${perStore?'/CH':''}:<br>${vnd(g.list)}đ/tháng</span>`}</td>`;
     YEARS.forEach(y => {
       const r = g.t.find(x => x[0] === y);
       if (!r) { h += '<td class="cell na">Không áp dụng</td>'; return; }
@@ -333,12 +339,9 @@ function matrix(el, rows, perStore){
       else if (g.id !== 'cb' && Math.abs(u - best) < 1) { cls += ' win'; flag = '<i class="flag g">TIẾT KIỆM NHẤT</i>'; }
       if (perStore && Math.abs(u - globalMin) < 1) flag = '<i class="flag g">RẺ NHẤT / CỬA HÀNG</i>';
       let cmp = '';
-      if (y > 1) {
-        const d = (base - u) / base * 100;
-        cmp = Math.abs(d) < 0.5 ? '<div class="cmp" style="color:var(--muted)">= giá mua 1 năm</div>'
-            : d > 0 ? `<div class="cmp up">▼ rẻ hơn 1 năm ${d.toFixed(0)}%</div>`
-                    : `<div class="cmp down">▲ cao hơn 1 năm ${(-d).toFixed(0)}%</div>`;
-      }
+      const sv = (g.list - u) / g.list * 100;
+      if (sv >= 0.5) cmp += `<div class="cmp up">▼ tiết kiệm ${sv.toFixed(0)}%</div>`;
+      if (y > 1 && u > base * 1.005) cmp += `<div class="cmp down">▲ cao hơn 1 năm ${((u/base-1)*100).toFixed(0)}%</div>`;
       const tags = (r[2] ? `<i class="tg m">+${r[2]} tháng</i>` : '') + (r[3] ? `<i class="tg d">${r[3]===B3?'3 thiết bị':r[3]}</i>` : '');
       h += `<td class="${cls}">${flag}<div class="pm">${vnd(u)}<small>đ${perStore?'/CH':''}/tháng</small></div><div class="tot">${vnd(r[1])}đ · ${months(r)} tháng</div>${cmp}${tags?`<div class="tags">${tags}</div>`:''}</td>`;
     });
@@ -366,7 +369,7 @@ document.getElementById('picks').innerHTML = pickData.map(p => {
   const r = p.g.t.find(x=>x[0]===p.y);
   const u = pm(r) / (p.chain ? p.g.n : 1);
   return `<div class="pick${p.best?' best':''}"><div class="for">${p.for}</div><div class="name">${p.g.name} ${p.y} năm</div>
-  <div class="pm">${vnd(u)}<small>đ${p.chain?'/CH':''}/tháng</small></div><div class="tot">Tổng ${vnd(r[1])}đ · ${months(r)} tháng</div><div class="why">✓ ${p.why}</div></div>`;
+  <div class="tot"><s>Giá gốc ${vnd(p.g.list)}đ</s> <b style="color:var(--green)">−${((1-u/p.g.list)*100).toFixed(0)}%</b></div><div class="pm" style="margin-top:0">${vnd(u)}<small>đ${p.chain?'/CH':''}/tháng</small></div><div class="tot">Tổng ${vnd(r[1])}đ · ${months(r)} tháng</div><div class="why">✓ ${p.why}</div></div>`;
 }).join('');
 document.getElementById('cb-pm').textContent = vnd(pm(ONE[0].t[0])) + 'đ';
 
