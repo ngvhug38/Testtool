@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo giá KiotViet – Ngành Nhà thuốc (T12/2026)</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --navy:#0C2D5E; --blue:#0070F4; --sky:#00B2FF; --green:#0E8A24; --green-bg:#E3F6DF;
+  --orange:#D96F00; --orange-bg:#FFF1E0; --red:#C8102E;
+  --text:#33415C; --muted:#5B6B85; --panel:#F1F5FB; --line:#DDE4EF; --head:#E3ECF9;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#E9EEF5}
+body{font-family:'Be Vietnam Pro',Arial,sans-serif;color:var(--text);font-size:10pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page>*{flex-shrink:0}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;padding:14mm 14mm 16mm;display:flex;flex-direction:column}
+@media print{html,body{background:#fff}.page{margin:0;box-shadow:none;page-break-after:always}}
+@media screen{.page{box-shadow:0 4px 24px rgba(12,45,94,.12)}}
+
+/* header & footer */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding-bottom:5mm;border-bottom:2px solid var(--line)}
+.hdr img{height:11mm}
+.hdr .meta{text-align:right;font-size:8.5pt;color:var(--muted)}
+.hdr .meta b{display:block;color:var(--navy);font-size:10pt;letter-spacing:.5px}
+.ftr{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2.5mm}
+
+/* hero */
+.hero{margin-top:5mm;border-radius:5mm;padding:5.5mm 8mm;background:linear-gradient(120deg,#0070F4 0%,#00B2FF 100%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-18mm;top:-18mm;width:70mm;height:70mm;border-radius:50%;background:rgba(255,255,255,.10)}
+.hero .eyebrow{font-size:8.5pt;font-weight:700;letter-spacing:2px;opacity:.9}
+.hero h1{margin:1.5mm 0 1.5mm;font-size:22pt;font-weight:800;line-height:1.15;letter-spacing:-.3px}
+.hero p{margin:0;font-size:10pt;max-width:135mm;opacity:.95}
+.hero .tag{display:inline-block;margin-top:3.5mm;background:#fff;color:var(--blue);font-weight:700;font-size:8.5pt;padding:1.2mm 3.5mm;border-radius:99px}
+
+h2{font-size:13.5pt;font-weight:800;color:var(--navy);margin:5mm 0 2.5mm;display:flex;align-items:center;gap:3mm}
+h2:before{content:"";width:5mm;height:5mm;border-radius:1.2mm;background:linear-gradient(135deg,var(--blue),var(--sky));flex:none}
+h2 small{font-weight:500;font-size:9pt;color:var(--muted)}
+
+/* included */
+.incl{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}
+.incl div{border:1.5px solid var(--line);border-radius:3mm;padding:2mm 3mm;display:flex;gap:2.5mm;align-items:center;font-weight:700;color:var(--navy);font-size:9.2pt;line-height:1.25}
+.incl svg{width:7mm;height:7mm;flex:none}
+.incl .hl{background:var(--green-bg);border-color:#BFE6B7}
+
+/* 14 sổ */
+.books{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;background:var(--panel);border-radius:4mm;padding:2mm 5mm}
+.book{display:flex;gap:2.5mm;padding:1.15mm 0;border-bottom:1px solid var(--line)}
+.book:nth-last-child(-n+2){border-bottom:none}
+.book .n{flex:none;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--blue);color:#fff;font-size:7.5pt;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:.3mm}
+.book b{color:var(--navy);font-size:9pt;display:block;line-height:1.3}
+.book span{font-size:8pt;color:var(--muted);line-height:1.35;display:block}
+.adv{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:2.5mm}
+.adv div{border:1.5px dashed #B8CBE6;border-radius:3mm;padding:2.5mm 3.5mm;font-size:8.2pt;color:var(--muted)}
+.adv b{display:block;color:var(--navy);font-size:9pt}
+
+/* package header */
+.pkg{display:flex;align-items:center;gap:3mm;margin:6mm 0 2.5mm;flex-wrap:wrap}
+.pkg .name{font-size:14pt;font-weight:800;color:var(--navy)}
+.pkg .chip{font-size:8pt;font-weight:700;padding:1mm 3mm;border-radius:99px}
+.c-blue{background:#E6F0FE;color:#0052B4}
+.c-green{background:var(--green-bg);color:var(--green)}
+.c-orange{background:var(--orange-bg);color:var(--orange)}
+.c-grey{background:#EEF1F6;color:var(--muted)}
+.sub{font-size:9.5pt;font-weight:700;color:var(--blue);margin:3mm 0 1.5mm}
+
+/* tables */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:9pt;border:1.5px solid var(--line);border-radius:3mm;overflow:hidden}
+th{background:var(--head);color:var(--navy);font-weight:700;text-align:right;padding:2mm 3mm;font-size:8.3pt;white-space:nowrap}
+td{padding:2mm 3mm;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:700;color:var(--navy)}
+tr:nth-child(even) td{background:#FAFBFE}
+.km{color:var(--green);font-weight:600}
+.plus{display:inline-block;background:var(--orange-bg);color:var(--orange);font-weight:700;border-radius:99px;padding:.3mm 2.2mm;font-size:8pt}
+.final{font-weight:800;color:var(--red);font-size:10pt}
+.gift{font-size:8pt;font-weight:600;color:var(--green);text-align:left;white-space:normal}
+.dash{color:#A9B4C6}
+.c{text-align:center !important}
+
+/* callouts */
+.devices{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:2mm}
+.dev{border-radius:3mm;background:var(--panel);padding:3mm 3.5mm;display:flex;gap:3mm;align-items:center}
+.dev svg{width:9mm;height:9mm;flex:none}
+.dev b{display:block;color:var(--navy);font-size:9pt;line-height:1.25}
+.dev span{font-size:8pt;color:var(--muted)}
+.notes{margin-top:5mm;font-size:8.5pt;color:var(--muted);background:#FBFCFE;border-left:3px solid var(--blue);padding:3mm 4mm;border-radius:0 3mm 3mm 0}
+.notes ul{margin:1mm 0 0;padding-left:4.5mm}
+.notes li{margin:.6mm 0}
+.notes b{color:var(--navy)}
+.sign{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8mm;font-size:9pt}
+.sign div{border-top:1.5px solid var(--line);padding-top:2.5mm;color:var(--muted)}
+.sign b{color:var(--navy);display:block;margin-bottom:9mm}
+.line{display:block;border-bottom:1px dotted #B8C3D6;height:5.5mm}
+</style>
+</head>
+<body>
+
+<!-- ================= TRANG 1 ================= -->
+<section class="page">
+  <div class="hdr">
+    <img src="assets/logo-kiotviet.png" alt="KiotViet">
+    <div class="meta"><b>BÁO GIÁ PHẦN MỀM</b>Ngành Nhà thuốc · Áp dụng tháng 12/2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">GIẢI PHÁP CHO NHÀ THUỐC · BÁN BUÔN, BÁN LẺ</div>
+    <h1>Quản lý nhà thuốc chuẩn GPP<br>trên một phần mềm duy nhất</h1>
+    <p>Bán hàng theo lô – hạn dùng, xuất hoá đơn điện tử, ghi sổ kế toán và tự động lập đủ 14 sổ sách GPP, in ấn đúng biểu mẫu khi đoàn kiểm tra.</p>
+    <span class="tag">Tặng đến 60.000 hoá đơn điện tử/năm + bộ thiết bị bán hàng</span>
+  </div>
+
+  <h2>Trọn bộ phần mềm đã bao gồm</h2>
+  <div class="incl">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#0070F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Phần mềm quản lý bán hàng</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#0070F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 11h8M8 15h5"/></svg>Sổ sách kế toán</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#0070F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Hoá đơn điện tử</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#0070F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c3-1 4-6 6-6s1 5 3 5 2-3 4-3 2 2 5 2"/><path d="M3 21h18"/></svg>Chữ ký số</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#0070F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h2M12 18h4"/></svg>Phần mềm kế toán HKD</div>
+    <div class="hl"><svg viewBox="0 0 24 24" fill="none" stroke="#0E8A24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M10 8v6M7 11h6"/></svg>Bộ 14 sổ nhà thuốc chuẩn GPP</div>
+  </div>
+
+  <h2>Bộ 14 sổ sách GPP tự động <small>— dữ liệu tự tổng hợp từ giao dịch, in ấn chuẩn GPP</small></h2>
+  <div class="books">
+    <div class="book"><i class="n">1</i><div><b>Sổ mua bán thuốc</b><span>Ghi nhận lịch sử luân chuyển nhập – xuất thuốc tự động theo từng số lô</span></div></div>
+    <div class="book"><i class="n">2</i><div><b>Sổ theo dõi xuất – nhập thuốc</b><span>Báo cáo cân đối tồn đầu, nhập, xuất và tồn cuối theo từng số lô</span></div></div>
+    <div class="book"><i class="n">3</i><div><b>Sổ theo dõi hạn dùng</b><span>Quản lý thời hạn sử dụng các lô thuốc tồn kho theo lưới 12 tháng</span></div></div>
+    <div class="book"><i class="n">4</i><div><b>Sổ theo dõi thu hồi thuốc</b><span>Lập biên bản thu hồi, tiếp nhận trả lại và xử lý lô thuốc đình chỉ</span></div></div>
+    <div class="book"><i class="n">5</i><div><b>Sổ theo dõi nhiệt độ – độ ẩm</b><span>Theo dõi điều kiện bảo quản định kỳ 2 ca mỗi ngày theo chuẩn GPP</span></div></div>
+    <div class="book"><i class="n">6</i><div><b>Sổ theo dõi bán thuốc theo đơn</b><span>Quản lý chi tiết giao dịch bán thuốc theo đơn chỉ định của bác sĩ</span></div></div>
+    <div class="book"><i class="n">7</i><div><b>Sổ theo dõi thông tin bệnh nhân</b><span>Lưu trữ thông tin đơn thuốc, chẩn đoán bệnh và danh mục sử dụng</span></div></div>
+    <div class="book"><i class="n">8</i><div><b>Sổ kiểm tra chất lượng định kỳ và đột xuất</b><span>Lập biên bản đánh giá cảm quan, bao bì và chất lượng thuốc tại quầy</span></div></div>
+    <div class="book"><i class="n">9</i><div><b>Báo cáo Xuất nhập tồn thuốc kiểm soát đặc biệt</b><span>Theo dõi biến động xuất nhập tồn, hao hụt thuốc thuộc danh mục đặc biệt</span></div></div>
+    <div class="book"><i class="n">10</i><div><b>Sổ theo dõi vệ sinh</b><span>Đánh dấu công việc vệ sinh hằng ngày theo 7 hạng mục trong tháng</span></div></div>
+    <div class="book"><i class="n">11</i><div><b>Sổ theo dõi xử lý khiếu nại</b><span>Ghi nhận ý kiến phản hồi của khách hàng và phương hướng xử lý</span></div></div>
+    <div class="book"><i class="n">12</i><div><b>Sổ theo dõi phản ứng có hại (ADR)</b><span>Lập báo cáo phản ứng có hại của thuốc theo biểu mẫu Bộ Y tế</span></div></div>
+    <div class="book"><i class="n">13</i><div><b>Sổ theo dõi bán thuốc không theo đơn</b><span>Quản lý và tra cứu các giao dịch bán thuốc không kê đơn</span></div></div>
+    <div class="book"><i class="n">14</i><div><b>Thất thoát nhầm lẫn thuốc kiểm soát đặc biệt</b><span>Theo dõi số lượng lệch thừa thiếu thuốc đặc biệt sau khi cân bằng kho</span></div></div>
+  </div>
+  <div class="adv">
+    <div><b>Phân quyền sử dụng các loại sổ</b>Thiết lập quyền xem, lập, in hoặc xuất dữ liệu riêng cho từng nhân viên.</div>
+    <div><b>Hướng dẫn xử lý tình huống thường gặp</b>Lọc ngày, kê đơn thuốc và kiểm tra phân quyền truy cập chi nhánh.</div>
+  </div>
+
+  <div class="ftr"><span>KiotViet · Báo giá ngành Nhà thuốc</span><span>Trang 1/4</span></div>
+</section>
+
+<!-- ================= TRANG 2 ================= -->
+<section class="page">
+  <div class="hdr">
+    <img src="assets/logo-kiotviet.png" alt="KiotViet">
+    <div class="meta"><b>BẢNG GIÁ CHI TIẾT</b>Đơn vị: VNĐ · Áp dụng tháng 12/2026</div>
+  </div>
+
+  <h2>Ưu đãi theo từng gói</h2>
+  <table>
+    <tr><th>Gói</th><th class="c">Hoá đơn điện tử tặng</th><th style="text-align:left">Thiết bị tặng kèm</th></tr>
+    <tr><td>Gói Hỗ trợ</td><td class="c"><span class="km">10.000 HĐ/năm</span></td><td class="gift"><span class="dash">—</span></td></tr>
+    <tr><td>Gói Cơ bản</td><td class="c"><span class="dash">Không tặng</span></td><td class="gift">Gói 2 năm: 1 máy in hoá đơn KV804</td></tr>
+    <tr><td>Gói Chuyên nghiệp</td><td class="c"><span class="km">30.000 HĐ/năm</span></td><td class="gift">Gói 2, 3, 5 năm: Bộ 3 thiết bị bán hàng</td></tr>
+    <tr><td>Gói Cao cấp</td><td class="c"><span class="km">60.000 HĐ/năm</span></td><td class="gift">Gói 2, 3, 5 năm: Bộ 3 thiết bị bán hàng</td></tr>
+    <tr><td>Combo 5 cửa hàng Cao cấp</td><td class="c"><span class="km">60.000 HĐ/năm/cửa hàng</span></td><td class="gift"><span class="dash">Không tặng thiết bị</span></td></tr>
+  </table>
+
+  <!-- CƠ BẢN -->
+  <div class="pkg"><span class="name">Gói Cơ bản</span><span class="chip c-orange">Chính sách mới – chỉ áp dụng T12/2026</span><span class="chip c-grey">Không tặng HĐĐT, chữ ký số, phần mềm kế toán</span></div>
+  <table>
+    <tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Giá sau khuyến mãi</th><th style="text-align:left">Tặng thiết bị</th></tr>
+    <tr><td>1 năm</td><td>1.990.000</td><td class="dash">0</td><td class="final">1.990.000</td><td class="gift"><span class="dash">—</span></td></tr>
+    <tr><td>2 năm</td><td>3.980.000</td><td class="dash">0</td><td class="final">3.980.000</td><td class="gift">1 máy in hoá đơn KV804</td></tr>
+  </table>
+
+  <!-- CHUYÊN NGHIỆP -->
+  <div class="pkg"><span class="name">Gói Chuyên nghiệp</span><span class="chip c-green">Tặng 30.000 HĐĐT/năm</span><span class="chip c-blue">Gói 2, 3, 5 năm tặng Bộ 3 thiết bị</span></div>
+
+  <div class="sub">1 cửa hàng</div>
+  <table>
+    <tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Tặng thêm</th><th>Giá sau khuyến mãi</th><th style="text-align:left">Tặng thiết bị</th></tr>
+    <tr><td>1 năm</td><td>3.960.000</td><td class="km">−1.000.000</td><td class="dash">—</td><td class="final">2.960.000</td><td class="gift"><span class="dash">—</span></td></tr>
+    <tr><td>2 năm</td><td>7.920.000</td><td class="km">−1.500.000</td><td class="dash">—</td><td class="final">6.420.000</td><td class="gift">Bộ 3 thiết bị</td></tr>
+    <tr><td>3 năm</td><td>11.880.000</td><td class="dash">0</td><td><span class="plus">+6 tháng</span></td><td class="final">11.880.000</td><td class="gift">Bộ 3 thiết bị</td></tr>
+    <tr><td>5 năm</td><td>16.500.000</td><td class="dash">0</td><td><span class="plus">+8 tháng</span></td><td class="final">16.500.000</td><td class="gift">Bộ 3 thiết bị</td></tr>
+  </table>
+
+  <div class="sub">2 cửa hàng</div>
+  <table>
+    <tr><th>Thời hạn</th><th>Đơn giá CH1</th><th>Đơn giá CH2</th><th>Khuyến mãi</th><th>Tặng thêm</th><th>Giá sau khuyến mãi</th></tr>
+    <tr><td>1 năm</td><td>3.960.000</td><td>3.240.000</td><td class="km">−1.000.000</td><td class="dash">—</td><td class="final">6.200.000</td></tr>
+    <tr><td>2 năm</td><td>7.920.000</td><td>6.480.000</td><td class="km">−1.500.000</td><td class="dash">—</td><td class="final">12.900.000</td></tr>
+    <tr><td>3 năm</td><td>11.880.000</td><td>9.720.000</td><td class="dash">0</td><td><span class="plus">+6 tháng</span></td><td class="final">21.600.000</td></tr>
+    <tr><td>5 năm</td><td>16.500.000</td><td>13.500.000</td><td class="dash">0</td><td><span class="plus">+8 tháng</span></td><td class="final">30.000.000</td></tr>
+  </table>
+
+  <div class="ftr"><span>KiotViet · Báo giá ngành Nhà thuốc</span><span>Trang 2/4</span></div>
+</section>
+
+<section class="page">
+  <div class="hdr">
+    <img src="assets/logo-kiotviet.png" alt="KiotViet">
+    <div class="meta"><b>BẢNG GIÁ CHI TIẾT</b>Đơn vị: VNĐ · Áp dụng tháng 12/2026</div>
+  </div>
+
+  <div class="pkg" style="margin-top:5mm"><span class="name">Gói Chuyên nghiệp <span style="font-weight:600;color:var(--muted);font-size:11pt">(tiếp)</span></span><span class="chip c-green">Tặng 30.000 HĐĐT/năm</span><span class="chip c-blue">Gói 2, 3, 5 năm tặng Bộ 3 thiết bị</span></div>
+  <div class="sub">4 cửa hàng</div>
+  <table>
+    <tr><th>Thời hạn</th><th>Đơn giá CH1</th><th>Đơn giá các CH còn lại</th><th>Khuyến mãi</th><th>Tặng thêm</th><th>Giá sau khuyến mãi</th></tr>
+    <tr><td>1 năm</td><td>3.960.000</td><td>12.960.000</td><td class="km">−1.000.000</td><td class="dash">—</td><td class="final">15.920.000</td></tr>
+    <tr><td>2 năm</td><td>7.920.000</td><td>25.920.000</td><td class="km">−1.500.000</td><td class="dash">—</td><td class="final">32.340.000</td></tr>
+    <tr><td>3 năm</td><td>11.880.000</td><td>38.880.000</td><td class="dash">0</td><td><span class="plus">+6 tháng</span></td><td class="final">50.760.000</td></tr>
+    <tr><td>5 năm</td><td>16.500.000</td><td>54.000.000</td><td class="dash">0</td><td><span class="plus">+8 tháng</span></td><td class="final">70.500.000</td></tr>
+  </table>
+
+
+  <!-- CAO CẤP -->
+  <div class="pkg"><span class="name">Gói Cao cấp</span><span class="chip c-green">Tặng 60.000 HĐĐT/năm + chữ ký số + phần mềm kế toán</span><span class="chip c-blue">Gói 2, 3, 5 năm tặng Bộ 3 thiết bị</span></div>
+  <div class="sub">1 cửa hàng</div>
+  <table>
+    <tr><th>Thời hạn</th><th>Đơn giá</th><th>Khuyến mãi</th><th>Tặng thêm</th><th>Giá sau khuyến mãi</th><th style="text-align:left">Tặng thiết bị</th></tr>
+    <tr><td>1 năm</td><td>5.880.000</td><td class="km">−1.000.000</td><td class="dash">—</td><td class="final">4.880.000</td><td class="gift"><span class="dash">—</span></td></tr>
+    <tr><td>2 năm</td><td>11.760.000</td><td class="km">−1.500.000</td><td class="dash">—</td><td class="final">10.260.000</td><td class="gift">Bộ 3 thiết bị</td></tr>
+    <tr><td>3 năm</td><td>17.640.000</td><td class="dash">0</td><td><span class="plus">+9 tháng</span></td><td class="final">17.640.000</td><td class="gift">Bộ 3 thiết bị</td></tr>
+    <tr><td>5 năm</td><td>25.200.000</td><td class="dash">0</td><td><span class="plus">+12 tháng</span></td><td class="final">25.200.000</td><td class="gift">Bộ 3 thiết bị</td></tr>
+  </table>
+
+  <div class="sub">2 cửa hàng</div>
+  <table>
+    <tr><th>Thời hạn</th><th>Đơn giá CH1</th><th>Đơn giá CH2</th><th>Khuyến mãi</th><th>Tặng thêm</th><th>Giá sau khuyến mãi</th></tr>
+    <tr><td>1 năm</td><td>5.880.000</td><td>4.500.000</td><td class="km">−1.000.000</td><td class="dash">—</td><td class="final">9.380.000</td></tr>
+    <tr><td>2 năm</td><td>11.760.000</td><td>9.000.000</td><td class="km">−1.500.000</td><td class="dash">—</td><td class="final">19.260.000</td></tr>
+    <tr><td>3 năm</td><td>17.640.000</td><td>13.500.000</td><td class="dash">0</td><td><span class="plus">+9 tháng</span></td><td class="final">31.140.000</td></tr>
+    <tr><td>5 năm</td><td>25.200.000</td><td>22.000.000</td><td class="dash">0</td><td><span class="plus">+12 tháng</span></td><td class="final">47.200.000</td></tr>
+  </table>
+
+  <div class="ftr"><span>KiotViet · Báo giá ngành Nhà thuốc</span><span>Trang 3/4</span></div>
+</section>
+
+<section class="page">
+  <div class="hdr">
+    <img src="assets/logo-kiotviet.png" alt="KiotViet">
+    <div class="meta"><b>BẢNG GIÁ CHI TIẾT</b>Đơn vị: VNĐ · Áp dụng tháng 12/2026</div>
+  </div>
+  <!-- COMBO 5 -->
+  <div class="pkg" style="margin-top:5mm"><span class="name">Combo 5 cửa hàng – Gói Cao cấp</span><span class="chip c-green">60.000 HĐĐT/năm/cửa hàng + chữ ký số + phần mềm kế toán</span><span class="chip c-grey">Không tặng thiết bị</span></div>
+  <table>
+    <tr><th>Thời hạn</th><th>Giá combo 5 cửa hàng</th><th style="text-align:left">Khuyến mãi khác</th></tr>
+    <tr><td>1 năm</td><td class="final">14.500.000</td><td class="gift" rowspan="4" style="vertical-align:middle;border-left:1px solid var(--line)">60.000 HĐĐT/năm/cửa hàng<br>Chữ ký số<br>Phần mềm kế toán</td></tr>
+    <tr><td>2 năm</td><td class="final">28.000.000</td></tr>
+    <tr><td>3 năm</td><td class="final">42.000.000</td></tr>
+    <tr><td>5 năm</td><td class="final">65.000.000</td></tr>
+  </table>
+
+  <h2>Bộ 3 thiết bị bán hàng tặng kèm <small>— gói Chuyên nghiệp &amp; Cao cấp 2, 3, 5 năm</small></h2>
+  <div class="devices">
+    <div class="dev"><svg viewBox="0 0 24 24" fill="none" stroke="#0070F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/><path d="M9 17h6"/></svg><div><b>Máy in hoá đơn KV804</b><span>1 máy</span></div></div>
+    <div class="dev"><svg viewBox="0 0 24 24" fill="none" stroke="#0070F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3"/><path d="M7 8v8M10 8v8M13 8v8M15.5 8v8M18 8v8"/></svg><div><b>Máy quét mã vạch XL6500</b><span>1 máy</span></div></div>
+    <div class="dev"><svg viewBox="0 0 24 24" fill="none" stroke="#0070F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h3v3H8zM13 6h3v3h-3zM8 11h3v3H8zM13 13h3M14 11v1"/><path d="M9 18h6"/></svg><div><b>Màn loa thông báo QR KV66</b><span>1 màn</span></div></div>
+  </div>
+
+  <div class="notes">
+    <b>Ghi chú</b>
+    <ul>
+      <li>Giá trên đã bao gồm phần mềm quản lý bán hàng, sổ sách kế toán, hoá đơn điện tử, chữ ký số, phần mềm kế toán HKD và bộ 14 sổ nhà thuốc GPP (riêng <b>gói Cơ bản</b> không tặng HĐĐT, chữ ký số, phần mềm kế toán).</li>
+      <li>Số hoá đơn điện tử tặng được tính theo năm sử dụng: gói Hỗ trợ 10.000 HĐ, gói Chuyên nghiệp 30.000 HĐ, gói Cao cấp 60.000 HĐ.</li>
+      <li>“Tặng thêm” là số tháng sử dụng được cộng thêm vào thời hạn gói.</li>
+      <li>Chính sách gói Cơ bản chỉ áp dụng trong tháng 12/2026.</li>
+    </ul>
+  </div>
+
+  <div class="sign">
+    <div><b>Thông tin khách hàng</b>Tên nhà thuốc:<span class="line"></span>Người liên hệ / SĐT:<span class="line"></span>Gói lựa chọn:<span class="line"></span></div>
+    <div><b>Chuyên viên tư vấn KiotViet</b>Họ tên:<span class="line"></span>Số điện thoại:<span class="line"></span>Ngày báo giá:<span class="line"></span></div>
+  </div>
+
+  <div class="ftr"><span>KiotViet · Báo giá ngành Nhà thuốc</span><span>Trang 4/4</span></div>
+</section>
+
+</body>
+</html>
