@@ -145,14 +145,14 @@ def footer(img):
     d.text((tx - 4, cy0 + 100), "0327 012 877", font=font("BeVietnamPro-Black.ttf", 132), fill=(20, 120, 65), anchor="la")
     # zalo pill
     py0, py1 = cy1 - 100, cy1 - 30
-    px1 = 1580
+    px1 = 1555
     d.rounded_rectangle((x0 + 40, py0, px1, py1), 35, fill=(0, 104, 255))
-    d.text(((x0 + 40 + px1) // 2, (py0 + py1) // 2), "Zalo 0327012877 · Quét mã QR bên cạnh để nhận ưu đãi", font=font("BeVietnamPro-Bold.ttf", 42), fill=WHITE, anchor="mm")
+    d.text(((x0 + 40 + px1) // 2, (py0 + py1) // 2), "Zalo 0327012877 · Quét mã QR nhận ưu đãi", font=font("BeVietnamPro-Bold.ttf", 50), fill=WHITE, anchor="mm")
     # QR
-    qs = cy1 - cy0 - 36
-    qx = x1 - 22 - qs
-    d.rounded_rectangle((qx - 8, cy0 + 10, qx + qs + 8, cy1 - 10), 24, outline=(0, 104, 255), width=6)
-    img.alpha_composite(qr_tile(qs - 8), (qx + 4, cy0 + 22))
+    qs = cy1 - cy0 - 52
+    qx = x1 - 40 - qs
+    d.rounded_rectangle((qx - 8, cy0 + 18, qx + qs + 8, cy1 - 18), 24, outline=(0, 104, 255), width=6)
+    img.alpha_composite(qr_tile(qs - 8), (qx + 4, cy0 + 30))
 
 CFG = {
     1: dict(bbox=(67, 0, 2576, 1876), w=1800, x=S - 1800, y=0, fade_top=0),
