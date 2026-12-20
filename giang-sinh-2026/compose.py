@@ -111,40 +111,54 @@ def phone_icon(img, cx, cy, r, col):
     s = int(r * 1.25); wht = wht.resize((s, s), Image.LANCZOS)
     img.alpha_composite(wht, (cx - s // 2, cy - s // 2))
 
+QR_SRC = "/root/.claude/uploads/42de70ac-4c0e-5194-b207-9e8d7a30ee57/45051522-image.jpg"
+QR_BOX = (240, 470, 745, 975)
+
+def qr_tile(size):
+    q = Image.open(QR_SRC).convert("L").crop(QR_BOX)
+    bb = q.point(lambda v: 255 if v < 128 else 0).getbbox()
+    q = q.crop(bb)
+    pad = int(q.width * 0.06)
+    t = Image.new("L", (q.width + 2 * pad, q.height + 2 * pad), 255); t.paste(q, (pad, pad))
+    t = t.point(lambda v: 0 if v < 140 else 255)
+    return t.resize((size, size), Image.LANCZOS).convert("RGBA")
+
 def footer(img):
-    y0 = 1730
-    # dark band
+    y0 = 1640
     band = Image.new("RGBA", (S, S - y0 + 40), (0, 0, 0, 0))
     bd = ImageDraw.Draw(band)
     for k in range(band.height):
         a = min(255, int(255 * min(1, k / 60)))
         bd.line((0, k, S, k), fill=(60, 4, 12, int(a * 0.85)))
     img.alpha_composite(band, (0, y0 - 40))
-    # card
-    card = Image.new("RGBA", (S, S), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
-    x0, x1, cy0, cy1 = 70, S - 70, y0 + 20, S - 50
+    x0, x1, cy0, cy1 = 70, S - 70, y0, S - 46
     sh = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle((x0 + 6, cy0 + 12, x1 + 6, cy1 + 12), 48, fill=(0, 0, 0, 150))
     img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)))
-    cd.rounded_rectangle((x0, cy0, x1, cy1), 48, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=6)
-    img.alpha_composite(card)
     d = ImageDraw.Draw(img)
+    d.rounded_rectangle((x0, cy0, x1, cy1), 48, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=6)
     midy = (cy0 + cy1) // 2
-    phone_icon(img, x0 + 120, midy, 82, (34, 160, 90, 255))
-    d.text((x0 + 240, cy0 + 40), "Liên hệ em Hưng KiotViet", font=font("BeVietnamPro-Bold.ttf", 52), fill=(150, 15, 30), anchor="la")
-    d.text((x0 + 236, cy0 + 102), "0327 012 877", font=font("BeVietnamPro-Black.ttf", 118), fill=(20, 120, 65), anchor="la")
-    # zalo badge
-    zx0, zx1 = 1290, x1 - 40
-    zy0, zy1 = cy0 + 34, cy1 - 34
-    d.rounded_rectangle((zx0, zy0, zx1, zy1), 36, fill=(0, 104, 255))
-    d.text(((zx0 + zx1) // 2, zy0 + 60), "Zalo 0327012877", font=font("BeVietnamPro-ExtraBold.ttf", 52), fill=WHITE, anchor="mm")
-    d.text(((zx0 + zx1) // 2, zy1 - 58), "Nhắn ngay nhận ưu đãi 🎁".replace(" 🎁", ""), font=font("BeVietnamPro-SemiBold.ttf", 40), fill=(255, 236, 150), anchor="mm")
+    phone_icon(img, x0 + 125, midy - 40, 88, (34, 160, 90, 255))
+    d = ImageDraw.Draw(img)
+    tx = x0 + 260
+    d.text((tx, cy0 + 34), "Liên hệ em Hưng KiotViet", font=font("BeVietnamPro-Bold.ttf", 56), fill=(150, 15, 30), anchor="la")
+    d.text((tx - 4, cy0 + 100), "0327 012 877", font=font("BeVietnamPro-Black.ttf", 132), fill=(20, 120, 65), anchor="la")
+    # zalo pill
+    py0, py1 = cy1 - 100, cy1 - 30
+    px1 = 1580
+    d.rounded_rectangle((x0 + 40, py0, px1, py1), 35, fill=(0, 104, 255))
+    d.text(((x0 + 40 + px1) // 2, (py0 + py1) // 2), "Zalo 0327012877 · Quét mã QR bên cạnh để nhận ưu đãi", font=font("BeVietnamPro-Bold.ttf", 42), fill=WHITE, anchor="mm")
+    # QR
+    qs = cy1 - cy0 - 36
+    qx = x1 - 22 - qs
+    d.rounded_rectangle((qx - 8, cy0 + 10, qx + qs + 8, cy1 - 10), 24, outline=(0, 104, 255), width=6)
+    img.alpha_composite(qr_tile(qs - 8), (qx + 4, cy0 + 22))
 
 CFG = {
-    1: dict(bbox=(67, 0, 2576, 1876), w=1990, x=S - 1990, y=0, fade_top=0),
-    2: dict(bbox=(90, 191, 1837, 2279), w=1225, x=(S - 1270) // 2 + 20, y=0),
-    3: dict(bbox=(24, 0, 2561, 2417), w=1620, x=S - 1620, y=0),
-    4: dict(bbox=(70, 0, 2560, 2560), w=1560, x=S - 1560, y=0),
+    1: dict(bbox=(67, 0, 2576, 1876), w=1800, x=S - 1800, y=0, fade_top=0),
+    2: dict(bbox=(90, 191, 1837, 2279), w=1110, x=(S - 1110) // 2 + 20, y=0),
+    3: dict(bbox=(24, 0, 2561, 2417), w=1460, x=S - 1460, y=0),
+    4: dict(bbox=(70, 0, 2560, 2560), w=1420, x=S - 1420, y=0),
 }
 
 def build(i):
@@ -152,7 +166,7 @@ def build(i):
     cfg = CFG[i]
     c = Image.open(f"final_cut{i}.png").crop(cfg["bbox"])
     h = round(c.height * cfg["w"] / c.width)
-    bottom = {1: 1765, 2: 1765, 3: 1775, 4: 1899}[i]
+    bottom = {1: 1665, 2: 1665, 3: 1672, 4: 1784}[i]
     cfg["y"] = bottom - h
     cfg["fade_top"] = {1: 260, 2: 0, 3: 200, 4: 240}[i]
     if i == 4: cfg["shy"] = 0.8; cfg["fade_x0"] = 0.8; cfg["fade_w"] = 120
