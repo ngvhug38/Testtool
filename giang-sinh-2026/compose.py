@@ -1,0 +1,164 @@
+import random, math
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+F = "/tmp/claude-0/s/604462459455/scratchpad/fonts/"
+S = 2048
+OUT = "/home/user/Testtool/giang-sinh-2026"
+import os; os.makedirs(OUT, exist_ok=True)
+
+def font(n, s): return ImageFont.truetype(F + n, s)
+
+GOLD = (246, 205, 110)
+WHITE = (255, 255, 255)
+
+def background(seed):
+    rnd = random.Random(seed)
+    y, x = np.mgrid[0:S, 0:S].astype(np.float32)
+    d = np.sqrt(((x - S * 0.5) / S) ** 2 + ((y - S * 0.42) / S) ** 2)
+    t = np.clip(d / 0.75, 0, 1)[..., None]
+    c0 = np.array([196, 22, 38], np.float32)
+    c1 = np.array([70, 4, 14], np.float32)
+    img = c0 * (1 - t) + c1 * t
+    base = Image.fromarray(img.astype(np.uint8)).convert("RGBA")
+    # bokeh
+    bok = Image.new("RGBA", (S, S), (0, 0, 0, 0)); bd = ImageDraw.Draw(bok)
+    for _ in range(70):
+        r = rnd.randint(12, 70); cx = rnd.randint(0, S); cy = rnd.randint(0, S)
+        col = rnd.choice([(255, 215, 120), (255, 240, 200), (255, 160, 120), (255, 255, 255)])
+        bd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col + (rnd.randint(25, 70),))
+    base.alpha_composite(bok.filter(ImageFilter.GaussianBlur(6)))
+    # soft spotlight behind products
+    glow = Image.new("L", (S, S), 0); ImageDraw.Draw(glow).ellipse((150, 450, S - 150, 1850), fill=110)
+    glow = glow.filter(ImageFilter.GaussianBlur(220))
+    base.alpha_composite(Image.merge("RGBA", (*[Image.new("L", (S, S), 255)] * 3, glow)).convert("RGBA") if False else
+                         Image.composite(Image.new("RGBA", (S, S), (255, 230, 200, 255)), Image.new("RGBA", (S, S), (0, 0, 0, 0)), glow))
+    # snow
+    sn = Image.new("RGBA", (S, S), (0, 0, 0, 0)); sd = ImageDraw.Draw(sn)
+    for _ in range(420):
+        r = rnd.choice([2, 3, 3, 4, 5, 6]); cx = rnd.randint(0, S); cy = rnd.randint(0, S)
+        sd.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255, rnd.randint(90, 220)))
+    base.alpha_composite(sn.filter(ImageFilter.GaussianBlur(0.8)))
+    # snowflake glyphs
+    fl = Image.new("RGBA", (S, S), (0, 0, 0, 0)); fd = ImageDraw.Draw(fl)
+    for _ in range(14):
+        cx = rnd.randint(0, S); cy = rnd.randint(0, 1700); r = rnd.randint(18, 46)
+        for k in range(6):
+            a = k * math.pi / 3
+            fd.line((cx, cy, cx + r * math.cos(a), cy + r * math.sin(a)), fill=(255, 255, 255, 120), width=3)
+    base.alpha_composite(fl)
+    return base
+
+def baubles(img):
+    d = ImageDraw.Draw(img)
+    for x, L, r, col in [(90, 150, 46, (230, 180, 60)), (190, 80, 34, (255, 255, 255)), (285, 190, 40, (30, 140, 70))]:
+        d.line((x, 0, x, L), fill=(246, 205, 110, 255), width=4)
+        d.rounded_rectangle((x - 12, L - 6, x + 12, L + 8), 4, fill=(200, 160, 70, 255))
+        cy = L + 8 + r
+        d.ellipse((x - r, cy - r, x + r, cy + r), fill=col + (255,))
+        d.ellipse((x - r * 0.55, cy - r * 0.6, x - r * 0.1, cy - r * 0.2), fill=(255, 255, 255, 150))
+
+def shadow_text(img, xy, text, f, fill, anchor="mm", blur=8, off=4, salpha=160):
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((xy[0] + off, xy[1] + off), text, font=f, fill=(40, 0, 5, salpha), anchor=anchor)
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
+    ImageDraw.Draw(img).text(xy, text, font=f, fill=fill, anchor=anchor)
+
+def header(img):
+    shadow_text(img, (S // 2, 125), "Merry Christmas", font("GreatVibes-Regular.ttf", 190), GOLD, blur=10, off=5, salpha=200)
+    f = font("BeVietnamPro-ExtraBold.ttf", 54)
+    shadow_text(img, (S // 2, 262), "GIÁNG SINH 2026 · ƯU ĐÃI THIẾT BỊ BÁN HÀNG", f, WHITE, blur=8, salpha=220)
+
+def place(img, i, cfg):
+    c = Image.open(f"final_cut{i}.png").crop(cfg["bbox"])
+    w = cfg["w"]; h = round(c.height * w / c.width)
+    c = c.resize((w, h), Image.LANCZOS)
+    a = np.array(c.getchannel("A")).astype(np.float32)
+    ft = cfg.get("fade_top", 0)
+    if ft:
+        ramp = np.clip(np.arange(h) / ft, 0, 1) ** 1.4
+        fx = int(w * cfg.get("fade_x0", 0))
+        a[:, fx:] *= ramp[:, None]
+    c.putalpha(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
+    x, y = cfg["x"], cfg["y"]
+    # contact shadow
+    m = Image.new("L", (S, S), 0)
+    bx0, bx1 = x + int(w * cfg.get("sh0", 0.05)), x + int(w * cfg.get("sh1", 0.95))
+    by = y + int(h * cfg.get("shy", 0.97))
+    ImageDraw.Draw(m).ellipse((bx0, by - 45, bx1, by + 45), fill=150)
+    m = m.filter(ImageFilter.GaussianBlur(40))
+    img.alpha_composite(Image.composite(Image.new("RGBA", (S, S), (25, 0, 5, 255)), Image.new("RGBA", (S, S), (0, 0, 0, 0)), m))
+    img.alpha_composite(c, (x, y))
+
+def phone_icon(img, cx, cy, r, col):
+    d = ImageDraw.Draw(img)
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col)
+    em = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+    ImageDraw.Draw(em).text((80, 80), "📞", font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109), embedded_color=True, anchor="mm")
+    # white silhouette of emoji
+    al = em.getchannel("A")
+    wht = Image.new("RGBA", em.size, (255, 255, 255, 255)); wht.putalpha(al)
+    s = int(r * 1.25); wht = wht.resize((s, s), Image.LANCZOS)
+    img.alpha_composite(wht, (cx - s // 2, cy - s // 2))
+
+def footer(img):
+    y0 = 1730
+    # dark band
+    band = Image.new("RGBA", (S, S - y0 + 40), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(band)
+    for k in range(band.height):
+        a = min(255, int(255 * min(1, k / 60)))
+        bd.line((0, k, S, k), fill=(60, 4, 12, int(a * 0.85)))
+    img.alpha_composite(band, (0, y0 - 40))
+    # card
+    card = Image.new("RGBA", (S, S), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
+    x0, x1, cy0, cy1 = 70, S - 70, y0 + 20, S - 50
+    sh = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((x0 + 6, cy0 + 12, x1 + 6, cy1 + 12), 48, fill=(0, 0, 0, 150))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)))
+    cd.rounded_rectangle((x0, cy0, x1, cy1), 48, fill=(255, 255, 255, 255), outline=GOLD + (255,), width=6)
+    img.alpha_composite(card)
+    d = ImageDraw.Draw(img)
+    midy = (cy0 + cy1) // 2
+    phone_icon(img, x0 + 120, midy, 82, (34, 160, 90, 255))
+    d.text((x0 + 240, cy0 + 40), "Liên hệ em Hưng KiotViet", font=font("BeVietnamPro-Bold.ttf", 52), fill=(150, 15, 30), anchor="la")
+    d.text((x0 + 236, cy0 + 102), "0327 012 877", font=font("BeVietnamPro-Black.ttf", 118), fill=(20, 120, 65), anchor="la")
+    # zalo badge
+    zx0, zx1 = 1290, x1 - 40
+    zy0, zy1 = cy0 + 34, cy1 - 34
+    d.rounded_rectangle((zx0, zy0, zx1, zy1), 36, fill=(0, 104, 255))
+    d.text(((zx0 + zx1) // 2, zy0 + 60), "Zalo 0327012877", font=font("BeVietnamPro-ExtraBold.ttf", 52), fill=WHITE, anchor="mm")
+    d.text(((zx0 + zx1) // 2, zy1 - 58), "Nhắn ngay nhận ưu đãi 🎁".replace(" 🎁", ""), font=font("BeVietnamPro-SemiBold.ttf", 40), fill=(255, 236, 150), anchor="mm")
+
+CFG = {
+    1: dict(bbox=(67, 0, 2576, 1876), w=1990, x=S - 1990, y=0, fade_top=0),
+    2: dict(bbox=(90, 191, 1837, 2279), w=1225, x=(S - 1270) // 2 + 20, y=0),
+    3: dict(bbox=(24, 0, 2561, 2417), w=1700, x=S - 1700, y=0),
+    4: dict(bbox=(70, 0, 2560, 2560), w=1700, x=S - 1700, y=0),
+}
+
+def build(i):
+    img = background(100 + i)
+    cfg = CFG[i]
+    c = Image.open(f"final_cut{i}.png").crop(cfg["bbox"])
+    h = round(c.height * cfg["w"] / c.width)
+    bottom = {1: 1765, 2: 1765, 3: 1775, 4: 1990}[i]
+    cfg["y"] = bottom - h
+    cfg["fade_top"] = 0 if i == 2 else 260
+    if i == 4: cfg["shy"] = 0.8; cfg["fade_x0"] = 0.74
+    place(img, i, cfg)
+    if i in (1, 3, 4):
+        # darken top band slightly so header stays readable over faded tree
+        g = Image.new("L", (S, S), 0); gd = ImageDraw.Draw(g)
+        for k in range(340): gd.line((0, k, S, k), fill=int(120 * (1 - k / 340)))
+        img.alpha_composite(Image.composite(Image.new("RGBA", (S, S), (90, 5, 15, 255)), Image.new("RGBA", (S, S), (0, 0, 0, 0)), g))
+    baubles(img)
+    header(img)
+    footer(img)
+    out = f"{OUT}/kiotviet-giang-sinh-{i}.jpg"
+    img.convert("RGB").save(out, quality=92)
+    print(out, cfg["y"])
+
+import sys
+for i in (map(int, sys.argv[1:]) if len(sys.argv) > 1 else (1, 2, 3, 4)):
+    build(i)
