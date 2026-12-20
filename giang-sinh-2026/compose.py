@@ -76,9 +76,19 @@ def place(img, i, cfg):
     a = np.array(c.getchannel("A")).astype(np.float32)
     ft = cfg.get("fade_top", 0)
     if ft:
-        ramp = np.clip(np.arange(h) / ft, 0, 1) ** 1.4
-        fx = int(w * cfg.get("fade_x0", 0))
-        a[:, fx:] *= ramp[:, None]
+        ramp = np.clip(np.arange(h) / ft, 0, 1)
+        top = (a[:6].max(axis=0) > 20).astype(np.float32)   # columns cut by the photo's top edge
+        import cv2 as _cv
+        top = _cv.dilate(top[None, :], np.ones((1, 61), np.uint8))[0]
+        wx = _cv.GaussianBlur(top[None, :], (0, 0), 25)[0].clip(0, 1)
+        wx = np.clip(wx * 1.5, 0, 1)
+        k = (1 - ramp[:, None]) * wx[None, :]          # 1 at cut edge, 0 inside
+        rgb = np.array(c.convert("RGB")).astype(np.float32)
+        dark = np.array([58, 3, 11], np.float32)
+        dk = np.clip(k * 1.2, 0, 1)[..., None] ** 0.9   # darken first ...
+        rgb = rgb * (1 - dk) + dark * dk
+        a *= (1 - k) ** 1.6                            # ... then dissolve
+        c = Image.fromarray(rgb.clip(0, 255).astype(np.uint8)).convert("RGBA")
     c.putalpha(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
     x, y = cfg["x"], cfg["y"]
     # contact shadow
@@ -133,8 +143,8 @@ def footer(img):
 CFG = {
     1: dict(bbox=(67, 0, 2576, 1876), w=1990, x=S - 1990, y=0, fade_top=0),
     2: dict(bbox=(90, 191, 1837, 2279), w=1225, x=(S - 1270) // 2 + 20, y=0),
-    3: dict(bbox=(24, 0, 2561, 2417), w=1700, x=S - 1700, y=0),
-    4: dict(bbox=(70, 0, 2560, 2560), w=1700, x=S - 1700, y=0),
+    3: dict(bbox=(24, 0, 2561, 2417), w=1620, x=S - 1620, y=0),
+    4: dict(bbox=(70, 0, 2560, 2560), w=1560, x=S - 1560, y=0),
 }
 
 def build(i):
@@ -142,15 +152,17 @@ def build(i):
     cfg = CFG[i]
     c = Image.open(f"final_cut{i}.png").crop(cfg["bbox"])
     h = round(c.height * cfg["w"] / c.width)
-    bottom = {1: 1765, 2: 1765, 3: 1775, 4: 1990}[i]
+    bottom = {1: 1765, 2: 1765, 3: 1775, 4: 1899}[i]
     cfg["y"] = bottom - h
-    cfg["fade_top"] = 0 if i == 2 else 260
-    if i == 4: cfg["shy"] = 0.8; cfg["fade_x0"] = 0.74
+    cfg["fade_top"] = {1: 260, 2: 0, 3: 200, 4: 240}[i]
+    if i == 4: cfg["shy"] = 0.8; cfg["fade_x0"] = 0.8; cfg["fade_w"] = 120
+    if i == 1: cfg["fade_x0"] = 0.52; cfg["fade_w"] = 200
+    if i == 3: cfg["fade_x0"] = 0.62; cfg["fade_w"] = 240
     place(img, i, cfg)
     if i in (1, 3, 4):
         # darken top band slightly so header stays readable over faded tree
         g = Image.new("L", (S, S), 0); gd = ImageDraw.Draw(g)
-        for k in range(340): gd.line((0, k, S, k), fill=int(120 * (1 - k / 340)))
+        for k in range(340): gd.line((0, k, S, k), fill=int(170 * (1 - k / 340) ** 1.3))
         img.alpha_composite(Image.composite(Image.new("RGBA", (S, S), (90, 5, 15, 255)), Image.new("RGBA", (S, S), (0, 0, 0, 0)), g))
     baubles(img)
     header(img)
