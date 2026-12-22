@@ -1,0 +1,6 @@
+np/
+seg/
+st/
+*.wav
+*.mp4
+list.txt
