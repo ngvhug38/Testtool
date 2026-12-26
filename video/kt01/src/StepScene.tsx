@@ -167,7 +167,7 @@ const Callout: React.FC<{ f: number; at: number; l1: string; l2: string }> = ({ 
   const p = interpolate(t, [0, 12], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   const sc = interpolate(t, [0, 7, 12], [0.9, 1.04, 1], clamp);
   return (
-    <div style={{ position: 'absolute', left: 90, top: 1430, width: 830, borderRadius: 34, background: C.ink, opacity: p,
+    <div style={{ position: 'absolute', left: 90, top: 1310, width: 830, borderRadius: 34, background: C.ink, opacity: p,
       transform: `translateY(${(1 - p) * 90}px) scale(${sc})`, padding: '22px 36px', boxSizing: 'border-box',
       boxShadow: '0 24px 50px rgba(40,10,5,0.35)', borderLeft: `14px solid ${C.gold}` }}>
       <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 34, color: '#FFD9D2' }}>{l1}</div>

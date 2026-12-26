@@ -3,14 +3,14 @@ import json, re, subprocess
 from PIL import Image
 from steps import STEPS
 S = json.load(open('vo_script.json')); Wd = json.load(open('vo_words.json'))
-REP = [('Mẫu không một T K N, C N K D,', 'Mẫu 01/TKN-CNKD,'), ('Thông tư tám mươi chín năm hai không hai sáu', 'Thông tư 89/2026/TT-BTC'),
+REP = [('Mẫu không một T K N, C N K D.', 'Mẫu 01/TKN-CNKD.'),('Mẫu không một T K N, C N K D,', 'Mẫu 01/TKN-CNKD,'), ('Thông tư tám mươi chín năm hai không hai sáu', 'Thông tư 89/2026/TT-BTC'),
        ('ba mươi mốt tháng một năm hai không hai bảy', '31/01/2027'), ('năm hai không hai sáu', 'năm 2026'),
        ('từ một tỷ', 'từ 1 tỷ'), ('dưới một tỷ', 'dưới 1 tỷ'), ('trên một tỷ', 'trên 1 tỷ'), ('chín bước', '9 bước'), ('bước ba', 'bước 3'),
        ('giá trị gia tăng', 'GTGT'), ('thuế thu nhập cá nhân', 'thuế TNCN'), ('thu nhập cá nhân', 'TNCN'),
        ('kỳ sáu tháng', 'kỳ 6 tháng'), ('sáu tháng', '6 tháng'), ('tháng chín', 'tháng 9'),
        ('Đối tượng một:', 'Đối tượng 1:'), ('Đối tượng hai:', 'Đối tượng 2:'), ('Đối tượng năm:', 'Đối tượng 5:'), ('đối tượng hai', 'đối tượng 2'),
        ('hoạt động số một', 'hoạt động số 1'), ('ô số hai', 'ô số 2'), ('thương mại điện tử', 'TMĐT'),
-       ('ba trăm tám mươi bảy triệu đồng', '387.000.000 đồng'), ('Ba trăm tám mươi bảy triệu', '387 triệu'), ('không đồng', '0 đồng'),
+       ('ba trăm tám mươi bảy triệu đồng', '387.000.000 đồng'), ('Ba trăm tám mươi bảy triệu', '387 triệu'), ('ba trăm tám mươi bảy triệu', '387 triệu'), ('không đồng', '0 đồng'),
        ('một phần trăm và không phẩy năm phần trăm', '1% và 0,5%'), ('năm phần trăm và hai phần trăm', '5% và 2%'), ('năm phần trăm và năm phần trăm', '5% và 5%'),
        ('năm mươi nghìn đồng', '50.000 đồng'), ('O T P', 'OTP'), ('năm phút', '5 phút'),
        ('Bước một.', 'Bước 1.'), ('Bước hai.', 'Bước 2.'), ('Bước ba.', 'Bước 3.'), ('Bước bốn.', 'Bước 4.'), ('Bước năm.', 'Bước 5.'),

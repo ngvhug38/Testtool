@@ -77,7 +77,7 @@ export const Promo: React.FC<{ bgm: boolean }> = ({ bgm }) => {
         </Sequence>
       ))}
       {bgm ? (
-        <Audio src={staticFile('bgm/house-vibez.mp3')} loop
+        <Audio src={staticFile('bgm/house-vibez-loop.mp3')} loop
           volume={(fr) => interpolate(fr, [0, 20, TOTAL - 60, TOTAL], [0, 0.065, 0.065, 0], clamp)} />
       ) : null}
     </AbsoluteFill>

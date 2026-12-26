@@ -37,7 +37,7 @@ export const HookScene: React.FC<{ s: Shot }> = ({ s }) => {
   const demote = interpolate(f, [sec(HOOK_END), sec(HOOK_END) + 16], [0, 1], { ...clamp, easing: ease });
   const phoneIn = interpolate(f, [sec(HOOK_END + 0.1), sec(HOOK_END + 0.1) + 20], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   const bar = interpolate(f, [sec(HOOK_END + 0.12), sec(HOOK_END + 0.12) + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) });
-  const yWord = 820 - demote * 470;
+  const yWord = 540 - demote * 190;
   const sWord = 1 - demote * 0.42;
   return (
     <AbsoluteFill style={{ background: bg, opacity: exit }}>
@@ -49,9 +49,10 @@ export const HookScene: React.FC<{ s: Shot }> = ({ s }) => {
           ))}
         </div>
       </div>
-      {phoneIn > 0 ? (
-        <div style={{ position: 'absolute', left: (W - 560) / 2, top: 640 + (1 - phoneIn) * 700, width: 560, perspective: 1800 }}>
-          <Img src={staticFile('phones/a7.png')} style={{ width: 560, transform: `rotateY(${-10 * (1 - phoneIn) - 4}deg) rotateX(5deg)`, filter: 'drop-shadow(0 40px 50px rgba(0,0,0,0.45))' }} />
+      {true ? (
+        <div style={{ position: 'absolute', left: (W - 560) / 2, top: 1060 - phoneIn * 420 + (1 - interpolate(f, [0, 14], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) })) * 600 + Math.sin(f / 18) * 8 * (1 - phoneIn), width: 560, perspective: 1800 }}>
+          <Img src={staticFile('phones/a22.png')} style={{ width: 560, transform: `rotateY(${-10 * (1 - phoneIn) - 4}deg) rotateX(5deg)`, filter: 'drop-shadow(0 40px 50px rgba(0,0,0,0.45))' }} />
+          <div style={{ position: 'absolute', right: 10, top: -44, fontFamily: FONT, fontWeight: 600, fontSize: 24, color: '#FFD0C8' }}>màn hình mô phỏng</div>
         </div>
       ) : null}
       <div style={{ position: 'absolute', left: 60, right: 140, bottom: 540, height: 120, borderRadius: 60, background: C.ink, opacity: bar, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

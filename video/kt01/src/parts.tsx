@@ -25,7 +25,7 @@ export const Rich: React.FC<{ text: string; color?: string; bold?: string; size:
   </div>
 );
 
-export const Header: React.FC<{ progress: number; title?: string; sub?: string }> = ({ progress, title = 'THÔNG BÁO DOANH THU 01/TKN-CNKD', sub = 'HKD dưới 1 tỷ • eTax Mobile • Thông tư 89/2026' }) => (
+export const Header: React.FC<{ progress: number; title?: string; sub?: string }> = ({ progress, title = 'THÔNG BÁO DOANH THU 01/TKN-CNKD', sub = 'HKD doanh thu ≤ 1 tỷ • eTax Mobile • Thông tư 89/2026' }) => (
   <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: 162 }}>
     <div style={{ height: 150, background: `linear-gradient(180deg, ${C.redMid}, ${C.red})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 38, color: C.white, letterSpacing: 0.5 }}>{title}</div>

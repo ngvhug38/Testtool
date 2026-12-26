@@ -1,6 +1,6 @@
 {
 "hook": "Doanh thu từ một tỷ trở xuống, không phải nộp thuế giá trị gia tăng và thu nhập cá nhân. Nhưng vẫn phải thông báo doanh thu! Làm ngay trên điện thoại, chỉ chín bước. Chọn sai kỳ ở bước ba, là sai luôn đối tượng!",
-"intro": "Đó là Mẫu không một T K N, C N K D, theo Thông tư tám mươi chín năm hai không hai sáu. Doanh thu năm hai không hai sáu, hạn nộp chậm nhất ba mươi mốt tháng một năm hai không hai bảy.",
+"intro": "Mẫu không một T K N, C N K D. Hạn nộp doanh thu năm hai không hai sáu: ba mươi mốt tháng một năm hai không hai bảy.",
 "a1": "Bước một. Mở eTax Mobile, ở khung Xem tất cả chức năng, chạm Hộ kinh doanh.",
 "a2": "Bung nhóm Khai thuế.",
 "a3": "Chạm Tờ khai doanh thu năm, cho hộ có doanh thu dưới một tỷ. Đừng chọn nhầm mẫu trên một tỷ ngay phía trên!",
@@ -17,7 +17,7 @@
 "a14": "Ví dụ doanh thu ba trăm tám mươi bảy triệu đồng: nhập vào cả doanh thu thuế giá trị gia tăng, và doanh thu thuế thu nhập cá nhân.",
 "a15": "Xem lại tỷ lệ thuế của ngành, rồi bấm Thêm.",
 "warn": "Lưu ý tỷ lệ! Hàng hóa: một phần trăm và không phẩy năm phần trăm. Dịch vụ: năm phần trăm và hai phần trăm. Cho thuê tài sản, trừ bất động sản: năm phần trăm và năm phần trăm. Nhiều ngành, thì kê khai nhiều dòng, mỗi ngành một dòng.",
-"a16": "Bước bảy. Ứng dụng tự trừ phần doanh thu được trừ. Ba trăm tám mươi bảy triệu được trừ hết, nên thuế bằng không đồng.",
+"a16": "Bước bảy. Ứng dụng tự trừ phần doanh thu được trừ. Trong ví dụ này, ba trăm tám mươi bảy triệu được trừ hết, nên thuế bằng không đồng.",
 "a17": "Có nhiều dòng doanh thu, dùng nút Sửa để chia ngưỡng được trừ, tổng không vượt mức cả năm.",
 "a18": "Xem mục Tổng hợp. Thuế thu nhập cá nhân từ năm mươi nghìn đồng trở xuống được miễn, hệ thống tự tính. Rồi bấm Tiếp tục.",
 "a19": "Bước tám. Không phát sinh thuế tiêu thụ đặc biệt, phí bảo vệ môi trường hay thuế tài nguyên, thì để trống, bấm Tiếp tục.",
