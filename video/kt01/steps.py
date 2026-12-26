@@ -21,7 +21,7 @@ STEPS = {
  'a17': dict(st=7, title='Sửa ngưỡng được trừ', hl=[0.06,0.74,0.54,0.82], fo=0),
  'a18': dict(st=7, title='Xem mục Tổng hợp', hl=[0.03,0.36,0.97,0.865], fo=0, rings=[[1,[0.03,0.665,0.97,0.73]],[3,[0.52,0.92,0.95,0.98]]], ov=[1,'Thuế TNCN ≤ 50.000 đ','→ được miễn']),
  'a19': dict(st=8, title='Thuế khác: không có thì bỏ trống', hl=[0.03,0.23,0.97,0.31], fo=1, rings=[[3,[0.52,0.92,0.95,0.98]]]),
- 'a20': dict(st=8, title='Tải về rồi Nộp tờ khai', hl=[0.035,0.86,0.54,0.90], fo=2, rings=[[3,[0.03,0.92,0.97,0.98]]]),
+ 'a20': dict(st=8, title='Tải về rồi Nộp tờ khai', hl=[0.035,0.825,0.54,0.86], fo=2, rings=[[3,[0.03,0.92,0.97,0.98]]]),
  'a21': dict(st=9, title='Xác nhận OTP', hl=[0.06,0.32,0.94,0.385], fo=1, rings=[[2,[0.52,0.435,0.96,0.49]]], ov=[3,'⏱ Mã OTP','hiệu lực ~5 phút']),
  'a22': dict(st=9, title='Nộp thành công (mô phỏng)', hl=[0.1,0.28,0.9,0.345], fo=0, tag='MÀN HÌNH MÔ PHỎNG'),
  'a23': dict(st=9, title='Tra cứu hồ sơ (mô phỏng)', hl=[0.03,0.175,0.97,0.32], fo=0, tag='MÀN HÌNH MÔ PHỎNG'),

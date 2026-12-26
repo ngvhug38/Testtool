@@ -155,16 +155,16 @@ export const StepScene: React.FC<{ s: Shot }> = ({ s }) => {
           ) : null}
         </div>
       </div>
-      {s.ov ? <Callout f={f} at={LEAD + Math.round(s.ov[0] * FPS)} l1={s.ov[1]} l2={s.ov[2]} /> : null}
+      {s.ov ? <Callout f={f} at={LEAD + Math.round(s.ov[0] * FPS)} end={(() => { const r = (s.rings ?? []).find(([t, b]) => t > s.ov![0] && b[1] > 0.85); return r ? LEAD + Math.round(r[0] * FPS) - 4 : 99999; })()} l1={s.ov[1]} l2={s.ov[2]} /> : null}
     </AbsoluteFill>
   );
 };
 
 /** callout card: slides up from the caption-safe zone, one per step at most */
-const Callout: React.FC<{ f: number; at: number; l1: string; l2: string }> = ({ f, at, l1, l2 }) => {
+const Callout: React.FC<{ f: number; at: number; end: number; l1: string; l2: string }> = ({ f, at, end, l1, l2 }) => {
   const t = f - at;
-  if (t < 0) return null;
-  const p = interpolate(t, [0, 12], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
+  if (t < 0 || f > end + 8) return null;
+  const p = Math.min(interpolate(t, [0, 12], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) }), interpolate(f, [end, end + 8], [1, 0], clamp));
   const sc = interpolate(t, [0, 7, 12], [0.9, 1.04, 1], clamp);
   return (
     <div style={{ position: 'absolute', left: 90, top: 1310, width: 830, borderRadius: 34, background: C.ink, opacity: p,

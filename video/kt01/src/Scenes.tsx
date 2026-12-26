@@ -122,7 +122,7 @@ export const WarnScene: React.FC<{ s: Shot }> = ({ s }) => {
           </div>
         );
       })}
-      <div style={{ position: 'absolute', left: 60, top: 1250, width: 960, height: 230, borderRadius: 30, background: C.red,
+      <div style={{ position: 'absolute', left: 60, top: 1250, width: 880, height: 230, borderRadius: 30, background: C.red,
         opacity: tip, transform: `translateY(${(1 - tip) * 80}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '0 50px', boxSizing: 'border-box' }}>
         <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 42, color: C.gold }}>KINH DOANH NHIỀU NGÀNH NGHỀ?</div>
         <Rich text="Bấm **Kê khai doanh thu** nhiều lần — **mỗi ngành một dòng**, đúng tỷ lệ của ngành đó." size={32} color={C.white} bold={C.gold} align="center" />
