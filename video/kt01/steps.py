@@ -1,0 +1,28 @@
+# step metadata: k = phone image, st = step number, hl = focus box [x0,y0,x1,y1] normalised,
+# rings = [[cueIndex, box], ...] ring moves at the start of that phrase, fo = focus at cue index
+F=[0.03,0.97]
+STEPS = {
+ 'a1': dict(st=1, title='Mở phân hệ Hộ kinh doanh', hl=[0.36,0.745,0.65,0.785], fo=2),
+ 'a2': dict(st=1, title='Bung nhóm Khai thuế', hl=[0.03,0.37,0.99,0.44], fo=0),
+ 'a3': dict(st=1, title='Chọn đúng tờ khai 01/TKN-CNKD', hl=[0.03,0.68,0.97,0.81], fo=0, tag='⚠ ĐÚNG MẪU DƯỚI 1 TỶ', xb=[2,[0.03,0.405,0.97,0.48]]),
+ 'a4': dict(st=2, title='Chọn thủ tục 1.011022', hl=[0.035,0.43,0.96,0.48], fo=0, rings=[[3,[0.52,0.57,0.94,0.625]]]),
+ 'a5': dict(st=2, title='Soát thông tin điền sẵn', hl=[0.06,0.375,0.96,0.465], fo=0, rings=[[2,[0.06,0.525,0.96,0.585]]]),
+ 'a6': dict(st=3, title='Chọn loại kỳ tính thuế', hl=[0.03,0.695,0.97,0.835], fo=1, tag='3 LỰA CHỌN', rings=[[3,[0.03,0.70,0.97,0.745]]]),
+ 'a7': dict(st=3, title='Hộ mới: kỳ 6 tháng', hl=[0.05,0.55,0.96,0.605], fo=0, rings=[[3,[0.05,0.66,0.96,0.72]],[4,[0.52,0.925,0.95,0.98]]], ov=[2,'Khai trương 9/2026','→ Kỳ 6 tháng cuối năm (01/07 – 31/12)']),
+ 'a8': dict(st=4, title='Bạn thuộc đối tượng nào?', hl=[0.055,0.20,0.95,0.25], fo=2, rings=[[4,[0.055,0.26,0.95,0.335]],[6,[0.055,0.60,0.95,0.71]]]),
+ 'a9': dict(st=4, title='Tích đối tượng phù hợp', hl=[0.06,0.265,0.95,0.33], fo=1, rings=[[2,[0.52,0.92,0.94,0.98]]], tag='Ô MỜ = KHÔNG KHỚP KỲ'),
+ 'a10': dict(st=5, title='Khai báo loại hoạt động', hl=[0.1,0.345,0.94,0.425], fo=2, rings=[[3,[0.52,0.74,0.95,0.795]],[5,[0.1,0.43,0.94,0.49]]], ov=[4,'Bán trên sàn TMĐT?','→ Tích thêm ô số 2']),
+ 'a11': dict(st=5, title='Kê khai doanh thu', hl=[0.025,0.365,0.48,0.42], fo=0),
+ 'a12': dict(st=5, title='Chọn nhóm ngành trước', hl=[0.03,0.185,0.97,0.245], fo=0),
+ 'a13': dict(st=6, title='Chọn ngành đúng thực tế', hl=[0.03,0.685,0.97,0.725], fo=2),
+ 'a14': dict(st=6, title='Nhập doanh thu', hl=[0.03,0.34,0.97,0.40], fo=0, rings=[[2,[0.03,0.70,0.97,0.76]]], ov=[0,'Ví dụ cả kỳ','387.000.000 đ']),
+ 'a15': dict(st=6, title='Xem tỷ lệ, bấm Thêm', hl=[0.03,0.665,0.97,0.88], fo=0, rings=[[1,[0.52,0.92,0.95,0.98]]]),
+ 'a16': dict(st=7, title='Đối chiếu số thuế', hl=[0.06,0.68,0.97,0.795], fo=1, ov=[2,'387 tr − 387 tr được trừ','= 0 đ thuế']),
+ 'a17': dict(st=7, title='Sửa ngưỡng được trừ', hl=[0.06,0.74,0.54,0.82], fo=0),
+ 'a18': dict(st=7, title='Xem mục Tổng hợp', hl=[0.03,0.36,0.97,0.865], fo=0, rings=[[1,[0.03,0.665,0.97,0.73]],[3,[0.52,0.92,0.95,0.98]]], ov=[1,'Thuế TNCN ≤ 50.000 đ','→ được miễn']),
+ 'a19': dict(st=8, title='Thuế khác: không có thì bỏ trống', hl=[0.03,0.23,0.97,0.31], fo=1, rings=[[3,[0.52,0.92,0.95,0.98]]]),
+ 'a20': dict(st=8, title='Tải về rồi Nộp tờ khai', hl=[0.035,0.86,0.54,0.90], fo=1, rings=[[3,[0.03,0.92,0.97,0.98]]]),
+ 'a21': dict(st=9, title='Xác nhận OTP', hl=[0.06,0.32,0.94,0.385], fo=1, rings=[[2,[0.52,0.435,0.96,0.49]]], ov=[3,'⏱ Mã OTP','hiệu lực ~5 phút']),
+ 'a22': dict(st=9, title='Nộp thành công (mô phỏng)', hl=[0.1,0.28,0.9,0.345], fo=0, tag='MÀN HÌNH MÔ PHỎNG'),
+ 'a23': dict(st=9, title='Tra cứu hồ sơ (mô phỏng)', hl=[0.03,0.175,0.97,0.32], fo=0, tag='MÀN HÌNH MÔ PHỎNG'),
+}
